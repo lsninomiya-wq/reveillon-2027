@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#c2471f">
+<meta name="theme-color" content="#c2471f"><meta name="color-scheme" content="only light">
 <title>Réveillon Maracaípe 2027</title>
 <meta name="claude:search" content="Guia de viagem em grupo, em formato de app para celular, do réveillon em Maracaípe e Porto de Galinhas de 26/12 a 02/01. Cronograma em tabela da semana que começa vazio e cada um escolhe o que ver (voos, festas, beach club, passeios, comida, casa) e destaca a agenda da própria pessoa. Aba de passeios para decidir, com o buggy ponta a ponta. Aba do transfer das festas com mapa do trajeto. Aba do Airbnb com foto e detalhes da casa.">
 <style>
 /* cores sem light-dark(): funciona em iPhones com iOS antigo */
-:root{color-scheme:light;
+:root{color-scheme:only light;
 --bg:#fbf4ea;--card:#ffffff;--ink:#2b1d14;--mute:#6b5646;--line:#f0e2cf;--sea:#c2471f;--sea-ink:#ad3d17;
 --ok:#0b7a43;--ok-bg:#e3f6ec;--wait:#9a5800;--wait-bg:#fff1d9;--idea:#5b3fb0;--idea-bg:#efeafd;--me:#c2185b;--me-bg:#fdeaf2;--night:rgba(90,40,10,.05);
 --water:#bfe3ec;--water-ink:#2f7f94;--sand:#f3e2c4;
 --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(80,40,10,.06);
 --safe-b:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+@media (prefers-color-scheme:dark){:root[data-dark]{color-scheme:dark;
 --bg:#1b120c;--card:#2a1c14;--ink:#fbefe4;--mute:#cdb6a1;--line:#43301f;--sea-ink:#ffa070;
 --ok:#4ad295;--ok-bg:#0f3324;--wait:#ffc062;--wait-bg:#3a2a0e;--idea:#bca8ff;--idea-bg:#251d42;--me:#ff86b6;--me-bg:#3d1527;--night:rgba(0,0,0,.22);
 --water:#173a44;--water-ink:#7cc9dc;--sand:#3a2a1a}}
@@ -38,6 +38,11 @@ button,input,select{font:inherit;color:inherit}
 .top h1{font-size:20px;font-weight:800}
 .top .sub{font-size:13.5px;color:#ffeadb;margin-top:2px}
 .top .sub b{color:#fff}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.cd div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 4px 6px;text-align:center;font-size:11px;font-weight:700;color:#ffeadb;text-transform:uppercase;letter-spacing:.05em}
+.cd b{display:block;font-size:26px;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:0}
+.cdl{font-size:12.5px;font-weight:700;color:#ffeadb;margin-top:12px;text-transform:uppercase;letter-spacing:.07em}
+.cdl.go{font-size:18px;color:#fff;text-transform:none;letter-spacing:0}
 main{max-width:720px;margin:0 auto;padding:14px 16px 28px}
 .tab{display:none}.tab.on{display:block;animation:fade .25s ease-out}
 h2.ttl{font-size:24px;margin:8px 2px 4px}
@@ -101,7 +106,7 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 /* cores das categorias */
 .c-voo{--cc:#6d4bd1;--cb:#efeafd}.c-noite{--cc:#a3164f;--cb:#fbe2ec}.c-beach{--cc:#c27700;--cb:#fff0cf}
 .c-passeio{--cc:#e0405a;--cb:#fde4e8}.c-comida{--cc:#8a4a1c;--cb:#f5e4d4}.c-casa{--cc:#7a6655;--cb:#efe6dc}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .c-voo{--cc:#b9a2ff;--cb:#2a2148}:root:not([data-theme=light]) .c-noite{--cc:#ff7fb0;--cb:#3d1527}:root:not([data-theme=light]) .c-beach{--cc:#ffc062;--cb:#3a2a0e}:root:not([data-theme=light]) .c-passeio{--cc:#ff8a9c;--cb:#3d1a20}:root:not([data-theme=light]) .c-comida{--cc:#e3a77a;--cb:#3a2414}:root:not([data-theme=light]) .c-casa{--cc:#cdb6a1;--cb:#33261c}}
+@media (prefers-color-scheme:dark){:root[data-dark] .c-voo{--cc:#b9a2ff;--cb:#2a2148}:root[data-dark] .c-noite{--cc:#ff7fb0;--cb:#3d1527}:root[data-dark] .c-beach{--cc:#ffc062;--cb:#3a2a0e}:root[data-dark] .c-passeio{--cc:#ff8a9c;--cb:#3d1a20}:root[data-dark] .c-comida{--cc:#e3a77a;--cb:#3a2414}:root[data-dark] .c-casa{--cc:#cdb6a1;--cb:#33261c}}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;background:var(--cc);vertical-align:1px;margin-right:2px}
 /* roteiro */
 .rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 6px}
@@ -240,6 +245,8 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 <header class="top">
 <h1>Réveillon Maracaípe 2027</h1>
 <div class="sub" id="sub">Ipojuca, PE · 26/12 a 02/01 · 15 pessoas</div>
+<div class="cdl" id="cdl">Contagem regressiva para a viagem</div>
+<div class="cd" id="cd" aria-live="off"><div><b id="cdD">–</b>dias</div><div><b id="cdH">–</b>horas</div><div><b id="cdM">–</b>min</div><div><b id="cdS">–</b>seg</div></div>
 </header>
 
 <main>
@@ -420,11 +427,21 @@ const ST={c:["✓ Confirmado","b-c"],a:["A confirmar","b-a"],o:["Em aberto","b-a
 const stBadge=s=>`<span class="badge ${ST[s][1]}">${ST[s][0]}</span>`;
 const catName=k=>(CATS.find(c=>c[0]===k)||["",""])[1];
 const dayName=k=>{const d=DAYS.find(x=>x[0]===k);return d?d[1]+" "+d[2]:""};
+/* contagem regressiva até 26/12 (começo da viagem), atualiza a cada segundo */
+const START=new Date(2026,11,26,0,0,0),END=new Date(2027,0,3,0,0,0);
+const p2=n=>String(n).padStart(2,"0");
 function tick(){
- const diff=new Date(2026,11,26)-new Date();const d=Math.ceil(diff/864e5);
- $("sub").innerHTML="Ipojuca, PE · 26/12 a 02/01 · "+(diff>0?`faltam <b>${d} ${d>1?"dias":"dia"}</b>`:"boa viagem! 🌴");
+ const now=new Date(),diff=START-now;
+ $("sub").textContent="Ipojuca, PE · 26/12 a 02/01 · 15 pessoas";
+ if(diff>0){
+  const s=Math.floor(diff/1000);
+  $("cdD").textContent=Math.floor(s/86400);$("cdH").textContent=p2(Math.floor(s%86400/3600));$("cdM").textContent=p2(Math.floor(s%3600/60));$("cdS").textContent=p2(s%60);
+ }else{
+  $("cd").hidden=true;const l=$("cdl");l.classList.add("go");
+  l.textContent=now<END?"A viagem começou! Boa viagem 🌴":"Foi incrível! Até o próximo réveillon 🎆";
+ }
 }
-tick();setInterval(tick,60000);
+tick();setInterval(tick,1000);
 
 function itemHTML(x){
  return `<div class="k"><span aria-hidden="true">${CI[x.cat]}</span> ${catName(x.cat)} · ${dayName(x.d)}</div><h3>${esc(x.ti)}</h3>
