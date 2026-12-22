@@ -100,9 +100,70 @@ nav.bar div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width
 nav.bar button{appearance:none;-webkit-appearance:none;border:0;background:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;color:var(--mute);font-size:11.5px;font-weight:700;text-align:center;padding:4px 2px}
 nav.bar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.bar button[aria-current=page]{color:var(--sea-ink)}
-.toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:40}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* cronograma */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.c-voo{--cc:#6d4bd1;--cb:#efeafd}.c-noite{--cc:#a3164f;--cb:#fbe2ec}.c-beach{--cc:#c27700;--cb:#fff0cf}
+.c-passeio{--cc:#e0405a;--cb:#fde4e8}.c-comida{--cc:#8a4a1c;--cb:#f5e4d4}.c-casa{--cc:#7a6655;--cb:#efe6dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .c-voo{--cc:#b9a2ff;--cb:#2a2148}:root:not([data-theme=light]) .c-noite{--cc:#ff7fb0;--cb:#3d1527}:root:not([data-theme=light]) .c-beach{--cc:#ffc062;--cb:#3a2a0e}:root:not([data-theme=light]) .c-passeio{--cc:#ff8a9c;--cb:#3d1a20}:root:not([data-theme=light]) .c-comida{--cc:#e3a77a;--cb:#3a2414}:root:not([data-theme=light]) .c-casa{--cc:#cdb6a1;--cb:#33261c}}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;background:var(--cc);vertical-align:-1px}
+.chip.cat{display:inline-flex;align-items:center;gap:8px;transition:opacity .2s,transform .15s}
+.chip.cat[aria-pressed=true]{background:var(--cb);border-color:var(--cc);color:var(--ink);box-shadow:inset 0 0 0 1px var(--cc)}
+.chip.cat[aria-pressed=false]{opacity:.55}
+.chip.cat[aria-pressed=false] .dot{background:transparent;box-shadow:inset 0 0 0 2px var(--cc)}
+.chip:active{transform:scale(.96)}
+.gtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}
+.gtools select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-weight:600;font-size:15px;max-width:100%;flex:1 1 180px}
+.gcount{font-size:13px;color:var(--mute);font-weight:600;margin:0 2px 6px}
+.gwrap{position:relative;overflow:auto;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);min-height:340px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.g{display:grid;width:max-content;min-width:100%}
+.gc{border-right:1px solid var(--line)}
+.gc:last-child{border-right:0}
+.gh{position:sticky;top:0;z-index:3;background:var(--card);padding:9px 6px;text-align:center;font-size:14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.gh b{font-weight:800}
+.gh em{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--me);text-transform:uppercase;letter-spacing:.04em}
+.gh.today{background:var(--me-bg)}
+.corner{position:sticky;top:0;left:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.gl,.gaxis{position:sticky;left:0;z-index:2;background:var(--card)}
+.gl{font-size:10.5px;color:var(--mute);font-weight:700;text-align:center;padding:8px 2px;border-bottom:1px solid var(--line);line-height:1.25}
+.gad{padding:6px;display:flex;flex-direction:column;gap:5px;border-bottom:2px solid var(--line);background:var(--bg)}
+.gnone{color:var(--mute);font-size:13px;text-align:center;padding:6px 0}
+.gaxis span{position:absolute;right:6px;top:0;margin-top:2px;font-size:11.5px;font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
+.gaxis span.odd{font-weight:600;opacity:.6;font-size:10.5px}
+.gcol{position:relative;background-image:repeating-linear-gradient(to bottom,var(--line) 0,var(--line) 1px,transparent 1px,transparent 36px)}
+.gcol::before{content:"";position:absolute;left:0;right:0;top:432px;bottom:0;background:rgba(90,40,10,.045);pointer-events:none}
+.blk,.pill{-webkit-appearance:none;appearance:none;border:0;border-left:4px solid var(--cc);background:var(--cb);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.08);animation:pop .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms);transition:transform .15s,box-shadow .15s}
+.blk{position:absolute;padding:4px 6px;overflow:hidden;display:flex;flex-direction:column;gap:1px;font-size:12.5px;line-height:1.25;z-index:1}
+.blk b{flex:none;font-weight:800;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.blk span{color:var(--mute);font-size:11.5px;font-weight:600;flex:none}
+#t-roteiro .chips{gap:6px;margin:6px 0}#t-roteiro .chip{padding:0 11px;font-size:14px}.gtools select{flex:1 1 120px;font-size:14px}
+.blk.short{padding:2px 6px;gap:0}.blk.short b,.blk.short span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk .more{margin-top:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--cc)}
+.pill{padding:7px 8px;font-size:12.5px;font-weight:700;min-height:38px;line-height:1.25}
+.blk:active,.pill:active{transform:scale(.97)}
+.tbdb{background:repeating-linear-gradient(135deg,var(--cb) 0,var(--cb) 8px,var(--card) 8px,var(--card) 12px)}
+.blk.mine,.pill.mine{box-shadow:0 0 0 2px var(--me),0 1px 2px rgba(0,0,0,.08)}
+.ulist{display:flex;flex-wrap:wrap;gap:8px}.ulist .pill{min-height:44px;font-size:14px}
+.nowl{position:absolute;left:0;right:0;height:2px;background:var(--me);z-index:2;pointer-events:none}
+.nowl::before{content:"";position:absolute;left:-1px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--me);animation:pulse 1.6s infinite}
+.nowl em{position:absolute;right:4px;top:-18px;font-style:normal;font-size:11px;font-weight:800;color:var(--me)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 2px 0}
+.legend i{display:inline-block;width:18px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.legend .stripe{background:repeating-linear-gradient(135deg,var(--line) 0,var(--line) 4px,var(--card) 4px,var(--card) 7px);border:1px solid var(--line)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(194,24,91,.55)}100%{box-shadow:0 0 0 12px rgba(194,24,91,0)}}
+.sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;visibility:hidden;transition:visibility 0s .3s}
+.sheet.on{visibility:visible;transition:visibility 0s}
+.sbg{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(30,12,4,.45);opacity:0;transition:opacity .25s}
+.sheet.on .sbg{opacity:1}
+.spanel{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:85vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:20px 16px calc(20px + var(--safe-b));transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.sheet.on .spanel{transform:none}
+.sclose{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+#sheetBody h3{font-size:19px;margin:6px 48px 0 0}
+#sheetBody .k{display:inline-flex;align-items:center;gap:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -139,10 +200,15 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 </section>
 
 <section class="tab" id="t-roteiro">
-<div class="search"><input id="q" type="search" placeholder="Buscar no roteiro (ex.: Luan, voo, mercado)" aria-label="Buscar no roteiro" autocomplete="off"></div>
-<div class="chips" id="stChips" role="group" aria-label="Filtrar por status"></div>
-<div class="chips" id="dayChips" role="group" aria-label="Filtrar por dia" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px"></div>
-<div id="agenda"></div>
+<h2 style="margin-top:6px">Cronograma</h2>
+<p class="muted" style="margin-top:-4px">Escolha o que quer ver. Toque num bloco para ver os detalhes.</p>
+<div class="chips" id="catChips" role="group" aria-label="O que mostrar"></div>
+<div class="chips" id="gDays" role="group" aria-label="Dias" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px"></div>
+<div class="gtools"><label class="sr" for="gWho">Ver a agenda de</label><select id="gWho"></select><button class="chip" id="gOnly" aria-pressed="false">Confirmados</button><button class="chip" id="gReset">Limpar</button></div>
+<div class="gcount" id="gCount" aria-live="polite"></div>
+<div class="gwrap" id="gwrap"><div id="grid"></div></div>
+<div class="legend"><span><i style="background:var(--card);border:1px solid var(--line)"></i>Confirmado</span><span><i class="stripe"></i>A confirmar / em aberto</span><span><i style="border:2px solid var(--me)"></i>Você está</span><span>Faixa escura: noite</span></div>
+<div id="undated"></div>
 </section>
 
 <section class="tab" id="t-casa">
@@ -180,6 +246,7 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 
 <nav class="bar" aria-label="Seções"><div id="nav"></div></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet" id="sheet" aria-hidden="true"><div class="sbg" data-close></div><div class="spanel" role="dialog" aria-modal="true" aria-label="Detalhes"><button class="sclose" id="sheetClose" data-close aria-label="Fechar">&times;</button><div id="sheetBody"></div></div></div>
 
 <script>
 document.getElementById("nojs").remove();
@@ -193,41 +260,48 @@ const TBD='<span class="tbd">A confirmar</span>';
 const NIGHT=["Sandy","Kualho","Pedro","Vitão","Joice","Tik","Ismechi","Pé","Decibeis","Geo","Isinha","Anne","Chaud"];
 const BEACH=["Decibeis","Geo","Isinha","Anne","Chaud"];
 
-/* st: c = confirmado, a = confirmado com dado faltando */
-const ev=[
-{d:"25",t:"13h15",ti:"Sandy voa CGH → REC (Latam)",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 16h25. A casa só começa dia 26.",org:"Sandy",st:"c",who:["Sandy"]},
-{d:"26",t:TBD,ti:"Check-in na casa",pl:"Casa (Airbnb)",ad:HOUSE,no:"Horário de check-in não aparece na conversa. Portaria pede nome e CPF de todos: o Pé está fazendo o cadastro (17/12).",org:"Sandy e Pé",st:"a",who:people},
-{d:"26",t:"14h55",ti:"Vitão chega (SJP → REC, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 12h00.",org:"Vitão",st:"c",who:["Vitão"]},
-{d:"26",t:TBD,ti:"Compras do 1º dia para a casa",pl:"Mercado",ad:"Mercadinho Santo Antônio, Av. Sertânia, Maracaípe, Ipojuca - PE",no:"Itens de limpeza, café da manhã e uma almojanta para antes e depois das festas. Bebida alcoólica não entra. Quem vai e onde: a confirmar.",org:"Sandy",st:"a",who:[]},
-{d:"26",t:"18h",ti:"Moréa Beach Club: Felipe Amorim, Syon Trio",pl:"Moréa Beach Club",ad:FEST,no:"Até 3h. Não é open bar. O guia do BORA traz 18h numa página e 20h em outra. Decibeis pretende vender este dia.",org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"26",t:"20h00",ti:"Geo chega (UDI → REC, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 17h15.",org:"Geo",st:"c",who:["Geo"]},
-{d:"26",t:"21h45",ti:"Isinha chega (UBA → REC, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 11h05.",org:"Isinha",st:"c",who:["Isinha"]},
-{d:"26",t:"21h50",ti:"Anne chega (UDI → REC, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 14h55, conexão em BH.",org:"Anne",st:"c",who:["Anne"]},
-{d:"26",t:"22h45",ti:"Turma de Ribeirão chega (RAO → REC, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 19h50. Transporte até a casa: a confirmar.",org:"Pé",st:"a",who:["Ismechi","Pé","Decibeis","Joice","Tik"]},
-{d:"27",t:"2h15",ti:"Kualho e Pedro chegam (VCP → REC, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Saem 23h10 do dia 26.",org:"Kualho",st:"c",who:["Kualho","Pedro"]},
-{d:"27",t:TBD,ti:"Diarista começa na casa",pl:"Casa",ad:HOUSE,no:"Fica de 27/12 a 01/01: limpeza, café e comida.",org:"Sandy",st:"a",who:people},
-{d:"27",t:"11h",ti:"Moréa Beach Club: Xand Avião, Belo, Ariel B, Korossy",pl:"Moréa Beach Club",ad:FEST,no:"Até 21h, shows a partir das 17h. Não é open bar. Pode sair e voltar com o mesmo ingresso.",org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"27",t:"22h",ti:"Noturna Muvuka: Ivete Sangalo, Dennis, CIX",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h.",org:"Réveillon Amoré",st:"c",who:NIGHT},
-{d:"28",t:"11h",ti:"Moréa Beach Club: João Gomes, Léo Santana, Tília",pl:"Moréa Beach Club",ad:FEST,no:"Até 21h, shows a partir das 17h.",org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"28",t:"22h",ti:"Noturna Memories: Vintage Culture, Departamento, Doozie",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. Chaud e Decibeis vão vender este dia.",org:"Réveillon Amoré",st:"c",who:NIGHT.filter(n=>n!=="Chaud"&&n!=="Decibeis")},
-{d:"29",t:"11h",ti:"Moréa Beach Club: Matheus & Kauan, Timbalada, Locos",pl:"Moréa Beach Club",ad:FEST,no:"Até 21h. É a diurna mais votada (7 votos).",org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"29",t:"22h",ti:"Noturna Bênção: Luan Santana, Henry Freitas, Felipe Mar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. A noturna mais votada (11 votos). Sandy, Tik e Joice confirmaram.",org:"Réveillon Amoré",st:"c",who:NIGHT},
-{d:"30",t:"11h",ti:"Moréa Beach Club: Menos É Mais, Matheus Fernandes",pl:"Moréa Beach Club",ad:FEST,no:"Até 21h.",org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"30",t:"22h",ti:"Noturna Borogodó: Pedro Sampaio, Léo Foguete, Korossy",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h.",org:"Réveillon Amoré",st:"c",who:NIGHT},
-{d:"31",t:"20h",ti:"Virada Amoré: Nattan, Jammil, Rafa Mesquita, Kelner",pl:"Arena Amoré",ad:FEST,no:"Até 10h, open bar e open food, com After Amoré. Ao amanhecer a festa passa para o espaço do beach club.",org:"Réveillon Amoré",st:"c",who:NIGHT},
-{d:"01",t:"—",ti:"Último dia da diarista",pl:"Casa",ad:HOUSE,no:"A mensagem diz \"27/12 ao 01/12\": tudo indica que é 01/01.",org:"Sandy",st:"a",who:people},
-{d:"02",t:TBD,ti:"Check-out da casa",pl:"Casa",ad:HOUSE,no:"Horário de check-out não aparece na conversa. Quem volta à noite precisa de um plano para o dia.",org:"Sandy",st:"a",who:people},
-{d:"02",t:"8h40",ti:"Decibeis volta (REC → SJP, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 14h45.",org:"Decibeis",st:"c",who:["Decibeis"]},
-{d:"02",t:"8h55",ti:"Tik e Joice voltam (REC → RAO, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 14h40.",org:"Tik",st:"c",who:["Tik","Joice"]},
-{d:"02",t:"12h35",ti:"Geo e Anne voltam (REC → GRU, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 15h50.",org:"Geo",st:"c",who:["Geo","Anne"]},
-{d:"02",t:"13h05",ti:"Kualho volta (REC → VCP, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 16h20.",org:"Kualho",st:"c",who:["Kualho"]},
-{d:"02",t:"13h15",ti:"Isinha volta (REC → UBA, Latam)",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 19h00.",org:"Isinha",st:"c",who:["Isinha"]},
-{d:"02",t:"17h20",ti:"Pedro volta (REC → VCP, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 20h35.",org:"Pedro",st:"c",who:["Pedro"]},
-{d:"02",t:"22h30",ti:"Pé, Ismechi e Vitão voltam (REC → RAO, Azul)",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 6h15 do dia 03/01.",org:"Pé",st:"c",who:["Pé","Ismechi","Vitão"]}
+/* st: c = confirmado · a = confirmado, falta dado · o = em aberto · s = sugestão
+   s/e = hora de início/fim no eixo do dia (6 a 30; 26 = 2h da madrugada seguinte). Sem s = dia todo / sem horário */
+const DAYS=[["26","Sáb","26/12"],["27","Dom","27/12"],["28","Seg","28/12"],["29","Ter","29/12"],["30","Qua","30/12"],["31","Qui","31/12"],["01","Sex","01/01"],["02","Sáb","02/01"]];
+const CATS=[["voo","Voos"],["noite","Festas à noite"],["beach","Beach club"],["passeio","Passeios"],["comida","Comida"],["casa","Casa"]];
+const FL=1;
+const DIAR="Diarista de 27/12 a 01/01: limpeza, café da manhã e comida. Entra no rateio de comida (R$ 600 por pessoa, estimativa).";
+const BEACHNO="11h–21h, shows a partir das 17h. Não é open bar. Pode sair e voltar com o mesmo ingresso.";
+const it=[
+{d:"26",cat:"casa",ti:"Check-in na casa",t:TBD,pl:"Casa (Airbnb)",ad:HOUSE,no:"Horário de check-in não aparece na conversa. Portaria pede nome e CPF de todos: o Pé está fazendo o cadastro.",org:"Sandy e Pé",st:"a",who:people},
+{d:"26",cat:"comida",ti:"Compras do 1º dia",t:TBD,pl:"Mercado",ad:"Mercadinho Santo Antônio, Av. Sertânia, Maracaípe, Ipojuca - PE",no:"Itens de limpeza, café da manhã e uma almojanta para antes e depois das festas. Bebida alcoólica não entra. Quem vai e onde: a confirmar.",org:"Sandy",st:"a",who:[]},
+{d:"26",s:14.92,e:14.92+FL,cat:"voo",ti:"Vitão chega",t:"14h55",sub:"SJP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 12h00.",org:"Vitão",st:"c",who:["Vitão"]},
+{d:"26",s:18,e:27,cat:"beach",ti:"Felipe Amorim, Syon Trio, Kelner",t:"18h–3h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:"Até 3h. Não é open bar. O guia do BORA traz 18h numa página e 20h em outra. Decibeis pretende vender este dia.",org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"26",s:20,e:20+FL,cat:"voo",ti:"Geo chega",t:"20h00",sub:"UDI → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 17h15.",org:"Geo",st:"c",who:["Geo"]},
+{d:"26",s:21.75,e:21.75+FL,cat:"voo",ti:"Isinha e Anne chegam",t:"21h45 / 21h50",sub:"UBA e UDI → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Isinha sai 11h05 de UBA. Anne sai 14h55 de UDI, com conexão em BH.",org:"Isinha e Anne",st:"c",who:["Isinha","Anne"]},
+{d:"26",s:22.75,e:22.75+FL,cat:"voo",ti:"Turma de Ribeirão chega",t:"22h45",sub:"RAO → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 19h50. Transporte até a casa: a confirmar.",org:"Pé",st:"a",who:["Ismechi","Pé","Decibeis","Joice","Tik"]},
+{d:"26",s:26.25,e:26.25+FL,cat:"voo",ti:"Kualho e Pedro chegam",t:"2h15 (madrugada do 27)",sub:"VCP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Saem 23h10 do dia 26.",org:"Kualho",st:"c",who:["Kualho","Pedro"]},
+{d:"27",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"27",s:9,e:13,cat:"passeio",ti:"Super Buggy BORA",t:"9h–13h",sub:"R$ 500 por buggy · em aberto",pl:"Saída a confirmar; termina com DJ no Coqueiral de Maracaípe",ad:"Coqueiral de Maracaípe, Ipojuca - PE",no:"Até 4 pessoas por buggy. Toparam: Kualho, Sandy, Tik, Joice, Pedro, Chaud, Geo e Pé. Em 21/12 restava 1 buggy; a Chaud sugeriu fechar por fora ou em outro dia. Ninguém pagou ainda.",org:"BORA",st:"o",who:["Kualho","Sandy","Tik","Joice","Pedro","Chaud","Geo","Pé"]},
+{d:"27",s:11,e:21,cat:"beach",ti:"Xand Avião, Belo, Ariel B, Korossy",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"27",s:22,e:30,cat:"noite",ti:"Ivete Sangalo, Dennis, CIX",t:"22h–6h",sub:"Noturna Muvuka · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. Você (Pé) disse que não faz questão da Ivete.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"28",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"28",s:11,e:21,cat:"beach",ti:"João Gomes, Léo Santana, Tília",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"28",s:22,e:30,cat:"noite",ti:"Vintage Culture, Departamento, Doozie",t:"22h–6h",sub:"Noturna Memories · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. Chaud e Decibeis vão vender este dia.",org:"Réveillon Amoré",st:"c",who:NIGHT.filter(n=>n!=="Chaud"&&n!=="Decibeis")},
+{d:"29",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"29",s:11,e:21,cat:"beach",ti:"Matheus & Kauan, Timbalada, Locos",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO+" É a diurna mais votada (7 votos). Você (Pé) citou como possível diurna.",org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"29",s:22,e:30,cat:"noite",ti:"Luan Santana, Henry Freitas, Felipe Mar",t:"22h–6h",sub:"Noturna Bênção · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. A noturna mais votada (11 votos). Uma das suas prioridades.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"30",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"30",s:11,e:21,cat:"beach",ti:"Menos É Mais, Matheus Fernandes, Math Gomes",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"30",s:22,e:30,cat:"noite",ti:"Pedro Sampaio, Léo Foguete, Korossy",t:"22h–6h",sub:"Noturna Borogodó · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. A Ismechi procura 2 ingressos femininos deste dia.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"31",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"31",s:20,e:30,cat:"noite",ti:"Virada: Nattan, Jammil, Rafa Mesquita, Kelner",t:"20h–10h",sub:"Virada Amoré · open bar e open food",pl:"Arena Amoré",ad:FEST,no:"Até 10h do dia 1º, open bar e open food, com After Amoré. Uma das suas prioridades.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"01",cat:"comida",ti:"Último dia da diarista",t:"Dia todo",pl:"Casa",ad:HOUSE,no:"A mensagem diz \"27/12 ao 01/12\": tudo indica que é 01/01.",org:"Sandy",st:"a",who:people},
+{d:"01",s:6,e:10,cat:"noite",ti:"After Amoré (continuação da virada)",t:"até 10h",sub:"Espaço do beach club",pl:"Moréa Beach Club",ad:FEST,no:"Ao amanhecer a virada passa para o espaço do beach club e vai até 10h.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"02",cat:"casa",ti:"Check-out da casa",t:TBD,pl:"Casa",ad:HOUSE,no:"Horário de check-out não aparece na conversa. Quem volta à noite precisa de um plano para o dia.",org:"Sandy",st:"a",who:people},
+{d:"02",s:8.67,e:8.67+FL,cat:"voo",ti:"Decibeis volta",t:"8h40",sub:"REC → SJP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 14h45.",org:"Decibeis",st:"c",who:["Decibeis"]},
+{d:"02",s:8.92,e:8.92+FL,cat:"voo",ti:"Tik e Joice voltam",t:"8h55",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 14h40.",org:"Tik",st:"c",who:["Tik","Joice"]},
+{d:"02",s:12.58,e:12.58+FL,cat:"voo",ti:"Geo e Anne voltam",t:"12h35",sub:"REC → GRU · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 15h50.",org:"Geo",st:"c",who:["Geo","Anne"]},
+{d:"02",s:13.08,e:13.08+FL,cat:"voo",ti:"Kualho volta",t:"13h05",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 16h20.",org:"Kualho",st:"c",who:["Kualho"]},
+{d:"02",s:13.25,e:13.25+FL,cat:"voo",ti:"Isinha volta",t:"13h15",sub:"REC → UBA · Latam",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 19h00.",org:"Isinha",st:"c",who:["Isinha"]},
+{d:"02",s:17.33,e:17.33+FL,cat:"voo",ti:"Pedro volta",t:"17h20",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 20h35.",org:"Pedro",st:"c",who:["Pedro"]},
+{d:"02",s:22.5,e:22.5+FL,cat:"voo",ti:"Pé, Ismechi e Vitão voltam",t:"22h30",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 6h15 do dia 03/01. O dia depois do check-out ainda não tem plano.",org:"Pé",st:"c",who:["Pé","Ismechi","Vitão"]}
 ];
-ev.forEach((e,i)=>e.id="e"+i);
-
-const dayInfo={"25":"Sex · 25/12","26":"Sáb · 26/12","27":"Dom · 27/12","28":"Seg · 28/12","29":"Ter · 29/12","30":"Qua · 30/12","31":"Qui · 31/12","01":"Sex · 01/01","02":"Sáb · 02/01"};
 
 const idas=[["25/12","13h15","16h25","CGH → REC · Latam",["Sandy"]],["26/12","11h05","21h45","UBA → REC · Azul",["Isinha"]],["26/12","12h00","14h55","SJP → REC · Azul",["Vitão"]],["26/12","14h55","21h50","UDI → REC · Azul (conexão BH)",["Anne"]],["26/12","17h15","20h00","UDI → REC · Azul",["Geo"]],["26/12","19h50","22h45","RAO → REC · Azul",["Ismechi","Pé","Decibeis","Joice","Tik"]],["26/12","23h10","2h15 (27/12)","VCP → REC · Azul",["Kualho","Pedro"]]];
 const voltas=[["02/01","8h40","14h45","REC → SJP · Azul",["Decibeis"]],["02/01","8h55","14h40","REC → RAO · Azul",["Tik","Joice"]],["02/01","12h35","15h50","REC → GRU · Azul",["Geo","Anne"]],["02/01","13h05","16h20","REC → VCP · Azul",["Kualho"]],["02/01","13h15","19h00","REC → UBA · Latam",["Isinha"]],["02/01","17h20","20h35","REC → VCP · Azul",["Pedro"]],["02/01","22h30","6h15 (03/01)","REC → RAO · Azul",["Ismechi","Pé","Vitão"]]];
@@ -308,42 +382,85 @@ $("meAlerts").innerHTML=`<div class="card alert me"><span class="badge b-me">Par
 </ul></div>`;
 $("alerts").innerHTML=["Última parcela da casa + comida/diarista venceu em <b>21/12</b>: confira com o Sandy se a sua já foi.","Entrada nas festas é <b>só por reconhecimento facial</b>. Cada ingresso só pode ser transferido <b>uma vez</b>, até 24h antes da festa.","Vá de <b>chinelo</b>: o caminho do transfer até as festas é de areia.","Uber na saída das festas é complicado: o transfer das festas para do lado do condomínio.","Sem voo no grupo: Chaud, Biau e Manu."].map(x=>`<li>${x}</li>`).join('');
 
-/* roteiro */
-const st={s:"all",d:"all",q:""};
-$("stChips").innerHTML=[["all","Tudo"],["c","Confirmado"],["a","A confirmar"],["me","Meus"]].map(([v,l])=>`<button class="chip" data-s="${v}">${l}</button>`).join('');
-$("dayChips").innerHTML=[["all","Todos os dias"],...Object.entries(dayInfo).map(([k,v])=>[k,v.split(" · ")[1]])].map(([v,l])=>`<button class="chip" style="flex:none" data-d="${v}">${l}</button>`).join('');
-function card(e){
- const open=(store.open||[]).includes(e.id);
- return `<div class="card ev${isMine(e.who)?' mine':''}${open?' open':''}" data-id="${e.id}">
-<button aria-expanded="${open}"><span class="time">${e.t===TBD?'<span class="tbd" title="Horário a confirmar">--:--</span>':e.t}</span><span><span class="title">${esc(e.ti)}</span><br>${badge(e.st)}${isMine(e.who)?' <span class="badge b-me">Você</span>':''}</span><span class="chev" aria-hidden="true">›</span></button>
-<div class="body"><dl>
-<dt>Horário</dt><dd>${e.t}</dd>
-<dt>Local</dt><dd>${esc(e.pl)}</dd>
-<dt>Endereço</dt><dd><a href="${maps(e.ad)}">${esc(e.ad)}</a></dd>
-<dt>Obs.</dt><dd>${esc(e.no)}</dd>
-<dt>Organizou</dt><dd>${esc(e.org)}</dd>
-${e.who.length?`<dt>Quem</dt><dd><div class="people" style="margin:0">${tags(e.who)}</div></dd>`:''}
-</dl>
-<div class="row"><a class="btn pri" href="${maps(e.ad)}">Abrir no Maps</a><button class="btn" data-copy="${esc(e.ad)}">Copiar endereço</button></div></div></div>`;
+/* roteiro: cronograma em grade */
+const PX=36,H0=6,H1=30;
+const IDEA_AD={0:"Piscinas naturais de Porto de Galinhas, Ipojuca - PE",3:"Pontal de Maracaípe, Ipojuca - PE",5:"Praia dos Carneiros, Tamandaré - PE",6:"Recife Antigo, Recife - PE"};
+const undated=ideas.map((o,i)=>Object.assign({},o,{cat:"passeio",ad:IDEA_AD[i]||""})).concat([{t:"Restaurantes em Porto de Galinhas",b:"O guia do BORA lista Beijupirá, Barcaxeira, Farofa Fina, Domingos e Munganga. A Chaud disse que Porto tem muitos restaurantes bons.",src:"guia BORA e Chaud",cat:"comida",ad:"Porto de Galinhas, Ipojuca - PE"}]);
+it.forEach((x,i)=>x.id="g"+i);undated.forEach((x,i)=>x.id="u"+i);
+const ST={c:["✓ Confirmado","b-c"],a:["A confirmar","b-a"],o:["Em aberto","b-a"],s:["Sugestão","b-s"]};
+const stBadge=s=>`<span class="badge ${ST[s][1]}">${ST[s][0]}</span>`;
+const catName=k=>(CATS.find(c=>c[0]===k)||["",""])[1];
+const dayName=k=>{const d=DAYS.find(x=>x[0]===k);return d?d[1]+" · "+d[2]:""};
+const hh=h=>(Math.floor(h)%24)+"h";
+const mapBtns=ad=>`<div class="row"><a class="btn pri" href="${maps(ad)}">Abrir no Maps</a><button class="btn" data-copy="${esc(ad)}">Copiar endereço</button></div>`;
+const GDEF=()=>({cats:CATS.map(c=>c[0]),days:[],who:"",onlyC:false});
+let gs=GDEF();
+try{const g=JSON.parse(localStorage.getItem("rev27g")||"null");if(g&&Array.isArray(g.cats))gs=Object.assign(gs,g)}catch(e){}
+const gsave=()=>{try{localStorage.setItem("rev27g",JSON.stringify(gs))}catch(e){}};
+
+$("catChips").innerHTML=CATS.map(([k,l])=>`<button class="chip cat c-${k}" data-c="${k}"><i class="dot"></i>${l}</button>`).join('');
+$("gDays").innerHTML=`<button class="chip" data-gd="all" style="flex:none">Todos os dias</button>`+DAYS.map(([k,w,dm])=>`<button class="chip" data-gd="${k}" style="flex:none">${w} ${dm}</button>`).join('');
+$("gWho").innerHTML=`<option value="">Agenda de todo mundo</option>`+people.map(n=>`<option value="${esc(n)}">Agenda: ${n===ME?"eu (Pé)":esc(n)}</option>`).join('');
+
+function nowPos(){
+ const n=new Date();let h=n.getHours()+n.getMinutes()/60;const d=new Date(n.getTime());
+ if(h<H0){d.setDate(d.getDate()-1);h+=24}
+ const ok=(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=26)||(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=2);
+ return ok?{key:String(d.getDate()).padStart(2,"0"),h}:null;
 }
-function renderAgenda(){
- document.querySelectorAll("#stChips .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===st.s));
- document.querySelectorAll("#dayChips .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===st.d));
- const q=st.q.trim().toLowerCase();
- const list=ev.filter(e=>(st.d==="all"||e.d===st.d)&&(st.s==="all"||(st.s==="me"?isMine(e.who):e.st===st.s))&&(!q||[e.ti,e.pl,e.ad,e.no,e.org,e.who.join(" "),e.t].join(" ").toLowerCase().includes(q)));
- const html=Object.keys(dayInfo).map(d=>{const l=list.filter(e=>e.d===d);return l.length?`<div class="dayhead"><h2>${dayInfo[d]}</h2><span class="muted">${l.length} item${l.length>1?'s':''}</span></div>${l.map(card).join('')}`:''}).join('');
- $("agenda").innerHTML=html||'<div class="empty">Nada encontrado com esse filtro.</div>';
+const vis=x=>gs.cats.includes(x.cat)&&(!gs.onlyC||x.st==="c")&&(!gs.who||!x.who.length||x.who.includes(gs.who));
+function setLanes(list){const ends=[];list.forEach(x=>{let l=ends.findIndex(e=>e<=x.s+.001);if(l<0){l=ends.length;ends.push(0)}ends[l]=x.e;x.lane=l});return Math.max(1,ends.length)}
+const cls=x=>`c-${x.cat}${x.st!=="c"?" tbdb":""}${isMine(x.who)?" mine":""}`;
+let firstGrid=true;
+function renderGrid(){
+ document.querySelectorAll("#catChips .chip").forEach(b=>b.setAttribute("aria-pressed",gs.cats.includes(b.dataset.c)));
+ document.querySelectorAll("#gDays .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gd==="all"?!gs.days.length:gs.days.includes(b.dataset.gd)));
+ $("gWho").value=gs.who;$("gOnly").setAttribute("aria-pressed",gs.onlyC);
+ const now=nowPos();
+ const cols=DAYS.filter(d=>!gs.days.length||gs.days.includes(d[0])).map(([k,w,dm])=>{
+  const all=it.filter(x=>x.d===k&&vis(x));const timed=all.filter(x=>x.s!=null).sort((a,b)=>a.s-b.s);
+  return {k,w,dm,allday:all.filter(x=>x.s==null),timed,n:setLanes(timed)};
+ });
+ const total=cols.reduce((a,c)=>a+c.allday.length+c.timed.length,0);
+ const one=cols.length===1;
+ let i=0,h=`<div class="g" style="grid-template-columns:54px ${cols.map(c=>one?"minmax(220px,1fr)":Math.max(118,c.n*82)+"px").join(' ')}">`;
+ h+=`<div class="gc corner"></div>`+cols.map(c=>`<div class="gc gh${now&&now.key===c.k?' today':''}"><b>${c.w}</b> ${c.dm}${now&&now.key===c.k?'<em>hoje</em>':''}</div>`).join('');
+ h+=`<div class="gc gl">dia todo /<br>sem hora</div>`+cols.map(c=>`<div class="gc gad">${c.allday.map(x=>`<button class="pill ${cls(x)}" data-g="${x.id}" style="--i:${i++}">${esc(x.ti)}</button>`).join('')||'<span class="gnone">—</span>'}</div>`).join('');
+ let ax='';for(let t=H0;t<H1;t++)ax+=`<span style="top:${(t-H0)*PX}px"${t%2?' class="odd"':''}>${hh(t)}</span>`;
+ h+=`<div class="gc gaxis" style="height:${(H1-H0)*PX}px">${ax}</div>`;
+ h+=cols.map(c=>`<div class="gc gcol" style="height:${(H1-H0)*PX}px">${c.timed.map(x=>{
+  const w=100/c.n,top=(x.s-H0)*PX,ht=Math.max((Math.min(x.e,H1)-x.s)*PX-2,34),over=x.e>H1;
+  return `<button class="blk ${cls(x)}${ht<50?" short":""}" data-g="${x.id}" style="top:${top}px;height:${ht}px;left:calc(${x.lane*w}% + 2px);width:calc(${w}% - 4px);--i:${i++}"><b>${esc(x.ti)}</b><span>${esc(x.t.replace(/<[^>]+>/g,''))}${x.sub?' · '+esc(x.sub):''}</span>${over?'<i class="more">continua ↓</i>':''}</button>`;
+ }).join('')}${now&&now.key===c.k?`<div class="nowl" style="top:${(now.h-H0)*PX}px"><em>agora</em></div>`:''}</div>`).join('');
+ h+='</div>';
+ $("grid").innerHTML=!cols.length?'<div class="empty">Escolha pelo menos um dia.</div>':!gs.cats.length?'<div class="empty">Escolha pelo menos um tipo (Voos, Festas…).</div>':h;
+ $("gCount").textContent=total?`${total} ${total>1?"itens":"item"} na grade`:"Nada com esses filtros";
+ const u=gs.onlyC?[]:undated.filter(x=>gs.cats.includes(x.cat));
+ $("undated").innerHTML=u.length?`<h2>Sem dia definido</h2><p class="muted" style="margin-top:-4px">Ideias de passeio e comida que ainda não têm dia. Toque para ver.</p><div class="ulist">${u.map((x,j)=>`<button class="pill c-${x.cat} tbdb" data-u="${x.id}" style="--i:${j}">${esc(x.t)}</button>`).join('')}</div>`:'';
+ if(firstGrid){firstGrid=false;const t=document.querySelector("#grid .gh.today");if(t)$("gwrap").scrollLeft=t.offsetLeft-54;if(now)$("gwrap").scrollTop=Math.max(0,(now.h-H0-2)*PX)}
+ gsave();
 }
-$("stChips").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){st.s=b.dataset.s;renderAgenda()}});
-$("dayChips").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b){st.d=b.dataset.d;renderAgenda()}});
-$("q").addEventListener("input",e=>{st.q=e.target.value;renderAgenda()});
-$("agenda").addEventListener("click",e=>{
- if(e.target.closest("[data-copy]"))return;
- const btn=e.target.closest(".ev>button");if(!btn)return;
- const c=btn.parentElement,id=c.dataset.id;
- c.classList.toggle("open");btn.setAttribute("aria-expanded",c.classList.contains("open"));
- store.open=(store.open||[]).filter(x=>x!==id);if(c.classList.contains("open"))store.open.push(id);save();
-});
+$("catChips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const k=b.dataset.c;gs.cats=gs.cats.includes(k)?gs.cats.filter(x=>x!==k):gs.cats.concat(k);renderGrid()});
+$("gDays").addEventListener("click",e=>{const b=e.target.closest("[data-gd]");if(!b)return;const k=b.dataset.gd;
+ if(k==="all")gs.days=[];else{gs.days=gs.days.includes(k)?gs.days.filter(x=>x!==k):gs.days.concat(k);if(gs.days.length===DAYS.length)gs.days=[]}
+ renderGrid();$("gwrap").scrollLeft=0});
+$("gWho").addEventListener("change",e=>{gs.who=e.target.value;renderGrid()});
+$("gOnly").addEventListener("click",()=>{gs.onlyC=!gs.onlyC;renderGrid()});
+$("gReset").addEventListener("click",()=>{gs=GDEF();renderGrid()});
+
+/* detalhes (folha que sobe) */
+function openSheet(x,und){
+ $("sheetBody").innerHTML=und
+ ?`<span class="k"><i class="dot c-${x.cat}"></i> ${catName(x.cat)} · sem dia definido</span><h3>${esc(x.t)}</h3><div class="row">${stBadge("s")}<span class="muted">de ${esc(x.src)}</span></div><p>${esc(x.b)}</p>${x.ad?mapBtns(x.ad):''}`
+ :`<span class="k"><i class="dot c-${x.cat}"></i> ${catName(x.cat)} · ${dayName(x.d)}</span><h3>${esc(x.ti)}</h3><div class="row">${stBadge(x.st)}${isMine(x.who)?'<span class="badge b-me">Você</span>':''}</div>
+<dl><dt>Horário</dt><dd>${x.t}</dd>${x.sub?`<dt>Detalhe</dt><dd>${esc(x.sub)}</dd>`:''}<dt>Local</dt><dd>${esc(x.pl)}</dd>${x.ad?`<dt>Endereço</dt><dd><a href="${maps(x.ad)}">${esc(x.ad)}</a></dd>`:''}<dt>Obs.</dt><dd>${esc(x.no)}</dd><dt>Organizou</dt><dd>${esc(x.org)}</dd>${x.who.length?`<dt>Quem</dt><dd><div class="people" style="margin:0">${tags(x.who)}</div></dd>`:''}</dl>${x.ad?mapBtns(x.ad):''}`;
+ const s=$("sheet");s.classList.add("on");s.setAttribute("aria-hidden","false");setTimeout(()=>$("sheetClose").focus(),50);
+}
+function closeSheet(){const s=$("sheet");s.classList.remove("on");s.setAttribute("aria-hidden","true")}
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)openSheet(it.find(x=>x.id===b.dataset.g),false)});
+$("undated").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b)openSheet(undated.find(x=>x.id===b.dataset.u),true)});
+$("sheet").addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 
 /* casa e voos */
 const fl=a=>a.map(([d,s,c,r,l])=>`<div class="flight${isMine(l)?' mine':''}"><div><div class="r">${esc(r)}</div><div class="muted">${esc(d)} · sai ${esc(s)}</div><div class="people">${tags(l)}</div></div><div class="h">${esc(c)}<div class="muted" style="font-weight:500">chegada</div></div></div>`).join('');
@@ -407,7 +524,7 @@ document.addEventListener("click",async e=>{
  catch(err){const ta=document.createElement("textarea");ta.value=v;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}ta.remove();toast(ok?"Copiado":"Não deu para copiar")}
 });
 
-renderAgenda();renderPack();route();
+renderGrid();renderPack();route();
 }
 </script>
 </body>
