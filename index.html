@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#c2471f">
 <title>Réveillon Maracaípe 2027</title>
-<meta name="claude:search" content="Guia de viagem em grupo, em formato de app para celular, do réveillon em Maracaípe e Porto de Galinhas de 26/12 a 02/01. Tela inicial enxuta com próximos eventos e pendências; cronograma em grade ou lista por dia e turno com filtros de voos, festas, beach club, passeios, comida e casa; detalhes em gaveta. Hospedagem e voos, custos com checklist e pendências em aberto.">
+<meta name="claude:search" content="Guia de viagem em grupo, em formato de app para celular, do réveillon em Maracaípe e Porto de Galinhas de 26/12 a 02/01. Cronograma em tabela da semana (dias por manhã, tarde e noite) que cabe na tela, com visão por dia e filtros de voos, festas, beach club, passeios, comida e casa. Aba de passeios para decidir, com o buggy ponta a ponta com fotos, preços e links. Hospedagem e voos, custos com checklist.">
 <style>
 /* cores sem light-dark(): funciona em iPhones com iOS antigo */
 :root{color-scheme:light;
 --bg:#fbf4ea;--card:#ffffff;--ink:#2b1d14;--mute:#6b5646;--line:#f0e2cf;--sea:#c2471f;--sea-ink:#ad3d17;
---ok:#0b7a43;--ok-bg:#e3f6ec;--wait:#9a5800;--wait-bg:#fff1d9;--idea:#5b3fb0;--idea-bg:#efeafd;--me:#c2185b;--me-bg:#fdeaf2;
+--ok:#0b7a43;--ok-bg:#e3f6ec;--wait:#9a5800;--wait-bg:#fff1d9;--idea:#5b3fb0;--idea-bg:#efeafd;--me:#c2185b;--me-bg:#fdeaf2;--night:rgba(90,40,10,.05);
 --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(80,40,10,.06);
 --safe-b:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
 --bg:#1b120c;--card:#2a1c14;--ink:#fbefe4;--mute:#cdb6a1;--line:#43301f;--sea-ink:#ffa070;
---ok:#4ad295;--ok-bg:#0f3324;--wait:#ffc062;--wait-bg:#3a2a0e;--idea:#bca8ff;--idea-bg:#251d42;--me:#ff86b6;--me-bg:#3d1527}}
+--ok:#4ad295;--ok-bg:#0f3324;--wait:#ffc062;--wait-bg:#3a2a0e;--idea:#bca8ff;--idea-bg:#251d42;--me:#ff86b6;--me-bg:#3d1527;--night:rgba(0,0,0,.22)}}
 :root[data-theme=dark]{color-scheme:dark;
 --bg:#1b120c;--card:#2a1c14;--ink:#fbefe4;--mute:#cdb6a1;--line:#43301f;--sea-ink:#ffa070;
---ok:#4ad295;--ok-bg:#0f3324;--wait:#ffc062;--wait-bg:#3a2a0e;--idea:#bca8ff;--idea-bg:#251d42;--me:#ff86b6;--me-bg:#3d1527}
+--ok:#4ad295;--ok-bg:#0f3324;--wait:#ffc062;--wait-bg:#3a2a0e;--idea:#bca8ff;--idea-bg:#251d42;--me:#ff86b6;--me-bg:#3d1527;--night:rgba(0,0,0,.22)}
 .nojs{background:#fff1d9;color:#5a3500;border:2px solid #9a5800;border-radius:16px;padding:16px;margin:12px 0;font-weight:600}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -34,6 +34,7 @@ button,input,select{font:inherit;color:inherit}
 .top{background:linear-gradient(120deg,#b83f19 0%,#cf5626 55%,#d9692c 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 14px}
 .top h1{font-size:20px;font-weight:800}
 .top .sub{font-size:13.5px;color:#ffeadb;margin-top:2px}
+.top .sub b{color:#fff}
 main{max-width:720px;margin:0 auto;padding:14px 16px 28px}
 .tab{display:none}.tab.on{display:block;animation:fade .25s ease-out}
 h2.ttl{font-size:24px;margin:8px 2px 4px}
@@ -46,28 +47,18 @@ h2.ttl{font-size:24px;margin:8px 2px 4px}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .b-c{background:var(--ok-bg);color:var(--ok)}.b-a{background:var(--wait-bg);color:var(--wait)}.b-s{background:var(--idea-bg);color:var(--idea)}.b-me{background:var(--me-bg);color:var(--me)}
 .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px;background:var(--wait-bg);color:var(--wait);white-space:nowrap;vertical-align:1px}
-.tag.me{background:var(--me-bg);color:var(--me)}.tag.s{background:var(--idea-bg);color:var(--idea)}
 .sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 4px 10px;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
-.sec:first-child{margin-top:6px}
-.link{-webkit-appearance:none;appearance:none;border:0;background:none;cursor:pointer;color:var(--sea-ink);font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;min-height:44px;padding:0 2px;font-family:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .hs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px 2px}
-.hs::-webkit-scrollbar{display:none}.hs .chip{flex:none}
+.hs::-webkit-scrollbar{display:none}.hs>*{flex:none}
 .chip{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);cursor:pointer}
 .btn.pri{background:var(--sea);border-color:var(--sea);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .row.two{flex-wrap:nowrap}.row.two .btn{flex:1 1 auto;padding:0 10px;white-space:nowrap}
-/* contagem */
-.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
-.cd{display:flex;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums;margin-top:2px}
-.cd b{font-size:30px;font-weight:800;color:var(--sea-ink);line-height:1}
-.cd span{font-size:13px;color:var(--mute);font-weight:700;margin-right:8px}
-.hero .when{text-align:right;font-size:13px;color:var(--mute);font-weight:600;line-height:1.3;flex:none}
-.hero .when b{display:block;color:var(--ink);font-size:15px}
 /* linha de item (toque abre a gaveta) */
-.ri{-webkit-appearance:none;appearance:none;border:0;background:none;font-family:inherit;color:inherit;text-align:left;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 14px 10px 16px;cursor:pointer;border-top:1px solid var(--line);position:relative}
+.ri{-webkit-appearance:none;appearance:none;border:0;background:none;font-family:inherit;color:inherit;text-align:left;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 14px 10px 16px;cursor:pointer;border-top:1px solid var(--line);position:relative;text-decoration:none}
 .ri:first-child{border-top:0}
 .ri:active{background:var(--bg)}
 .ri:focus-visible{outline:3px solid var(--me);outline-offset:-3px;border-radius:18px}
@@ -78,27 +69,21 @@ h2.ttl{font-size:24px;margin:8px 2px 4px}
 .ri .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.3}
 .ri .mt{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chev{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;color:var(--mute);flex:none;transition:transform .2s}
-.morebtn{-webkit-appearance:none;appearance:none;border:0;border-top:1px solid var(--line);background:none;font-family:inherit;width:100%;min-height:48px;color:var(--sea-ink);font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-.morebtn[aria-expanded=true] .chev{transform:rotate(180deg)}
-.morebtn .chev{color:inherit;width:18px;height:18px}
 /* sanfona */
 .acc-h{-webkit-appearance:none;appearance:none;border:0;background:none;font-family:inherit;color:inherit;text-align:left;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 14px 12px 16px;cursor:pointer;font-weight:700;font-size:16px}
 .acc-h .cnt{margin-left:auto;color:var(--mute);font-weight:600;font-size:14px;white-space:nowrap}
 .acc-h[aria-expanded=true] .chev{transform:rotate(180deg)}
 .acc-b{padding:0 16px 16px;animation:fade .25s ease-out}
 .acc+.acc{border-top:1px solid var(--line)}
-/* atalhos */
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:700;text-align:center;padding:8px 4px}
-.tile span{font-size:22px;line-height:1}
-.tile:active{transform:scale(.97)}
-/* pessoas */
 .people{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .p{font-size:14px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
 .p.me{background:var(--me-bg);border-color:var(--me);color:var(--me)}
-.av{display:flex;flex:none}
-.av i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;background:var(--bg);border:2px solid var(--card);margin-left:-8px;color:var(--sea-ink)}
-.av i:first-child{margin-left:0}.av i.me{background:var(--me-bg);color:var(--me)}
+/* destaque: decidir passeios */
+.cta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;background:var(--me-bg);border:1.5px solid var(--me);border-radius:18px;padding:12px 14px;margin:6px 0 12px;min-height:64px}
+.cta .ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:20px}
+.cta b{display:block;font-size:15.5px}
+.cta span.m{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.cta .chev{color:var(--me);margin-left:auto}
 /* casa */
 .hhead{display:flex;gap:14px;align-items:center}
 .hhead .ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px}
@@ -120,23 +105,21 @@ h2.ttl{font-size:24px;margin:8px 2px 4px}
 .chk small{color:var(--mute);margin-left:auto;font-size:12px;white-space:nowrap}
 .add{display:flex;gap:8px;margin-top:12px}
 .add input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
-.vote{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px;margin:7px 0}
-.vote i{display:block;height:10px;border-radius:5px;background:var(--sea)}
-.vote b{text-align:right;font-variant-numeric:tabular-nums}
 .empty{text-align:center;color:var(--mute);padding:30px 10px}
 nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--safe-b);box-shadow:0 -4px 14px rgba(0,0,0,.06)}
-nav.bar div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:720px;margin:0 auto}
-nav.bar button{appearance:none;-webkit-appearance:none;border:0;background:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;color:var(--mute);font-size:11.5px;font-weight:700;text-align:center;padding:4px 2px}
+nav.bar div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;margin:0 auto}
+nav.bar button{appearance:none;-webkit-appearance:none;border:0;background:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);font-size:12px;font-weight:700;text-align:center;padding:4px 2px;position:relative}
 nav.bar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.bar button[aria-current=page]{color:var(--sea-ink)}
+.nb{position:absolute;top:8px;left:50%;margin-left:8px;width:10px;height:10px;border-radius:50%;background:var(--me);border:2px solid var(--card)}
 .toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:40}
 .toast.show{opacity:1;transform:translateX(-50%)}
-/* cronograma */
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* cores das categorias */
 .c-voo{--cc:#6d4bd1;--cb:#efeafd}.c-noite{--cc:#a3164f;--cb:#fbe2ec}.c-beach{--cc:#c27700;--cb:#fff0cf}
 .c-passeio{--cc:#e0405a;--cb:#fde4e8}.c-comida{--cc:#8a4a1c;--cb:#f5e4d4}.c-casa{--cc:#7a6655;--cb:#efe6dc}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .c-voo{--cc:#b9a2ff;--cb:#2a2148}:root:not([data-theme=light]) .c-noite{--cc:#ff7fb0;--cb:#3d1527}:root:not([data-theme=light]) .c-beach{--cc:#ffc062;--cb:#3a2a0e}:root:not([data-theme=light]) .c-passeio{--cc:#ff8a9c;--cb:#3d1a20}:root:not([data-theme=light]) .c-comida{--cc:#e3a77a;--cb:#3a2414}:root:not([data-theme=light]) .c-casa{--cc:#cdb6a1;--cb:#33261c}}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;background:var(--cc);vertical-align:1px;margin-right:2px}
+/* roteiro */
 .rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 6px}
 .rhead h2{margin:0;font-size:24px}
 .seg{display:inline-flex;background:var(--line);border-radius:13px;padding:2px;flex:none}
@@ -154,59 +137,69 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .gcount{font-size:13px;color:var(--mute);font-weight:600;margin-left:auto}
 .gpanel{padding:14px 16px;margin-bottom:12px}
 .gpanel select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-weight:600;font-size:15px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:12px}
-.legend i{display:inline-block;width:18px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin:10px 4px 0}
+.legend i{display:inline-block;width:16px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .legend .stripe{background:repeating-linear-gradient(135deg,var(--line) 0,var(--line) 4px,var(--card) 4px,var(--card) 7px);border:1px solid var(--line)}
-.gwrap{position:relative;overflow:auto;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);min-height:340px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
-.g{display:grid;width:max-content;min-width:100%}
-.gc{border-right:1px solid var(--line)}
-.gc:last-child{border-right:0}
-.gh{position:sticky;top:0;z-index:3;background:var(--card);padding:9px 6px;text-align:center;font-size:14px;border-bottom:1px solid var(--line);white-space:nowrap}
-.gh b{font-weight:800}
-.gh em,.ldh em{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--me);text-transform:uppercase;letter-spacing:.04em}
-.gh.today{background:var(--me-bg)}
-.corner{position:sticky;top:0;left:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-.gl,.gaxis{position:sticky;left:0;z-index:2;background:var(--card)}
-.gl{font-size:10.5px;color:var(--mute);font-weight:700;text-align:center;padding:8px 2px;border-bottom:1px solid var(--line);line-height:1.25}
-.gad{padding:6px;display:flex;flex-direction:column;gap:5px;border-bottom:2px solid var(--line);background:var(--bg)}
-.gnone{color:var(--mute);font-size:13px;text-align:center;padding:6px 0}
-.gaxis span{position:absolute;right:6px;top:0;margin-top:2px;font-size:11.5px;font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
-.gaxis span.odd{font-weight:600;opacity:.6;font-size:10.5px}
-.gcol{position:relative;background-image:repeating-linear-gradient(to bottom,var(--line) 0,var(--line) 1px,transparent 1px,transparent 36px)}
-.gcol::before{content:"";position:absolute;left:0;right:0;top:432px;bottom:0;background:rgba(90,40,10,.045);pointer-events:none}
-.blk,.pill{-webkit-appearance:none;appearance:none;border:0;border-left:4px solid var(--cc);background:var(--cb);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.08);animation:pop .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms);transition:transform .15s,box-shadow .15s}
-.blk{position:absolute;padding:4px 6px;overflow:hidden;display:flex;flex-direction:column;gap:1px;font-size:12.5px;line-height:1.25;z-index:1}
-.blk b{flex:none;font-weight:800;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.blk span{color:var(--mute);font-size:11.5px;font-weight:600;flex:none}
-.blk.short{padding:2px 6px;gap:0}.blk.short b,.blk.short span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.blk .more{margin-top:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--cc)}
-.pill{padding:7px 8px;font-size:12.5px;font-weight:700;min-height:38px;line-height:1.25}
-.blk:active,.pill:active{transform:scale(.97)}
+/* tabela da semana: cabe na tela, sem arrastar */
+.wk{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.wh{position:sticky;top:0;z-index:2;background:var(--card);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:center;padding:10px 2px 8px;border-bottom:1px solid var(--line)}
+.wh.nt{background:var(--card)}
+.wd{-webkit-appearance:none;appearance:none;border:0;border-top:1px solid var(--line);background:var(--bg);font-family:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:8px 2px;font-size:16px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.wd b{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.wd em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--me);text-transform:uppercase;margin-top:3px}
+.wd.today{background:var(--me-bg);box-shadow:inset 3px 0 0 var(--me)}
+.wc{border-top:1px solid var(--line);border-left:1px solid var(--line);padding:4px;display:flex;flex-direction:column;gap:4px;min-height:52px}
+.wc.nt{background:var(--night)}
+.wc.today{background:var(--me-bg)}
+.wk>.wh:nth-child(2),.wk>.wh:nth-child(3),.wk>.wh:nth-child(4){border-left:1px solid var(--line)}
+.ch{-webkit-appearance:none;appearance:none;border:0;border-left:3px solid var(--cc);background:var(--cb);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;border-radius:8px;padding:5px 5px 5px 6px;min-height:40px;font-size:12px;font-weight:700;line-height:1.2;display:block;width:100%;overflow:hidden;overflow-wrap:anywhere;animation:pop .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 12ms)}
+.ch i{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--cc);font-variant-numeric:tabular-nums}
+.ch:active{transform:scale(.96)}
 .tbdb{background:repeating-linear-gradient(135deg,var(--cb) 0,var(--cb) 8px,var(--card) 8px,var(--card) 12px)}
-.blk.mine,.pill.mine{box-shadow:0 0 0 2px var(--me),0 1px 2px rgba(0,0,0,.08)}
-.nowl{position:absolute;left:0;right:0;height:2px;background:var(--me);z-index:2;pointer-events:none}
-.nowl::before{content:"";position:absolute;left:-1px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--me);animation:pulse 1.6s infinite}
-.nowl em{position:absolute;right:4px;top:-18px;font-style:normal;font-size:11px;font-weight:800;color:var(--me)}
-/* lista por dia e turno */
-.lday{margin-bottom:6px}
-.ldh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:baseline;gap:8px;padding:14px 4px 6px;font-size:18px}
+.ch.mine{box-shadow:inset 0 0 0 2px var(--me)}
+/* visão por dia */
+.ldh{display:flex;align-items:baseline;gap:8px;padding:6px 4px 2px;font-size:18px}
 .ldh b{font-weight:800}
-.ldh em{display:inline;margin-left:4px}
-.lturn{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:10px 4px 6px}
+.ldh em{font-style:normal;font-size:11px;font-weight:800;color:var(--me);text-transform:uppercase}
+.lturn{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:14px 4px 6px}
 .lday .ri{animation:pop .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 18ms)}
 .lday .card.list{margin-bottom:4px}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+/* passeios */
+.alertbox{display:flex;gap:12px;align-items:flex-start;background:var(--me-bg);border:1.5px solid var(--me);border-radius:18px;padding:14px 16px;margin:6px 0 4px}
+.alertbox .ico{font-size:22px;line-height:1.2}
+.alertbox b{display:block;color:var(--me);font-size:16px}
+.alertbox p{margin:2px 0 0;font-size:14px}
+.pcard{padding:0;overflow:hidden}
+.cover{position:relative;aspect-ratio:16/9;background:var(--cb,var(--line))}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}
+.cover .badge{position:absolute;left:12px;top:12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cover small{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.pbody{padding:16px 18px 18px}
+.pbody h3{font-size:20px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kv div{background:var(--bg);border-radius:12px;padding:9px 10px;font-size:12px;color:var(--mute);font-weight:600;line-height:1.25}
+.kv b{display:block;color:var(--ink);font-size:15px;margin-top:2px}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:14px;font-size:13.5px;font-weight:700}
+.route span{background:var(--cb);color:var(--ink);border-radius:99px;padding:4px 10px}
+.route i{font-style:normal;color:var(--mute)}
+.gal{display:flex;gap:8px;margin:14px -18px 0;padding:0 18px 2px}
+.gal figure{margin:0;flex:none;width:62%}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--line)}
+.gal figcaption{font-size:12.5px;font-weight:700;margin-top:4px}
+.gal figcaption small{display:block;font-weight:500;color:var(--mute);font-size:10.5px}
+.opt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.opt b{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(194,24,91,.55)}100%{box-shadow:0 0 0 12px rgba(194,24,91,0)}}
 /* gaveta */
 .sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;visibility:hidden;transition:visibility 0s .3s}
 .sheet.on{visibility:visible;transition:visibility 0s}
 .sbg{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(30,12,4,.45);opacity:0;transition:opacity .25s}
 .sheet.on .sbg{opacity:1}
-.spanel{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:85vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:26px 18px calc(22px + var(--safe-b));transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.spanel{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:26px 18px calc(22px + var(--safe-b));transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -8px 30px rgba(0,0,0,.18)}
 .spanel::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--line)}
 .sheet.on .spanel{transform:none}
-.sclose{position:absolute;right:12px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.sclose{position:absolute;right:12px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:24px;line-height:1;cursor:pointer;color:var(--ink);z-index:1}
 #sheetBody h3{font-size:20px;margin:8px 52px 0 0;line-height:1.25}
 #sheetBody .k{display:inline-flex;align-items:center;gap:6px}
 #sheetBody p{line-height:1.55}
@@ -216,6 +209,9 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .fact>span{flex:none;width:22px;text-align:center}
 .fact small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
 .slab{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:18px 0 4px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.links a:last-child{border-bottom:0}
+.links a small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
 dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 10px;margin:14px 0 0;font-size:15px}
 dt{color:var(--mute);font-weight:600}dd{margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -225,39 +221,35 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 
 <header class="top">
 <h1>Réveillon Maracaípe 2027</h1>
-<div class="sub">Ipojuca, PE · 26/12 a 02/01 · 15 pessoas</div>
+<div class="sub" id="sub">Ipojuca, PE · 26/12 a 02/01 · 15 pessoas</div>
 </header>
 
 <main>
 
 <div class="nojs" id="nojs">Esta prévia não roda o guia. No iPhone, toque em compartilhar e escolha <b>Abrir no Safari</b> (ou abra pelo link do guia).</div>
 
-<section class="tab on" id="t-resumo">
-<div class="card hero" id="hero"></div>
-<div class="sec"><span>Para você, Pé</span></div>
-<div class="card list" id="meList"></div>
-<div class="sec" id="nextSec"><span>Próximos</span><button class="link" type="button" data-go="roteiro">Cronograma completo</button></div>
-<div class="card list" id="nextList"></div>
-<div class="sec">Atalhos</div>
-<div class="tiles" id="tiles"></div>
-<div class="sec">Grupo</div>
-<div class="card list" id="grp"></div>
-</section>
-
-<section class="tab" id="t-roteiro">
-<div class="rhead"><h2>Cronograma</h2><div class="seg" id="gView" role="group" aria-label="Formato"><button type="button" data-v="grade">Grade</button><button type="button" data-v="lista">Lista</button></div></div>
+<section class="tab on" id="t-roteiro">
+<div class="rhead"><h2>Cronograma</h2><div class="seg" id="gView" role="group" aria-label="Formato"><button type="button" data-v="semana">Semana</button><button type="button" data-v="dia">Dia</button></div></div>
+<button type="button" class="cta" data-go="passeios"><span class="ico" aria-hidden="true">🧭</span><span><b>Falta decidir os passeios</b><span class="m">Comece pelo buggy ponta a ponta</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <div class="chips hs" id="catChips" role="group" aria-label="O que mostrar"></div>
-<div class="chips hs" id="gDays" role="group" aria-label="Dias"></div>
+<div class="chips hs" id="gDays" role="group" aria-label="Dia"></div>
 <div class="gbar"><button type="button" class="chip" id="gMore" aria-expanded="false" aria-controls="gPanel">Filtros<i class="fdot" id="gDot" hidden></i><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="gcount" id="gCount" aria-live="polite"></span></div>
 <div class="card gpanel" id="gPanel" hidden>
 <label class="k" for="gWho">Ver a agenda de</label>
 <select id="gWho" style="margin-top:6px"></select>
 <div class="row"><button type="button" class="chip" id="gOnly" aria-pressed="false">Só confirmados</button><button type="button" class="chip" id="gReset">Limpar filtros</button></div>
-<div class="legend"><span><i style="background:var(--card);border:1px solid var(--line)"></i>Confirmado</span><span><i class="stripe"></i>A confirmar</span><span><i style="border:2px solid var(--me)"></i>Você está</span></div>
 </div>
-<div class="gwrap" id="gwrap"><div id="grid"></div></div>
-<div id="glist"></div>
-<div id="undated"></div>
+<div id="gout"></div>
+<div class="legend" id="legend"><span><i class="stripe"></i>A confirmar</span><span><i style="box-shadow:inset 0 0 0 2px var(--me)"></i>Você está</span><span>Toque num item para ver detalhes</span></div>
+</section>
+
+<section class="tab" id="t-passeios">
+<h2 class="ttl">Passeios</h2>
+<div class="alertbox"><span class="ico" aria-hidden="true">⚠️</span><div><b>Nenhum passeio fechado ainda</b><p>O buggy é o mais urgente: em 21/12 o BORA tinha só 1 buggy sobrando para o dia 27.</p></div></div>
+<div class="sec">Para decidir primeiro</div>
+<div id="buggy"></div>
+<div class="sec">Outras ideias · fotos e links em breve</div>
+<div class="card list" id="ideas"></div>
 </section>
 
 <section class="tab" id="t-casa">
@@ -272,6 +264,8 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 <p class="note">Sem voo de volta no grupo: Sandy, Chaud, Biau e Manu.</p>
 <div class="sec">Transporte</div>
 <div class="card list" id="transp"></div>
+<div class="sec">Grupo</div>
+<div class="card list" id="grp"></div>
 </section>
 
 <section class="tab" id="t-custos">
@@ -284,18 +278,6 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 <div class="sec">O que levar</div>
 <div class="card list chk"><div class="acc"><button type="button" class="acc-h" aria-expanded="false"><span>Checklist</span><span class="cnt" id="packCnt"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="acc-b" hidden><p class="muted" style="margin:0 0 4px">Fica salvo neste celular.</p><div id="pack"></div>
 <form class="add" id="addForm"><input id="newItem" placeholder="Adicionar item" aria-label="Adicionar item à lista"><button class="btn pri" type="submit">Adicionar</button></form></div></div></div>
-</section>
-
-<section class="tab" id="t-aberto">
-<h2 class="ttl">Em aberto</h2>
-<div class="sec">Envolvem você</div>
-<div class="card list" id="openMe"></div>
-<div class="sec">Do grupo</div>
-<div class="card list" id="openGrp"></div>
-<div class="sec">Ideias de passeio</div>
-<div class="card list" id="ideas"></div>
-<div class="sec">Enquete</div>
-<div class="card list" id="poll"></div>
 </section>
 
 </main>
@@ -316,10 +298,11 @@ const AIR="Aeroporto Internacional do Recife, Recife - PE";
 const TBD='<span class="tbd">A confirmar</span>';
 const NIGHT=["Sandy","Kualho","Pedro","Vitão","Joice","Tik","Ismechi","Pé","Decibeis","Geo","Isinha","Anne","Chaud"];
 const BEACH=["Decibeis","Geo","Isinha","Anne","Chaud"];
-const L_AIRBNB="https://www.airbnb.com/l/qFVHVfr3", L_SYMPLA="https://www.sympla.com.br/evento/reveillon-amore-2027/3390641?d=BORA", L_TRANSFER="https://bit.ly/Tranafer-Amore";
+const BUGGY_WHO=["Kualho","Sandy","Tik","Joice","Pedro","Chaud","Geo","Pé"];
+const L_AIRBNB="https://www.airbnb.com/l/qFVHVfr3", L_TRANSFER="https://bit.ly/Tranafer-Amore";
 
 /* st: c = confirmado · a = confirmado, falta dado · o = em aberto · s = sugestão
-   s/e = hora de início/fim no eixo do dia (6 a 30; 26 = 2h da madrugada seguinte). Sem s = dia todo / sem horário */
+   s/e = hora de início/fim (6 a 30; 26 = 2h da madrugada seguinte). Sem s = dia todo / sem horário. ab = nome curto na tabela */
 const DAYS=[["26","Sáb","26/12"],["27","Dom","27/12"],["28","Seg","28/12"],["29","Ter","29/12"],["30","Qua","30/12"],["31","Qui","31/12"],["01","Sex","01/01"],["02","Sáb","02/01"]];
 const CATS=[["voo","Voos"],["noite","Festas à noite"],["beach","Beach club"],["passeio","Passeios"],["comida","Comida"],["casa","Casa"]];
 const CI={voo:"✈️",noite:"🎶",beach:"🏖️",passeio:"🧭",comida:"🍽️",casa:"🏠"};
@@ -327,39 +310,39 @@ const FL=1;
 const DIAR="Diarista de 27/12 a 01/01: limpeza, café da manhã e comida. Entra no rateio de comida (R$ 600 por pessoa, estimativa).";
 const BEACHNO="11h–21h, shows a partir das 17h. Não é open bar. Pode sair e voltar com o mesmo ingresso.";
 const it=[
-{d:"26",cat:"casa",ti:"Check-in na casa",t:TBD,pl:"Casa (Airbnb)",ad:HOUSE,no:"Horário de check-in não aparece na conversa. Portaria pede nome e CPF de todos: o Pé está fazendo o cadastro.",org:"Sandy e Pé",st:"a",who:people},
-{d:"26",cat:"comida",ti:"Compras do 1º dia",t:TBD,pl:"Mercado",ad:"Mercadinho Santo Antônio, Av. Sertânia, Maracaípe, Ipojuca - PE",no:"Itens de limpeza, café da manhã e uma almojanta para antes e depois das festas. Bebida alcoólica não entra. Quem vai e onde: a confirmar.",org:"Sandy",st:"a",who:[]},
-{d:"26",s:14.92,e:14.92+FL,cat:"voo",ti:"Vitão chega",t:"14h55",sub:"SJP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 12h00.",org:"Vitão",st:"c",who:["Vitão"]},
-{d:"26",s:18,e:27,cat:"beach",ti:"Felipe Amorim, Syon Trio, Kelner",t:"18h–3h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:"Até 3h. Não é open bar. O guia do BORA traz 18h numa página e 20h em outra. Decibeis pretende vender este dia.",org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"26",s:20,e:20+FL,cat:"voo",ti:"Geo chega",t:"20h00",sub:"UDI → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 17h15.",org:"Geo",st:"c",who:["Geo"]},
-{d:"26",s:21.75,e:21.75+FL,cat:"voo",ti:"Isinha e Anne chegam",t:"21h45 / 21h50",sub:"UBA e UDI → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Isinha sai 11h05 de UBA. Anne sai 14h55 de UDI, com conexão em BH.",org:"Isinha e Anne",st:"c",who:["Isinha","Anne"]},
-{d:"26",s:22.75,e:22.75+FL,cat:"voo",ti:"Turma de Ribeirão chega",t:"22h45",sub:"RAO → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 19h50. Transporte até a casa: a confirmar.",org:"Pé",st:"a",who:["Ismechi","Pé","Decibeis","Joice","Tik"]},
-{d:"26",s:26.25,e:26.25+FL,cat:"voo",ti:"Kualho e Pedro chegam",t:"2h15 (madrugada do 27)",sub:"VCP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Saem 23h10 do dia 26.",org:"Kualho",st:"c",who:["Kualho","Pedro"]},
-{d:"27",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
-{d:"27",s:9,e:13,cat:"passeio",ti:"Super Buggy BORA",t:"9h–13h",sub:"R$ 500 por buggy · em aberto",pl:"Saída a confirmar; termina com DJ no Coqueiral de Maracaípe",ad:"Coqueiral de Maracaípe, Ipojuca - PE",no:"Até 4 pessoas por buggy. Toparam: Kualho, Sandy, Tik, Joice, Pedro, Chaud, Geo e Pé. Em 21/12 restava 1 buggy; a Chaud sugeriu fechar por fora ou em outro dia. Ninguém pagou ainda.",org:"BORA",st:"o",who:["Kualho","Sandy","Tik","Joice","Pedro","Chaud","Geo","Pé"]},
-{d:"27",s:11,e:21,cat:"beach",ti:"Xand Avião, Belo, Ariel B, Korossy",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"27",s:22,e:30,cat:"noite",ti:"Ivete Sangalo, Dennis, CIX",t:"22h–6h",sub:"Noturna Muvuka · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. Você (Pé) disse que não faz questão da Ivete.",org:"Réveillon Amoré",st:"c",who:NIGHT},
-{d:"28",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
-{d:"28",s:11,e:21,cat:"beach",ti:"João Gomes, Léo Santana, Tília",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"28",s:22,e:30,cat:"noite",ti:"Vintage Culture, Departamento, Doozie",t:"22h–6h",sub:"Noturna Memories · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. Chaud e Decibeis vão vender este dia.",org:"Réveillon Amoré",st:"c",who:NIGHT.filter(n=>n!=="Chaud"&&n!=="Decibeis")},
-{d:"29",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
-{d:"29",s:11,e:21,cat:"beach",ti:"Matheus & Kauan, Timbalada, Locos",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO+" É a diurna mais votada (7 votos). Você (Pé) citou como possível diurna.",org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"29",s:22,e:30,cat:"noite",ti:"Luan Santana, Henry Freitas, Felipe Mar",t:"22h–6h",sub:"Noturna Bênção · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. A noturna mais votada (11 votos). Uma das suas prioridades.",org:"Réveillon Amoré",st:"c",who:NIGHT},
-{d:"30",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
-{d:"30",s:11,e:21,cat:"beach",ti:"Menos É Mais, Matheus Fernandes, Math Gomes",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
-{d:"30",s:22,e:30,cat:"noite",ti:"Pedro Sampaio, Léo Foguete, Korossy",t:"22h–6h",sub:"Noturna Borogodó · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. A Ismechi procura 2 ingressos femininos deste dia.",org:"Réveillon Amoré",st:"c",who:NIGHT},
-{d:"31",cat:"comida",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
-{d:"31",s:20,e:30,cat:"noite",ti:"Virada: Nattan, Jammil, Rafa Mesquita, Kelner",t:"20h–10h",sub:"Virada Amoré · open bar e open food",pl:"Arena Amoré",ad:FEST,no:"Até 10h do dia 1º, open bar e open food, com After Amoré. Uma das suas prioridades.",org:"Réveillon Amoré",st:"c",who:NIGHT},
-{d:"01",cat:"comida",ti:"Último dia da diarista",t:"Dia todo",pl:"Casa",ad:HOUSE,no:"A mensagem diz \"27/12 ao 01/12\": tudo indica que é 01/01.",org:"Sandy",st:"a",who:people},
-{d:"01",s:6,e:10,cat:"noite",ti:"After Amoré (continuação da virada)",t:"até 10h",sub:"Espaço do beach club",pl:"Moréa Beach Club",ad:FEST,no:"Ao amanhecer a virada passa para o espaço do beach club e vai até 10h.",org:"Réveillon Amoré",st:"c",who:NIGHT},
-{d:"02",cat:"casa",ti:"Check-out da casa",t:TBD,pl:"Casa",ad:HOUSE,no:"Horário de check-out não aparece na conversa. Quem volta à noite precisa de um plano para o dia.",org:"Sandy",st:"a",who:people},
-{d:"02",s:8.67,e:8.67+FL,cat:"voo",ti:"Decibeis volta",t:"8h40",sub:"REC → SJP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 14h45.",org:"Decibeis",st:"c",who:["Decibeis"]},
-{d:"02",s:8.92,e:8.92+FL,cat:"voo",ti:"Tik e Joice voltam",t:"8h55",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 14h40.",org:"Tik",st:"c",who:["Tik","Joice"]},
-{d:"02",s:12.58,e:12.58+FL,cat:"voo",ti:"Geo e Anne voltam",t:"12h35",sub:"REC → GRU · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 15h50.",org:"Geo",st:"c",who:["Geo","Anne"]},
-{d:"02",s:13.08,e:13.08+FL,cat:"voo",ti:"Kualho volta",t:"13h05",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 16h20.",org:"Kualho",st:"c",who:["Kualho"]},
-{d:"02",s:13.25,e:13.25+FL,cat:"voo",ti:"Isinha volta",t:"13h15",sub:"REC → UBA · Latam",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 19h00.",org:"Isinha",st:"c",who:["Isinha"]},
-{d:"02",s:17.33,e:17.33+FL,cat:"voo",ti:"Pedro volta",t:"17h20",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 20h35.",org:"Pedro",st:"c",who:["Pedro"]},
-{d:"02",s:22.5,e:22.5+FL,cat:"voo",ti:"Pé, Ismechi e Vitão voltam",t:"22h30",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 6h15 do dia 03/01. O dia depois do check-out ainda não tem plano.",org:"Pé",st:"c",who:["Pé","Ismechi","Vitão"]}
+{d:"26",cat:"casa",ab:"Check-in",ti:"Check-in na casa",t:TBD,pl:"Casa (Airbnb)",ad:HOUSE,no:"Horário de check-in não aparece na conversa. Portaria pede nome e CPF de todos: o Pé está fazendo o cadastro.",org:"Sandy e Pé",st:"a",who:people},
+{d:"26",cat:"comida",ab:"Compras",ti:"Compras do 1º dia",t:TBD,pl:"Mercado",ad:"Mercadinho Santo Antônio, Av. Sertânia, Maracaípe, Ipojuca - PE",no:"Itens de limpeza, café da manhã e uma almojanta para antes e depois das festas. Bebida alcoólica não entra. Quem vai e onde: a confirmar.",org:"Sandy",st:"a",who:[]},
+{d:"26",s:14.92,e:14.92+FL,cat:"voo",ab:"Vitão chega",ti:"Vitão chega",t:"14h55",sub:"SJP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 12h00.",org:"Vitão",st:"c",who:["Vitão"]},
+{d:"26",s:18,e:27,cat:"beach",ab:"Felipe Amorim",ti:"Felipe Amorim, Syon Trio, Kelner",t:"18h–3h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:"Até 3h. Não é open bar. O guia do BORA traz 18h numa página e 20h em outra. Decibeis pretende vender este dia.",org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"26",s:20,e:20+FL,cat:"voo",ab:"Geo chega",ti:"Geo chega",t:"20h00",sub:"UDI → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 17h15.",org:"Geo",st:"c",who:["Geo"]},
+{d:"26",s:21.75,e:21.75+FL,cat:"voo",ab:"Isinha e Anne",ti:"Isinha e Anne chegam",t:"21h45 / 21h50",sub:"UBA e UDI → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Isinha sai 11h05 de UBA. Anne sai 14h55 de UDI, com conexão em BH.",org:"Isinha e Anne",st:"c",who:["Isinha","Anne"]},
+{d:"26",s:22.75,e:22.75+FL,cat:"voo",ab:"Ribeirão chega",ti:"Turma de Ribeirão chega",t:"22h45",sub:"RAO → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 19h50. Transporte até a casa: a confirmar.",org:"Pé",st:"a",who:["Ismechi","Pé","Decibeis","Joice","Tik"]},
+{d:"26",s:26.25,e:26.25+FL,cat:"voo",ab:"Kualho e Pedro",ti:"Kualho e Pedro chegam",t:"2h15 (madrugada do 27)",sub:"VCP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Saem 23h10 do dia 26.",org:"Kualho",st:"c",who:["Kualho","Pedro"]},
+{d:"27",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"27",s:9,e:13,cat:"passeio",ab:"Buggy BORA",ti:"Super Buggy BORA",t:"9h–13h",sub:"R$ 500 por buggy · em aberto",pl:"Saída a confirmar; termina com DJ no Coqueiral de Maracaípe",ad:"Coqueiral de Maracaípe, Ipojuca - PE",no:"Até 4 pessoas por buggy. Toparam: Kualho, Sandy, Tik, Joice, Pedro, Chaud, Geo e Pé. Em 21/12 restava 1 buggy; a Chaud sugeriu fechar por fora ou em outro dia. Ninguém pagou ainda.",org:"BORA",st:"o",who:BUGGY_WHO},
+{d:"27",s:11,e:21,cat:"beach",ab:"Xand Avião",ti:"Xand Avião, Belo, Ariel B, Korossy",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"27",s:22,e:30,cat:"noite",ab:"Ivete",ti:"Ivete Sangalo, Dennis, CIX",t:"22h–6h",sub:"Noturna Muvuka · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. Você (Pé) disse que não faz questão da Ivete.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"28",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"28",s:11,e:21,cat:"beach",ab:"João Gomes",ti:"João Gomes, Léo Santana, Tília",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"28",s:22,e:30,cat:"noite",ab:"Vintage Culture",ti:"Vintage Culture, Departamento, Doozie",t:"22h–6h",sub:"Noturna Memories · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. Chaud e Decibeis vão vender este dia.",org:"Réveillon Amoré",st:"c",who:NIGHT.filter(n=>n!=="Chaud"&&n!=="Decibeis")},
+{d:"29",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"29",s:11,e:21,cat:"beach",ab:"Matheus & Kauan",ti:"Matheus & Kauan, Timbalada, Locos",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO+" É a diurna mais votada (7 votos). Você (Pé) citou como possível diurna.",org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"29",s:22,e:30,cat:"noite",ab:"Luan Santana",ti:"Luan Santana, Henry Freitas, Felipe Mar",t:"22h–6h",sub:"Noturna Bênção · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. A noturna mais votada (11 votos). Uma das suas prioridades.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"30",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"30",s:11,e:21,cat:"beach",ab:"Menos É Mais",ti:"Menos É Mais, Matheus Fernandes, Math Gomes",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
+{d:"30",s:22,e:30,cat:"noite",ab:"Pedro Sampaio",ti:"Pedro Sampaio, Léo Foguete, Korossy",t:"22h–6h",sub:"Noturna Borogodó · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. A Ismechi procura 2 ingressos femininos deste dia.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"31",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"31",s:20,e:30,cat:"noite",ab:"Virada",ti:"Virada: Nattan, Jammil, Rafa Mesquita, Kelner",t:"20h–10h",sub:"Virada Amoré · open bar e open food",pl:"Arena Amoré",ad:FEST,no:"Até 10h do dia 1º, open bar e open food, com After Amoré. Uma das suas prioridades.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"01",cat:"comida",daily:1,ab:"Diarista",ti:"Último dia da diarista",t:"Dia todo",pl:"Casa",ad:HOUSE,no:"A mensagem diz \"27/12 ao 01/12\": tudo indica que é 01/01.",org:"Sandy",st:"a",who:people},
+{d:"01",s:6,e:10,cat:"noite",ab:"After Amoré",ti:"After Amoré (continuação da virada)",t:"até 10h",sub:"Espaço do beach club",pl:"Moréa Beach Club",ad:FEST,no:"Ao amanhecer a virada passa para o espaço do beach club e vai até 10h.",org:"Réveillon Amoré",st:"c",who:NIGHT},
+{d:"02",cat:"casa",ab:"Check-out",ti:"Check-out da casa",t:TBD,pl:"Casa",ad:HOUSE,no:"Horário de check-out não aparece na conversa. Quem volta à noite precisa de um plano para o dia.",org:"Sandy",st:"a",who:people},
+{d:"02",s:8.67,e:8.67+FL,cat:"voo",ab:"Decibeis",ti:"Decibeis volta",t:"8h40",sub:"REC → SJP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 14h45.",org:"Decibeis",st:"c",who:["Decibeis"]},
+{d:"02",s:8.92,e:8.92+FL,cat:"voo",ab:"Tik e Joice",ti:"Tik e Joice voltam",t:"8h55",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 14h40.",org:"Tik",st:"c",who:["Tik","Joice"]},
+{d:"02",s:12.58,e:12.58+FL,cat:"voo",ab:"Geo e Anne",ti:"Geo e Anne voltam",t:"12h35",sub:"REC → GRU · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 15h50.",org:"Geo",st:"c",who:["Geo","Anne"]},
+{d:"02",s:13.08,e:13.08+FL,cat:"voo",ab:"Kualho",ti:"Kualho volta",t:"13h05",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 16h20.",org:"Kualho",st:"c",who:["Kualho"]},
+{d:"02",s:13.25,e:13.25+FL,cat:"voo",ab:"Isinha",ti:"Isinha volta",t:"13h15",sub:"REC → UBA · Latam",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 19h00.",org:"Isinha",st:"c",who:["Isinha"]},
+{d:"02",s:17.33,e:17.33+FL,cat:"voo",ab:"Pedro",ti:"Pedro volta",t:"17h20",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 20h35.",org:"Pedro",st:"c",who:["Pedro"]},
+{d:"02",s:22.5,e:22.5+FL,cat:"voo",ab:"Pé, Ismechi, Vitão",ti:"Pé, Ismechi e Vitão voltam",t:"22h30",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 6h15 do dia 03/01. O dia depois do check-out ainda não tem plano.",org:"Pé",st:"c",who:["Pé","Ismechi","Vitão"]}
 ];
 
 const idas=[["25/12","13h15","16h25","CGH → REC · Latam",["Sandy"]],["26/12","11h05","21h45","UBA → REC · Azul",["Isinha"]],["26/12","12h00","14h55","SJP → REC · Azul",["Vitão"]],["26/12","14h55","21h50","UDI → REC · Azul (conexão BH)",["Anne"]],["26/12","17h15","20h00","UDI → REC · Azul",["Geo"]],["26/12","19h50","22h45","RAO → REC · Azul",["Ismechi","Pé","Decibeis","Joice","Tik"]],["26/12","23h10","2h15 (27/12)","VCP → REC · Azul",["Kualho","Pedro"]]];
@@ -370,39 +353,16 @@ let decPaid=[],decOpen=[];
 
 const pack=[["Chinelo (o caminho das festas é areia)","do grupo"],["Tênis para o aeroporto","do grupo"],["Roupa branca para a virada",""],["Documento com foto",""],["Facial cadastrada no app dos ingressos","do grupo"],["Carregador bivolt (casa provavelmente 220 V)","do grupo"],["Protetor solar e boné",""],["Remédios de uso contínuo","guia BORA"],["Power bank",""],["Roupa de cama e toalha, se a casa não tiver","a confirmar"]];
 
-const openItems=[
-{t:"Super Buggy do BORA · 27/12",b:"R$ 500 por buggy (até 4 pessoas), das 9h às 13h, termina com DJ no Coqueiral de Maracaípe. Toparam: Kualho, Sandy, Tik, Joice, Pedro, Chaud, Geo e Pé. Em 21/12 restava 1 buggy; a Chaud sugeriu fechar por fora ou em outro dia. Ninguém pagou ainda.",who:"Pé tem interesse",me:1},
-{t:"Qual festa diurna vão comprar",b:"Quem tem só pacote noturno ainda não decidiu. Pé citou Matheus & Kauan (29/12); Geo quer Matheus Fernandes (30/12). A Chaud perguntou de novo em 21/12, sem resposta.",who:"Pé, Ismechi e outros",me:1},
-{t:"Aeroporto → casa no dia 26",b:"A Chaud ficou de mandar um contato de transfer em agosto e não mandou. Ideia: Geo, Isinha e Anne esperam a turma de Ribeirão (22h45) e vão 8 juntos; Kualho e Pedro chegam 2h15 (táxi do aeroporto, até ~R$ 230 segundo o guia).",who:"Todos",me:1},
-{t:"O que fazer em 02/01 depois do check-out",b:"Pé, Ismechi e Vitão só voam 22h30. Falta definir onde deixar as malas e o que fazer no dia.",who:"Pé, Ismechi, Vitão",me:1},
-{t:"Ingressos femininos para 30/12",b:"Ismechi está procurando 2 ingressos femininos da noturna de 30/12 (Pedro Sampaio).",who:"Ismechi",me:1},
-{t:"Voos que não apareceram no grupo",b:"Chaud, Biau e Manu não postaram voos. A volta do Sandy também não está clara (em 09/10 ele disse \"Comprei!\" no alerta do voo das 22h30 para RAO).",who:"Chaud, Biau, Manu, Sandy"},
-{t:"Onde o Sandy dorme dia 25",b:"Ele chega 16h25 do dia 25 e a casa é a partir do dia 26.",who:"Sandy"},
-{t:"Vender ingressos que não vão usar",b:"Chaud e Decibeis vendem a noturna de 28/12; Decibeis também os beach clubs de 26, 27 e 30. O mercado está fraco (\"povo tá doando\"). Prazo: até 24h antes da festa, e cada ingresso só pode ser transferido uma vez. Use o grupo oficial de compra e venda ou a Buyticket (10% de taxa de cada lado).",who:"Chaud, Decibeis"},
-{t:"Roupa de cama na casa",b:"A Chaud perguntou em 21/12 e ninguém respondeu. Vale perguntar no grupo do Airbnb.",who:"Todos"},
-{t:"Voltagem da casa",b:"A Anne pesquisou e achou 220 V; não foi confirmado com o anfitrião.",who:"Todos"}
-];
-
-const poll=[["Noturna 29/12 (Luan)",11],["Virada 31/12",11],["Beach 29/12 (M&K)",7],["Noturna 27/12 (Ivete)",4],["Beach 28/12",4],["Noturna 30/12",3],["Beach 26/12",1],["Beach 27/12",0],["Noturna 28/12",0],["Beach 30/12",0]];
-
+/* outras ideias de passeio (fotos e links virão depois) */
 const ideas=[
-{t:"Piscinas naturais (Cupe / Porto de Galinhas)",b:"Ideia da Chaud: com maré baixa viram uma das melhores piscinas naturais; com maré alta o mar fica forte. Escolher o dia pela tábua de maré.",src:"Chaud"},
-{t:"Passeio de buggy por fora",b:"Se o Super Buggy lotar. Contatos do guia: Bugueiro das Estrelas (81) 98145-6544, ABVT (81) 98571-5032, APCI (81) 99777-1786.",src:"Pé e guia BORA"},
-{t:"Conhecer outras praias e almoçar em Porto",b:"O Pé falou em \"ir para outras praias, fazer passeios de nordestino\"; a Chaud indicou que Porto tem muitos restaurantes bons. O guia lista Beijupirá, Barcaxeira, Farofa Fina, Domingos e Munganga.",src:"Pé e Chaud"},
-{t:"Jangada no Pontal de Maracaípe",b:"Associação dos Jangadeiros do Pontal: (81) 99139-1571.",src:"guia BORA"},
-{t:"Surfe ou paramotor",b:"Ivan Silva Surf School (81) 98661-0065 · Sérgio Voador, paramotor (81) 99481-3949.",src:"guia BORA"},
-{t:"Praia dos Carneiros (dia inteiro)",b:"Não foi citada no grupo. Encaixaria no dia 28, já que a maioria pula a noturna eletrônica.",src:"sugestão do Claude"},
-{t:"Recife Antigo e Olinda em 02/01",b:"Não foi citado no grupo. Opção para quem voa às 22h30, a caminho do aeroporto.",src:"sugestão do Claude"}
+{t:"Piscinas naturais (Cupe / Porto de Galinhas)",b:"Ideia da Chaud: com maré baixa viram uma das melhores piscinas naturais; com maré alta o mar fica forte. Escolher o dia pela tábua de maré.",src:"Chaud",cat:"passeio",ad:"Piscinas naturais de Porto de Galinhas, Ipojuca - PE"},
+{t:"Conhecer outras praias e almoçar em Porto",b:"O Pé falou em \"ir para outras praias, fazer passeios de nordestino\"; a Chaud indicou que Porto tem muitos restaurantes bons. O guia do BORA lista Beijupirá, Barcaxeira, Farofa Fina, Domingos e Munganga.",src:"Pé e Chaud",cat:"comida",ad:"Porto de Galinhas, Ipojuca - PE"},
+{t:"Jangada no Pontal de Maracaípe",b:"Associação dos Jangadeiros do Pontal: (81) 99139-1571.",src:"guia BORA",cat:"passeio",ad:"Pontal de Maracaípe, Ipojuca - PE"},
+{t:"Surfe ou paramotor",b:"Ivan Silva Surf School (81) 98661-0065 · Sérgio Voador, paramotor (81) 99481-3949.",src:"guia BORA",cat:"passeio",ad:""},
+{t:"Praia dos Carneiros (dia inteiro)",b:"Não foi citada no grupo. Encaixaria no dia 28, já que a maioria pula a noturna eletrônica.",src:"sugestão do Claude",cat:"passeio",ad:"Praia dos Carneiros, Tamandaré - PE"},
+{t:"Recife Antigo e Olinda em 02/01",b:"Não foi citado no grupo. Opção para quem voa às 22h30, a caminho do aeroporto.",src:"sugestão do Claude",cat:"passeio",ad:"Recife Antigo, Recife - PE"}
 ];
 
-/* pendências do Pé: título curto na tela, texto completo na gaveta */
-const meItems=[
-{ico:"🎟️",t:"Ingressos: Luan (29/12) e virada",mt:"Pacote noturno",b:"Você tem o pacote noturno. Prioridades que você citou: <b>Luan Santana (29/12)</b> e a <b>virada</b>. Da Ivete (27/12) você disse que não faz questão."},
-{ico:"🏖️",t:"Diurna: talvez Matheus & Kauan",tag:"a confirmar",mt:"Beach club 29/12",b:"Você citou Matheus & Kauan (29/12) como possível diurna. Ainda está <span class=\"tbd\">a confirmar</span>."},
-{ico:"🧭",t:"Buggy do dia 27",tag:"em aberto",mt:"Você topou, falta fechar",b:openItems[0].b},
-{ico:"🪪",t:"Cadastro da portaria",mt:"Nome e CPF de todos",b:"Você está juntando nome e CPF de todos para o cadastro na portaria do condomínio."},
-{ico:"🧳",t:"Dia 02/01 depois do check-out",tag:"em aberto",mt:"Voo 22h30 com Ismechi e Vitão",b:openItems[3].b}
-];
 const alerts=[
 
 PRIV?null:{ico:"💸",t:"Parcela de dezembro venceu 21/12",mt:"Confira com o Sandy",b:"Última parcela da casa + comida/diarista venceu em <b>21/12</b>: confira com o Sandy se a sua já foi."},
@@ -411,7 +371,7 @@ PRIV?null:{ico:"💸",t:"Parcela de dezembro venceu 21/12",mt:"Confira com o San
 {ico:"🚕",t:"Uber na saída das festas é rolo",mt:"Use o transfer",b:"Uber na saída das festas é complicado: o transfer das festas para do lado do condomínio."}
 ].filter(Boolean);
 
-const tabs=[["resumo","Resumo",'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'],["roteiro","Roteiro",'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'],["casa","Casa e voos",'<path d="M2 16l20-6-3-2-6 2-6-5-2 1 4 6-5 2-2-1-1 1z"/>'],["custos","Custos",'<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/>'],["aberto","Em aberto",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>']];
+const tabs=[["roteiro","Roteiro",'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'],["passeios","Passeios",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',1],["casa","Casa e voos",'<path d="M2 16l20-6-3-2-6 2-6-5-2 1 4 6-5 2-2-1-1 1z"/>'],["custos","Custos",'<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/>']];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -425,7 +385,7 @@ let store={};try{store=JSON.parse(localStorage.getItem("rev27")||"{}")}catch(e){
 const save=()=>{try{localStorage.setItem("rev27",JSON.stringify(store))}catch(e){}};
 store.pack=store.pack||{};store.extra=store.extra||[];
 
-/* componentes: linha que abre a gaveta, sanfona e "ver mais" */
+/* componentes: linha que abre a gaveta e sanfona */
 const SH={};let shN=0;
 const reg=h=>{const k="s"+(shN++);SH[k]=h;return k};
 function ri(o){
@@ -433,175 +393,167 @@ function ri(o){
  return `<button type="button" class="ri${o.mine?' mine':''}" ${at}>${o.lead!=null?`<span class="lead">${o.lead}</span>`:''}${o.ico?`<span class="ico${o.cat?' c-'+o.cat:''}" aria-hidden="true">${o.ico}</span>`:''}<span class="mn"><span class="tt">${o.tt}</span>${o.mt?`<span class="mt">${o.mt}</span>`:''}</span>${CH}</button>`;
 }
 const acc=(title,cnt,body,open)=>`<div class="acc"><button type="button" class="acc-h" aria-expanded="${!!open}"><span>${title}</span><span class="cnt">${cnt==null?'':cnt}</span>${CHD}</button><div class="acc-b"${open?'':' hidden'}>${body}</div></div>`;
-const more=(rows,n)=>rows.length<=n?rows.join(''):rows.slice(0,n).join('')+`<div hidden>${rows.slice(n).join('')}</div><button type="button" class="morebtn" aria-expanded="false" data-more="${rows.length-n}">Ver mais ${rows.length-n}${CHD}</button>`;
 const fact=(i,h)=>`<div class="fact"><span aria-hidden="true">${i}</span><div>${h}</div></div>`;
 const mapBtns=ad=>`<div class="row two"><a class="btn pri" href="${maps(ad)}">Ver no Maps</a><button type="button" class="btn" data-copy="${esc(ad)}">Copiar endereço</button></div>`;
-const tagS=(t,c)=>` <span class="tag${c?' '+c:''}">${t}</span>`;
+const tagS=t=>` <span class="tag">${t}</span>`;
 
-/* nav */
-/* abas por botão (sem depender de #): funciona no visor do WhatsApp */
-$("nav").innerHTML=tabs.map(([id,l,ic])=>`<button type="button" data-t="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}</button>`).join('');
+/* nav: abas por botão (sem depender de #), funciona no visor do WhatsApp */
+$("nav").innerHTML=tabs.map(([id,l,ic,dot])=>`<button type="button" data-t="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}${dot?'<i class="nb" aria-label="tem decisão pendente"></i>':''}</button>`).join('');
 function show(t,fromHash){
- if(!tabs.some(x=>x[0]===t))t="resumo";
+ if(!tabs.some(x=>x[0]===t))t="roteiro";
  document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+t));
  document.querySelectorAll("nav.bar button").forEach(a=>a.dataset.t===t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  if(!fromHash){try{history.replaceState(null,"","#"+t)}catch(e){}}
  try{window.scrollTo(0,0)}catch(e){}
 }
 $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)show(b.dataset.t)});
-let startTab="resumo";try{startTab=location.hash.slice(1)||"resumo"}catch(e){}
-const route=()=>show(startTab,true);
+let startTab="roteiro";try{startTab=location.hash.slice(1)||"roteiro"}catch(e){}
 try{addEventListener("hashchange",()=>show(location.hash.slice(1),true))}catch(e){}
 
 /* datas */
-const dayDate=k=>k>"20"?new Date(2026,11,+k):new Date(2027,0,+k);
 const fmtH=s=>{const h=Math.floor(s),m=Math.round((s-h)*60);return (h%24)+"h"+(m?String(m).padStart(2,"0"):"")};
 const ST={c:["✓ Confirmado","b-c"],a:["A confirmar","b-a"],o:["Em aberto","b-a"],s:["Sugestão","b-s"]};
 const stBadge=s=>`<span class="badge ${ST[s][1]}">${ST[s][0]}</span>`;
 const catName=k=>(CATS.find(c=>c[0]===k)||["",""])[1];
 const dayName=k=>{const d=DAYS.find(x=>x[0]===k);return d?d[1]+" "+d[2]:""};
-
-/* resumo */
 function tick(){
- const diff=new Date(2026,11,26)-new Date();
- if(diff<=0){$("hero").innerHTML=`<div><div class="k">Já começou</div><div class="cd"><b style="font-size:24px">Boa viagem! 🌴</b></div></div><div class="when">Volta<b>02/01</b></div>`;return}
- const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
- const p=n=>String(n).padStart(2,"0");
- $("hero").innerHTML=`<div><div class="k">Faltam</div><div class="cd"><b>${d}</b><span>d</span><b>${p(h)}</b><span>h</span><b>${p(m)}</b><span>min</span><b>${p(s)}</b><span>s</span></div></div><div class="when">Check-in<b>Sáb 26/12</b></div>`;
+ const diff=new Date(2026,11,26)-new Date();const d=Math.ceil(diff/864e5);
+ $("sub").innerHTML="Ipojuca, PE · 26/12 a 02/01 · "+(diff>0?`faltam <b>${d} ${d>1?"dias":"dia"}</b>`:"boa viagem! 🌴");
 }
-tick();setInterval(tick,1000);
-
-$("meList").innerHTML=more(meItems.map(o=>ri({ico:o.ico,tt:esc(o.t)+(o.tag?tagS(o.tag):''),mt:esc(o.mt),mine:true,sh:`<span class="badge b-me">Para você, Pé</span><h3>${esc(o.t)}</h3><p>${o.b}</p>`})),3);
+tick();setInterval(tick,60000);
 
 function itemHTML(x){
  return `<div class="k"><span aria-hidden="true">${CI[x.cat]}</span> ${catName(x.cat)} · ${dayName(x.d)}</div><h3>${esc(x.ti)}</h3>
 <div class="row">${stBadge(x.st)}${isMine(x.who)?'<span class="badge b-me">Você</span>':''}</div>
 <div class="facts">${fact("🕒",x.t)}${x.sub?fact("ℹ️",esc(x.sub)):''}${fact("📍",esc(x.pl)+(x.ad?`<small>${esc(x.ad)}</small>`:''))}</div>
 ${x.no?`<div class="slab">Observações</div><p style="margin:0">${esc(x.no)}</p>`:''}
+${x.cat==="passeio"?`<div class="row"><button type="button" class="btn pri" data-go="passeios" data-close>Ver na aba Passeios</button></div>`:''}
 ${x.who.length?`<div class="slab">Quem vai · ${x.who.length}</div><div class="people" style="margin-top:4px">${tags(x.who)}</div>`:''}
 <div class="slab">Organização</div><p style="margin:0">${esc(x.org)}</p>
 ${x.ad?mapBtns(x.ad):''}`;
 }
 
-function renderNext(){
- const now=Date.now();
- const up=it.filter(x=>x.s!=null).map(x=>({x,a:dayDate(x.d).getTime()+x.s*36e5,b:dayDate(x.d).getTime()+x.e*36e5})).filter(o=>o.b>now).sort((p,q)=>p.a-q.a).slice(0,3);
- if(!up.length){$("nextSec").hidden=true;$("nextList").hidden=true;return}
- const today=new Date();today.setHours(0,0,0,0);
- $("nextList").innerHTML=up.map(({x,a})=>{const dd=new Date(a);dd.setHours(0,0,0,0);
-  const when=dd.getTime()===today.getTime()?"Hoje":dayName(x.d);
-  return ri({lead:fmtH(x.s),tt:esc(x.ti),mt:`${CI[x.cat]} ${when} · ${catName(x.cat)}`,mine:isMine(x.who),attr:`data-g="${x.id}"`})}).join('');
-}
-
-$("tiles").innerHTML=[["📍","Casa",maps(HOUSE)],["🛏️","Airbnb",L_AIRBNB],["🎟️","Ingressos",L_SYMPLA],["🚌","Transfer",L_TRANSFER]].map(([i,l,h])=>`<a class="tile" href="${h}"><span aria-hidden="true">${i}</span>${l}</a>`).join('');
-
-const av=people.slice(0,5).map(n=>`<i class="${n===ME?'me':''}">${esc(n.slice(0,2))}</i>`).join('');
-$("grp").innerHTML=acc(`Avisos importantes`,alerts.length,`<div class="card list" style="margin:0;box-shadow:none">${alerts.map(o=>ri({ico:o.ico,tt:esc(o.t),mt:esc(o.mt),sh:`<span class="badge b-a">Aviso</span><h3>${esc(o.t)}</h3><p>${o.b}</p>`})).join('')}</div>`)
- +acc(`Quem vai · ${people.length}`,`<span class="av" aria-hidden="true">${av}</span>`,`<div class="people" style="margin-top:0">${tags(people)}</div><p class="muted">A casa é para 14; a Isinha entrou como 15ª.</p>`);
-
-/* roteiro: cronograma em grade ou lista */
-const PX=36,H0=6,H1=30;
-const IDEA_AD={0:"Piscinas naturais de Porto de Galinhas, Ipojuca - PE",3:"Pontal de Maracaípe, Ipojuca - PE",5:"Praia dos Carneiros, Tamandaré - PE",6:"Recife Antigo, Recife - PE"};
-const undated=ideas.map((o,i)=>Object.assign({},o,{cat:"passeio",ad:IDEA_AD[i]||""})).concat([{t:"Restaurantes em Porto de Galinhas",b:"O guia do BORA lista Beijupirá, Barcaxeira, Farofa Fina, Domingos e Munganga. A Chaud disse que Porto tem muitos restaurantes bons.",src:"guia BORA e Chaud",cat:"comida",ad:"Porto de Galinhas, Ipojuca - PE"}]);
-it.forEach((x,i)=>x.id="g"+i);undated.forEach((x,i)=>x.id="u"+i);
-const hh=h=>(Math.floor(h)%24)+"h";
-const GDEF=()=>({cats:CATS.map(c=>c[0]),days:[],who:"",onlyC:false,view:"grade"});
+/* roteiro: tabela da semana (cabe na tela) ou um dia por vez */
+it.forEach((x,i)=>x.id="g"+i);
+const GDEF=()=>({cats:CATS.map(c=>c[0]),day:"",who:"",onlyC:false,view:"semana"});
 let gs=GDEF();
-try{const g=JSON.parse(localStorage.getItem("rev27g")||"null");if(g&&Array.isArray(g.cats))gs=Object.assign(gs,g)}catch(e){}
-const gsave=()=>{try{localStorage.setItem("rev27g",JSON.stringify(gs))}catch(e){}};
+try{const g=JSON.parse(localStorage.getItem("rev27g2")||"null");if(g&&Array.isArray(g.cats))gs=Object.assign(gs,g)}catch(e){}
+const gsave=()=>{try{localStorage.setItem("rev27g2",JSON.stringify(gs))}catch(e){}};
 
 $("catChips").innerHTML=CATS.map(([k,l])=>`<button type="button" class="chip cat c-${k}" data-c="${k}"><span aria-hidden="true">${CI[k]}</span>${l}</button>`).join('');
-$("gDays").innerHTML=`<button type="button" class="chip" data-gd="all">Todos os dias</button>`+DAYS.map(([k,w,dm])=>`<button type="button" class="chip" data-gd="${k}">${w} ${dm.slice(0,2)}</button>`).join('');
+$("gDays").innerHTML=DAYS.map(([k,w,dm])=>`<button type="button" class="chip" data-gd="${k}">${w} ${dm.slice(0,2)}</button>`).join('');
 $("gWho").innerHTML=`<option value="">Todo mundo</option>`+people.map(n=>`<option value="${esc(n)}">${n===ME?"Eu (Pé)":esc(n)}</option>`).join('');
 
-function nowPos(){
- const n=new Date();let h=n.getHours()+n.getMinutes()/60;const d=new Date(n.getTime());
- if(h<H0){d.setDate(d.getDate()-1);h+=24}
+function todayKey(){
+ const n=new Date();const d=new Date(n.getTime());if(n.getHours()<6)d.setDate(d.getDate()-1);
  const ok=(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=26)||(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=2);
- return ok?{key:String(d.getDate()).padStart(2,"0"),h}:null;
+ return ok?String(d.getDate()).padStart(2,"0"):null;
 }
 const vis=x=>gs.cats.includes(x.cat)&&(!gs.onlyC||x.st==="c")&&(!gs.who||!x.who.length||x.who.includes(gs.who));
-function setLanes(list){const ends=[];list.forEach(x=>{let l=ends.findIndex(e=>e<=x.s+.001);if(l<0){l=ends.length;ends.push(0)}ends[l]=x.e;x.lane=l});return Math.max(1,ends.length)}
 const cls=x=>`c-${x.cat}${x.st!=="c"?" tbdb":""}${isMine(x.who)?" mine":""}`;
+const byStart=(a,b)=>(a.s==null?-1:a.s)-(b.s==null?-1:b.s);
+const TURNS=[["Manhã",x=>x.s==null||x.s<12],["Tarde",x=>x.s!=null&&x.s>=12&&x.s<18],["Noite",x=>x.s!=null&&x.s>=18]];
 
-function gridHTML(cols,now){
- const one=cols.length===1;
- let i=0,h=`<div class="g" style="grid-template-columns:54px ${cols.map(c=>one?"minmax(220px,1fr)":Math.max(118,c.n*82)+"px").join(' ')}">`;
- h+=`<div class="gc corner"></div>`+cols.map(c=>`<div class="gc gh${now&&now.key===c.k?' today':''}"><b>${c.w}</b> ${c.dm}${now&&now.key===c.k?'<em>hoje</em>':''}</div>`).join('');
- h+=`<div class="gc gl">dia todo /<br>sem hora</div>`+cols.map(c=>`<div class="gc gad">${c.allday.map(x=>`<button type="button" class="pill ${cls(x)}" data-g="${x.id}" style="--i:${i++}">${esc(x.ti)}</button>`).join('')||'<span class="gnone">—</span>'}</div>`).join('');
- let ax='';for(let t=H0;t<H1;t++)ax+=`<span style="top:${(t-H0)*PX}px"${t%2?' class="odd"':''}>${hh(t)}</span>`;
- h+=`<div class="gc gaxis" style="height:${(H1-H0)*PX}px">${ax}</div>`;
- h+=cols.map(c=>`<div class="gc gcol" style="height:${(H1-H0)*PX}px">${c.timed.map(x=>{
-  const w=100/c.n,top=(x.s-H0)*PX,ht=Math.max((Math.min(x.e,H1)-x.s)*PX-2,34),over=x.e>H1;
-  return `<button type="button" class="blk ${cls(x)}${ht<50?" short":""}" data-g="${x.id}" style="top:${top}px;height:${ht}px;left:calc(${x.lane*w}% + 2px);width:calc(${w}% - 4px);--i:${i++}"><b>${esc(x.ti)}</b><span>${esc(x.t.replace(/<[^>]+>/g,''))}</span>${over?'<i class="more">continua ↓</i>':''}</button>`;
- }).join('')}${now&&now.key===c.k?`<div class="nowl" style="top:${(now.h-H0)*PX}px"><em>agora</em></div>`:''}</div>`).join('');
- return h+'</div>';
+function weekHTML(tk){
+ let i=0,n=0;
+ let h=`<div class="wk"><div class="wh"></div>${TURNS.map((t,j)=>`<div class="wh${j===2?' nt':''}">${t[0]}</div>`).join('')}`;
+ DAYS.forEach(([k,w,dm])=>{
+  const items=it.filter(x=>x.d===k&&!x.daily&&vis(x)).sort(byStart);n+=items.length;
+  const td=tk===k;
+  h+=`<button type="button" class="wd${td?' today':''}" data-day="${k}" aria-label="Ver ${w} ${dm}"><b>${w}</b>${dm.slice(0,2)}${td?'<em>hoje</em>':''}</button>`;
+  h+=TURNS.map(([nm,f],j)=>`<div class="wc${j===2?' nt':''}${td?' today':''}">${items.filter(f).map(x=>`<button type="button" class="ch ${cls(x)}" data-g="${x.id}" style="--i:${i++}">${x.s!=null?`<i>${fmtH(x.s)}</i>`:'<i>a confirmar</i>'}${esc(x.ab||x.ti)}</button>`).join('')}</div>`).join('');
+ });
+ const diar=gs.cats.includes("comida")?'<p class="note" style="margin:10px 4px 0">🍽️ Diarista todo dia de 27/12 a 01/01 (café e comida): veja na visão Dia.</p>':'';
+ return {h:h+'</div>'+diar,n};
 }
-function listHTML(cols,now){
+function dayHTML(k,tk){
  let i=0;
+ const items=it.filter(x=>x.d===k&&vis(x)).sort(byStart);
  const meta=x=>`<i class="dot c-${x.cat}"></i> ${catName(x.cat)}${x.st!=="c"?tagS(ST[x.st][0]):''}`;
  const row=x=>ri({lead:x.s!=null?fmtH(x.s):null,ico:x.s==null?CI[x.cat]:null,cat:x.cat,tt:esc(x.ti),mt:meta(x),mine:isMine(x.who),attr:`data-g="${x.id}" style="--i:${i++}"`});
- const out=cols.map(c=>{
-  const g=[["Dia todo",c.allday],["Manhã",c.timed.filter(x=>x.s<12)],["Tarde",c.timed.filter(x=>x.s>=12&&x.s<18)],["Noite e madrugada",c.timed.filter(x=>x.s>=18)]].filter(x=>x[1].length);
-  if(!g.length)return '';
-  const td=now&&now.key===c.k;
-  return `<div class="lday"><div class="ldh"><b>${c.w}</b> ${c.dm}${td?'<em>hoje</em>':''}</div>${g.map(([n,l])=>`<div class="lturn">${n}</div><div class="card list">${l.map(row).join('')}</div>`).join('')}</div>`;
- }).join('');
- return out||'<div class="empty">Nada com esses filtros.</div>';
+ const g=[["Dia todo",items.filter(x=>x.s==null)],["Manhã",items.filter(x=>x.s!=null&&x.s<12)],["Tarde",items.filter(x=>x.s!=null&&x.s>=12&&x.s<18)],["Noite e madrugada",items.filter(x=>x.s!=null&&x.s>=18)]].filter(x=>x[1].length);
+ const d=DAYS.find(x=>x[0]===k);
+ return {h:`<div class="lday"><div class="ldh"><b>${d[1]}</b> ${d[2]}${tk===k?' <em>hoje</em>':''}</div>${g.map(([n,l])=>`<div class="lturn">${n}</div><div class="card list">${l.map(row).join('')}</div>`).join('')||'<div class="empty">Nada com esses filtros neste dia.</div>'}</div>`,n:items.length};
 }
-
-let firstGrid=true;
 function renderGrid(){
+ const tk=todayKey();
+ if(!gs.day)gs.day=tk||"26";
+ const dia=gs.view==="dia";
  document.querySelectorAll("#catChips .chip").forEach(b=>b.setAttribute("aria-pressed",gs.cats.includes(b.dataset.c)));
- document.querySelectorAll("#gDays .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gd==="all"?!gs.days.length:gs.days.includes(b.dataset.gd)));
+ document.querySelectorAll("#gDays .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gd===gs.day));
  document.querySelectorAll("#gView button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===gs.view));
+ $("gDays").hidden=!dia;
  $("gWho").value=gs.who;$("gOnly").setAttribute("aria-pressed",gs.onlyC);
  $("gDot").hidden=!(gs.who||gs.onlyC);
- const now=nowPos();
- const cols=DAYS.filter(d=>!gs.days.length||gs.days.includes(d[0])).map(([k,w,dm])=>{
-  const all=it.filter(x=>x.d===k&&vis(x));const timed=all.filter(x=>x.s!=null).sort((a,b)=>a.s-b.s);
-  return {k,w,dm,allday:all.filter(x=>x.s==null),timed,n:setLanes(timed)};
- });
- const total=cols.reduce((a,c)=>a+c.allday.length+c.timed.length,0);
- const lista=gs.view==="lista";
- $("gwrap").hidden=lista;$("glist").hidden=!lista;
- const empty=!gs.cats.length?'<div class="empty">Escolha pelo menos um tipo (Voos, Festas…).</div>':null;
- if(lista)$("glist").innerHTML=empty||listHTML(cols,now);
- else $("grid").innerHTML=empty||gridHTML(cols,now);
- $("gCount").textContent=total?`${total} ${total>1?"itens":"item"}`:"Nada com esses filtros";
- const u=gs.onlyC?[]:undated.filter(x=>gs.cats.includes(x.cat));
- $("undated").innerHTML=u.length?`<div class="sec">Sem dia definido</div><div class="card list">${acc("Ideias de passeio e comida",u.length,`<div class="card list" style="margin:0;box-shadow:none">${u.map(x=>ri({ico:CI[x.cat],cat:x.cat,tt:esc(x.t),mt:"Sugestão · de "+esc(x.src),attr:`data-u="${x.id}"`})).join('')}</div>`)}</div>`:'';
- if(firstGrid&&!lista){firstGrid=false;const t=document.querySelector("#grid .gh.today");if(t)$("gwrap").scrollLeft=t.offsetLeft-54;if(now)$("gwrap").scrollTop=Math.max(0,(now.h-H0-2)*PX)}
+ const r=!gs.cats.length?{h:'<div class="empty">Escolha pelo menos um tipo (Voos, Festas…).</div>',n:0}:dia?dayHTML(gs.day,tk):weekHTML(tk);
+ $("gout").innerHTML=r.h;
+ $("gCount").textContent=r.n?`${r.n} ${r.n>1?"itens":"item"}`:"Nada com esses filtros";
+ if(dia){const c=document.querySelector('#gDays [aria-pressed="true"]');if(c)try{c.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
  gsave();
 }
 $("catChips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const k=b.dataset.c;gs.cats=gs.cats.includes(k)?gs.cats.filter(x=>x!==k):gs.cats.concat(k);renderGrid()});
-$("gDays").addEventListener("click",e=>{const b=e.target.closest("[data-gd]");if(!b)return;const k=b.dataset.gd;
- if(k==="all")gs.days=[];else{gs.days=gs.days.includes(k)?gs.days.filter(x=>x!==k):gs.days.concat(k);if(gs.days.length===DAYS.length)gs.days=[]}
- renderGrid();$("gwrap").scrollLeft=0});
+$("gDays").addEventListener("click",e=>{const b=e.target.closest("[data-gd]");if(!b)return;gs.day=b.dataset.gd;renderGrid()});
 $("gView").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;gs.view=b.dataset.v;renderGrid()});
+$("gout").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b)return;gs.day=b.dataset.day;gs.view="dia";renderGrid();try{window.scrollTo(0,0)}catch(x){}});
 $("gMore").addEventListener("click",()=>{const p=$("gPanel"),o=p.hidden;p.hidden=!o;$("gMore").setAttribute("aria-expanded",o)});
 $("gWho").addEventListener("change",e=>{gs.who=e.target.value;renderGrid()});
 $("gOnly").addEventListener("click",()=>{gs.onlyC=!gs.onlyC;renderGrid()});
-$("gReset").addEventListener("click",()=>{const v=gs.view;gs=GDEF();gs.view=v;renderGrid()});
+$("gReset").addEventListener("click",()=>{const v=gs.view,d=gs.day;gs=GDEF();gs.view=v;gs.day=d;renderGrid()});
+
+/* passeios: buggy ponta a ponta (fontes e fotos com crédito) */
+const W="https://upload.wikimedia.org/wikipedia/commons/thumb/";
+const IMG={
+ buggy:{src:W+"c/ca/Buggies_na_Praia_de_Porto_de_Galinhas_-_Ipojuca%2C_Pernambuco%2C_Brasil.jpg/960px-Buggies_na_Praia_de_Porto_de_Galinhas_-_Ipojuca%2C_Pernambuco%2C_Brasil.jpg",cap:"Buggies na praia de Porto de Galinhas",cr:"Leandro Neumann Ciuffo, CC BY 2.0",pg:"https://commons.wikimedia.org/wiki/File:Buggies_na_Praia_de_Porto_de_Galinhas_-_Ipojuca,_Pernambuco,_Brasil.jpg"},
+ muro:{src:W+"d/d0/BRUNO_LIMA_PRAIA_DE_MURO_ALTO_IPOJUCA_PE_%2839098829100%29.jpg/960px-BRUNO_LIMA_PRAIA_DE_MURO_ALTO_IPOJUCA_PE_%2839098829100%29.jpg",cap:"Muro Alto",cr:"Bruno Lima / MTur, domínio público",pg:"https://commons.wikimedia.org/wiki/File:BRUNO_LIMA_PRAIA_DE_MURO_ALTO_IPOJUCA_PE_(39098829100).jpg"},
+ cupe:{src:W+"3/35/Praia_Cupe_-_Ipojuca%2C_Pernambuco.jpg/960px-Praia_Cupe_-_Ipojuca%2C_Pernambuco.jpg",cap:"Praia do Cupe",cr:"Júnior e Sandrinha, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:Praia_Cupe_-_Ipojuca,_Pernambuco.jpg"},
+ pontal:{src:W+"2/20/BRUNO_LIMA_PONTAL_DE_MARACAIPE_IPOJUCA_PE_%2826036000327%29.jpg/960px-BRUNO_LIMA_PONTAL_DE_MARACAIPE_IPOJUCA_PE_%2826036000327%29.jpg",cap:"Pontal de Maracaípe",cr:"Bruno Lima / MTur, domínio público",pg:"https://commons.wikimedia.org/wiki/File:BRUNO_LIMA_PONTAL_DE_MARACAIPE_IPOJUCA_PE_(26036000327).jpg"}
+};
+const fig=k=>`<figure><img src="${IMG[k].src}" alt="${esc(IMG[k].cap)}" loading="lazy" width="960" height="720"><figcaption>${esc(IMG[k].cap)}<small>Foto: ${esc(IMG[k].cr)}</small></figcaption></figure>`;
+const L_MD="https://guia.melhoresdestinos.com.br/passeio-de-buggy-porto-de-galinhas.html";
+const L_CIV="https://www.civitatis.com/br/porto-de-galinhas/tour-buggy-praias-porto-galinhas/";
+const L_GD="https://www.grupodicas.com/ingressos-para-os-melhores-passeios-de-porto-de-galinhas/";
+const buggySheet=`<div class="k">🧭 Passeio · para decidir</div><h3>Buggy ponta a ponta</h3>
+<div class="row"><span class="badge b-a">Decidir</span><span class="muted">${BUGGY_WHO.length} toparam no grupo</span></div>
+<p style="margin-top:14px">O passeio mais tradicional de Porto de Galinhas: vai de norte a sul, da Gamboa (foz do Rio Ipojuca) até a foz do Rio Maracaípe, misturando estradinhas de areia, trilhas junto ao mangue e ruas da cidade. Não é passeio de dunas.</p>
+<div class="slab">Paradas mais comuns</div>
+<div class="facts">${fact("1","Praia de Muro Alto")}${fact("2","Pontal do Cupe")}${fact("3","Piscinas naturais <small>opcional, não incluso; depende da maré baixa</small>")}${fact("4","Coqueiral de Maracaípe <small>o ponto das fotos, com redes e balanços</small>")}${fact("5","Pontal de Maracaípe <small>pôr do sol, se sair por volta das 14h</small>")}</div>
+<div class="slab">Duas opções para o grupo</div>
+<div class="opt"><b>A) Super Buggy do BORA · 27/12, 9h–13h</b><span class="muted">R$ 500 por buggy (até 4), termina com DJ no Coqueiral. Em 21/12 restava 1 buggy; ninguém pagou ainda.</span></div>
+<div class="opt"><b>B) Bugueiro por fora, em outro dia</b><span class="muted">Referência de set/2025: R$ 400 (4h), R$ 450 (6h), R$ 600 (8h) por buggy de até 4 pessoas. Com 8 pessoas são 2 buggies: cerca de R$ 100 por pessoa no de 4h. Pix ou dinheiro sai um pouco mais barato.</span></div>
+<div class="slab">Dicas</div>
+<p style="margin:0">Peça para ver o selo de vistoria: o buggy precisa ser credenciado pela Prefeitura de Ipojuca. Para incluir piscinas naturais, veja a tábua de marés antes. Escurece por volta das 18h.</p>
+<div class="slab">Contatos do guia do BORA</div>
+<div class="links"><a href="tel:+5581981456544">Bugueiro das Estrelas<small>(81) 98145-6544</small></a><a href="tel:+5581985715032">ABVT<small>(81) 98571-5032</small></a><a href="tel:+5581997771786">APCI<small>(81) 99777-1786</small></a></div>
+<div class="slab">Links</div>
+<div class="links"><a href="${L_MD}">Relato completo com preços<small>Melhores Destinos</small></a><a href="${L_CIV}">Reservar online<small>Civitatis</small></a><a href="${L_GD}">Comparativo de preços<small>Grupo Dicas</small></a></div>
+<div class="slab">Quem topou</div><div class="people" style="margin-top:4px">${tags(BUGGY_WHO)}</div>
+<p class="muted" style="margin-top:16px">Fotos do Wikimedia Commons: ${Object.values(IMG).map(o=>`<a href="${o.pg}">${esc(o.cr)}</a>`).join(' · ')}.</p>`;
+$("buggy").innerHTML=`<div class="card pcard c-passeio">
+<div class="cover"><img src="${IMG.buggy.src}" alt="${esc(IMG.buggy.cap)}" width="960" height="541"><span class="badge b-a">Decidir</span><small>Foto: ${esc(IMG.buggy.cr)}</small></div>
+<div class="pbody"><h3>Buggy ponta a ponta</h3><p class="muted">Muro Alto até o Pontal de Maracaípe, de norte a sul</p>
+<div class="kv"><div>Duração<b>2h a 8h</b></div><div>Buggy de 4h<b>~R$ 400</b></div><div>Por pessoa<b>~R$ 100</b></div></div>
+<div class="route"><span>Muro Alto</span><i>→</i><span>Cupe</span><i>→</i><span>Coqueiral</span><i>→</i><span>Pontal</span></div>
+<div class="gal hs">${fig("muro")}${fig("cupe")}${fig("pontal")}</div>
+<div class="row two"><button type="button" class="btn pri" data-sh="${reg(buggySheet)}">Ver detalhes e opções</button><a class="btn" href="${L_MD}">Guia</a></div>
+</div></div>`;
+const ideaHTML=x=>`<div class="k"><span aria-hidden="true">${CI[x.cat]}</span> Ideia · sem dia definido</div><h3>${esc(x.t)}</h3><div class="row">${stBadge("s")}<span class="muted">de ${esc(x.src)}</span></div><p style="margin-top:14px">${esc(x.b)}</p>${x.ad?mapBtns(x.ad):''}`;
+$("ideas").innerHTML=ideas.map(x=>ri({ico:CI[x.cat],cat:x.cat,tt:esc(x.t),mt:"de "+esc(x.src),sh:ideaHTML(x)})).join('');
 
 /* gaveta de detalhes */
-const ideaHTML=x=>`<div class="k"><span aria-hidden="true">${CI[x.cat]}</span> ${catName(x.cat)} · sem dia definido</div><h3>${esc(x.t)}</h3><div class="row">${stBadge("s")}<span class="muted">de ${esc(x.src)}</span></div><p style="margin-top:14px">${esc(x.b)}</p>${x.ad?mapBtns(x.ad):''}`;
 function openSheet(html){
  $("sheetBody").innerHTML=html;$("sheet").querySelector(".spanel").scrollTop=0;
  const s=$("sheet");s.classList.add("on");s.setAttribute("aria-hidden","false");setTimeout(()=>$("sheetClose").focus(),50);
 }
 function closeSheet(){const s=$("sheet");s.classList.remove("on");s.setAttribute("aria-hidden","true")}
-$("sheet").addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeSheet()});
+$("sheet").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){closeSheet();show(g.dataset.go);return}if(e.target.closest("[data-close]"))closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 document.addEventListener("click",e=>{
  if(e.target.closest("#sheet"))return;
  let b;
  if(b=e.target.closest("[data-sh]"))return openSheet(SH[b.dataset.sh]);
  if(b=e.target.closest("[data-g]"))return openSheet(itemHTML(it.find(x=>x.id===b.dataset.g)));
- if(b=e.target.closest("[data-u]"))return openSheet(ideaHTML(undated.find(x=>x.id===b.dataset.u)));
  if(b=e.target.closest("[data-go]"))return show(b.dataset.go);
  if(b=e.target.closest(".acc-h")){const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.nextElementSibling.hidden=!o;return}
- if(b=e.target.closest("[data-more]")){const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.previousElementSibling.hidden=!o;b.firstChild.textContent=o?"Ver menos":"Ver mais "+b.dataset.more;return}
 });
 
 /* casa e voos */
@@ -627,10 +579,12 @@ $("idas").innerHTML=fl(idas,true);
 $("voltas").innerHTML=fl(voltas,false);
 const transp=[
 {ico:"🚌",t:"Transfer das festas",mt:"Para do lado do condomínio",b:`<p>Para do lado do condomínio. Em horário de festa passa a cada ~5 min; de dia leva para Porto de Galinhas e Maracaípe (espera de até ~15 min). R$ 516 no lote de 02/12.</p><div class="slab">Pessoas</div><div class="people" style="margin-top:4px">${tags(["Decibeis","Geo","Anne","Isinha","Ismechi","Pé","Kualho","Joice","Tik","Vitão","Sandy"])}</div><div class="row"><a class="btn pri" href="${L_TRANSFER}">Página do transfer</a></div>`},
-{ico:"🛬",t:"Aeroporto → casa",tag:"a confirmar",mt:"Ninguém fechou transfer",b:`<p>${TBD}. Ninguém fechou transfer. O guia do BORA cita táxi 24h no aeroporto por até ~R$ 230 por viagem e cerca de 1h30 até Maracaípe.</p>`},
+{ico:"🛬",t:"Aeroporto → casa",tag:"a confirmar",mt:"Ninguém fechou transfer",b:`<p>${TBD}. Ninguém fechou transfer. A Chaud ficou de mandar um contato e não mandou. Ideia do grupo: Geo, Isinha e Anne esperam a turma de Ribeirão (22h45) e vão 8 juntos; Kualho e Pedro chegam 2h15. O guia do BORA cita táxi 24h no aeroporto por até ~R$ 230 por viagem e cerca de 1h30 até Maracaípe.</p>`},
 {ico:"🚕",t:"Entre praias",mt:"Uber de dia funciona",b:`<p>Uber de dia funciona; na saída das festas é rolo. Porto ↔ Maracaípe de Uber custa ~R$ 50 (guia BORA).</p>`}
 ];
 $("transp").innerHTML=transp.map(o=>ri({ico:o.ico,tt:esc(o.t)+(o.tag?tagS(o.tag):''),mt:esc(o.mt),sh:`<div class="k">Transporte</div><h3>${esc(o.t)}</h3>${o.b}`})).join('');
+$("grp").innerHTML=acc("Avisos importantes",alerts.length,`<div class="card list" style="margin:0;box-shadow:none">${alerts.map(o=>ri({ico:o.ico,tt:esc(o.t),mt:esc(o.mt),sh:`<span class="badge b-a">Aviso</span><h3>${esc(o.t)}</h3><p>${o.b}</p>`})).join('')}</div>`)
+ +acc(`Quem vai`,people.length+" pessoas",`<div class="people" style="margin-top:0">${tags(people)}</div><p class="muted">A casa é para 14; a Isinha entrou como 15ª.</p>`);
 
 /* custos */
 $("cHouse").innerHTML=`<div class="k">Por pessoa</div><div class="money">R$ 1.188,21</div><p class="muted">R$ 16.635,00 ÷ 14 · Airbnb no cartão do Sandy</p>
@@ -657,13 +611,6 @@ function renderPack(){
 $("pack").addEventListener("change",e=>{const k=e.target.dataset.k;if(k!=null){store.pack[k]=e.target.checked;save();renderPack()}});
 $("addForm").addEventListener("submit",e=>{e.preventDefault();const v=$("newItem").value.trim();if(v&&!store.extra.includes(v)){store.extra.push(v);save();renderPack()}$("newItem").value=""});
 
-/* em aberto */
-const openRow=o=>ri({tt:esc(o.t),mt:esc(o.who),mine:o.me,sh:`<div class="k">Em aberto</div><h3>${esc(o.t)}</h3><div class="row"><span class="badge b-a">Em aberto</span>${o.me?'<span class="badge b-me">Você</span>':''}</div><p style="margin-top:14px">${esc(o.b)}</p><div class="slab">Quem</div><p style="margin:0">${esc(o.who)}</p>`});
-$("openMe").innerHTML=openItems.filter(o=>o.me).map(openRow).join('');
-$("openGrp").innerHTML=more(openItems.filter(o=>!o.me).map(openRow),3);
-$("ideas").innerHTML=more(undated.map(x=>ri({ico:CI[x.cat],cat:x.cat,tt:esc(x.t),mt:"de "+esc(x.src),attr:`data-u="${x.id}"`})),4);
-$("poll").innerHTML=acc("Enquete de festas (09/11)","10 opções",poll.map(([l,v])=>`<div class="vote"><span>${esc(l)}</span><i style="width:${Math.max(v/11*100,2)}%"></i><b>${v}</b></div>`).join('')+'<p class="muted">Enquete do Tik. Votos de quem respondeu; mostra intenção, não compra.</p>');
-
 /* copiar */
 let tt;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1600)}
@@ -674,7 +621,7 @@ document.addEventListener("click",async e=>{
  catch(err){const ta=document.createElement("textarea");ta.value=v;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}ta.remove();toast(ok?"Copiado":"Não deu para copiar")}
 });
 
-renderNext();renderGrid();renderPack();route();
+renderGrid();renderPack();show(startTab,true);
 }
 </script>
 </body>
