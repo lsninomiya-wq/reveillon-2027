@@ -204,12 +204,12 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .txinfo b{display:block;font-size:17px}
 .txcar{position:relative;padding:14px 16px 14px 18px;overflow:hidden}
 .txcar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--txc,var(--line))}
-.txcar.c{--txc:var(--ok)}.txcar.a{--txc:var(--wait)}.txcar.s{--txc:var(--idea)}
+.txcar.c{--txc:var(--ok)}.txcar.n{--txc:var(--sea)}.b-n{background:#e3f1f5;color:var(--sea-ink)}.txcar.a{--txc:var(--wait)}.txcar.s{--txc:var(--idea)}
 .txcar.mine{box-shadow:0 0 0 2px var(--me),var(--shadow)}
 .txtop{display:flex;align-items:flex-start;gap:12px}
 .txtime{flex:none;min-width:64px;font-size:24px;font-weight:800;line-height:1;color:var(--sea-ink);font-variant-numeric:tabular-nums}
 .txtime small{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
-.txmid{flex:1}
+.txmid{flex:1;min-width:0;padding-top:30px}.txtop>.badge{position:absolute;top:12px;right:12px}
 .txmid b{display:block;font-size:15.5px;line-height:1.25}
 .txmid span{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-top:2px}
 .seats{display:flex;align-items:center;gap:5px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--mute)}
@@ -321,7 +321,7 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 <div class="kv"><div>Por carro<b>R$ 150</b></div><div>Por pessoa<b>A definir</b></div><div>Trajeto<b>~1h30</b></div></div>
 <p class="muted" style="margin-top:12px">O valor por pessoa ainda vai ser definido: a ideia é somar todos os carros e dividir por igual. O Pé está combinando com o motorista. Veja em qual carro você está e avise no grupo se o seu horário não encaixa.</p></div>
 <div class="gbar" style="margin-top:6px"><select id="txWho" class="who" aria-label="Destacar meu carro"></select></div>
-<div class="txlegend"><span><i style="background:var(--ok)"></i>Combinado com o motorista</span><span><i style="background:var(--wait)"></i>Sugestão, falta combinar</span></div>
+<div class="txlegend"><span><i style="background:var(--ok)"></i>Combinado com o motorista</span><span><i style="background:var(--sea)"></i>Em conversa com o motorista</span><span><i style="background:var(--wait)"></i>Sugestão, falta combinar</span></div>
 <div class="sec">Ida · sáb 26/12 · aeroporto → casa</div>
 <div id="txIda"></div>
 <div class="sec">Volta · sáb 02/01 · casa → Recife</div>
@@ -670,8 +670,8 @@ const TX={
  ida:[
   {t:"15h15",d:"Sáb 26",who:["Chaud","Vitor"],st:"a",fl:"Chaud pousa 10h10 · Vitor pousa 14h55",note:"A Chaud espera o Vitor no aeroporto (o check-in é só às 15h)."},
   {t:"22h10",d:"Sáb 26",who:["Geo","Isinha","Anne"],st:"a",fl:"Geo 20h00 · Isinha 21h45 · Anne 21h50",note:"Só se tiver um 3º carro ou outro motorista. Se não tiver, elas esperam e vão às 23h15 (aí precisa de van ou de mais um carro)."},
-  {t:"23h15",d:"Sáb 26",who:["Pé","Ismechi","Tik","Joice"],st:"a",fl:"Voo de Ribeirão pousa 22h45"},
-  {t:"23h15",d:"Sáb 26",who:["Decibeis","Biau","Manu"],st:"a",fl:"Voo de Ribeirão pousa 22h45"},
+  {t:"23h15",d:"Sáb 26",who:["Pé","Ismechi","Tik","Joice"],st:"n",fl:"Voo de Ribeirão pousa 22h45",note:"O Pé já está conversando com o motorista sobre este carro."},
+  {t:"23h15",d:"Sáb 26",who:["Decibeis","Biau","Manu"],st:"n",fl:"Voo de Ribeirão pousa 22h45",note:"O Pé já está conversando com o motorista sobre este carro."},
   {t:"2h30",d:"Dom 27",who:["Kualho","Pedro"],st:"a",fl:"Voo de Campinas pousa 2h15",note:"Um dos carros das 23h15 volta para buscar. Valor de madrugada: a confirmar."}
  ],
  volta:[
@@ -689,7 +689,7 @@ function txCar(c,ida){
  const n=c.who.length,free=4-n,mine=isMine(c.who);
  const seats=c.who.map(w=>`<span class="seat" title="${esc(w)}">${esc(w[0])}</span>`).join('')+'<span class="seat free" aria-hidden="true"></span>'.repeat(free);
  return `<div class="card txcar ${c.st}${mine?' mine':''}">
-<div class="txtop"><div class="txtime"><small style="margin:0 0 4px">${ida?"sai do aeroporto":"sai do Airbnb"}</small>${c.t}<small>${c.d}</small></div><div class="txmid"><b>${ida?"Aeroporto → casa":"Casa → "+(c.to==="Recife"?"Recife":"aeroporto")}</b><span>✈️ ${esc(c.fl)}</span><span>${txArr(c,ida)}</span></div>${c.st==="c"?'<span class="badge b-c">✓ Combinado</span>':'<span class="badge b-a">Sugestão</span>'}</div>
+<div class="txtop"><div class="txtime"><small style="margin:0 0 4px">${ida?"sai do aeroporto":"sai do Airbnb"}</small>${c.t}<small>${c.d}</small></div><div class="txmid"><b>${ida?"Aeroporto → casa":"Casa → "+(c.to==="Recife"?"Recife":"aeroporto")}</b><span>✈️ ${esc(c.fl)}</span><span>${txArr(c,ida)}</span></div>${c.st==="c"?'<span class="badge b-c">✓ Combinado</span>':c.st==="n"?'<span class="badge b-n">💬 Em conversa</span>':'<span class="badge b-a">Sugestão</span>'}</div>
 <div class="seats">${seats}<em class="${free?'free':''}">${n} de 4 · ${free?free+(free>1?" vagas":" vaga"):"lotado"}</em></div>
 <div class="people">${tags(c.who)}</div>
 ${c.warn?`<div class="txwarn"><span aria-hidden="true">⚠️</span><span>${esc(c.warn)}</span></div>`:''}${c.note?`<p class="note2">${esc(c.note)}</p>`:''}</div>`;
