@@ -204,7 +204,7 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .txinfo b{display:block;font-size:17px}
 .txcar{position:relative;padding:14px 16px 14px 18px;overflow:hidden}
 .txcar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--txc,var(--line))}
-.txcar.c{--txc:var(--ok)}.txcar.n{--txc:var(--sea)}.b-n{background:#e3f1f5;color:var(--sea-ink)}.txcar.a{--txc:var(--wait)}.txcar.s{--txc:var(--idea)}
+.txcar.c{--txc:var(--ok)}.txcar.n{--txc:#2f8fb3}.b-n{background:#e3f1f5;color:#1d6f8f}.txcar.a{--txc:var(--wait)}.txcar.s{--txc:var(--idea)}
 .txcar.mine{box-shadow:0 0 0 2px var(--me),var(--shadow)}
 .txtop{display:flex;align-items:flex-start;gap:12px}
 .txtime{flex:none;min-width:64px;font-size:24px;font-weight:800;line-height:1;color:var(--sea-ink);font-variant-numeric:tabular-nums}
@@ -220,6 +220,7 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .txcar .people{margin-top:10px}
 .txcar .note2{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.4}
 .txwarn{display:flex;gap:8px;background:var(--wait-bg);color:var(--wait);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;margin-top:10px;line-height:1.35}
+.txcot{display:flex;gap:8px;align-items:flex-start;margin-top:12px;background:var(--wait-bg);color:var(--wait);border:1.5px solid currentColor;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}.txcot b{font-size:15px}
 .txlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin:8px 4px 0}
 .txlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 /* casa e voos */
@@ -317,11 +318,12 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 
 <section class="tab" id="t-taxi">
 <h2 class="ttl">Táxi Recife ↔ Porto</h2>
-<div class="card"><div class="txinfo"><span class="big" aria-hidden="true">🚘</span><div><b>Carro executivo · 4 lugares</b><span class="muted">RP Receptivo · R$ 150 por carro, por trecho (cotação do Pé, pode variar)</span></div></div>
+<div class="card"><div class="txinfo"><span class="big" aria-hidden="true">🚘</span><div><b>Carro executivo · 4 lugares</b><span class="muted">RP Receptivo · R$ 150 por carro, por trecho</span></div></div>
 <div class="kv"><div>Por carro<b>~R$ 150</b></div><div>Por pessoa<b>A definir</b></div><div>Trajeto<b>~1h30</b></div></div>
-<p class="muted" style="margin-top:12px">O valor por pessoa ainda vai ser definido: a ideia é somar todos os carros e dividir por igual. O Pé está combinando com o motorista. Veja em qual carro você está e avise no grupo se o seu horário não encaixa.</p></div>
+<div class="txcot"><span aria-hidden="true">⚠️</span><span><b>Cotação do Pé, pode variar.</b> O valor final ainda vai ser confirmado com o motorista.</span></div>
+</div>
 <div class="gbar" style="margin-top:6px"><select id="txWho" class="who" aria-label="Destacar meu carro"></select></div>
-<div class="txlegend"><span><i style="background:var(--ok)"></i>Combinado com o motorista</span><span><i style="background:var(--sea)"></i>Em conversa com o motorista</span><span><i style="background:var(--wait)"></i>Sugestão, falta combinar</span></div>
+<div class="txlegend"><span><i style="background:var(--ok)"></i>Combinado com o motorista</span><span><i style="background:#2f8fb3"></i>Em conversa com o motorista</span><span><i style="background:var(--wait)"></i>Sugestão, falta combinar</span></div>
 <div class="sec">Ida · sáb 26/12 · aeroporto → casa</div>
 <div id="txIda"></div>
 <div class="sec">Volta · sáb 02/01 · casa → Recife</div>
