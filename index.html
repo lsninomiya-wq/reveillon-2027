@@ -96,8 +96,8 @@ h2.ttl{font-size:24px;margin:8px 2px 4px}
 .kv b{display:block;color:var(--ink);font-size:15px;margin-top:2px}
 .empty{text-align:center;color:var(--mute);padding:30px 10px}
 nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--safe-b);box-shadow:0 -4px 14px rgba(0,0,0,.06)}
-nav.bar div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;margin:0 auto}
-nav.bar button{appearance:none;-webkit-appearance:none;border:0;background:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);font-size:12px;font-weight:700;text-align:center;padding:4px 2px;position:relative}
+nav.bar div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:720px;margin:0 auto}
+nav.bar button{appearance:none;-webkit-appearance:none;border:0;background:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);font-size:12px;font-weight:700;text-align:center;padding:4px 2px;position:relative;line-height:1.1}
 nav.bar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .nb{position:absolute;top:8px;left:50%;margin-left:8px;width:10px;height:10px;border-radius:50%;background:var(--me);border:2px solid var(--card)}
@@ -198,6 +198,30 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .map .bus{animation:bus 6s ease-in-out infinite alternate}
 @keyframes bus{from{offset-distance:0%}to{offset-distance:100%}}
 .gmap{display:block;width:100%;height:260px;border:0;border-radius:14px;margin-top:12px;background:var(--line)}
+/* táxi */
+.txinfo{display:flex;gap:12px;align-items:center}
+.txinfo .big{flex:none;width:52px;height:52px;border-radius:14px;background:var(--sea);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.txinfo b{display:block;font-size:17px}
+.txcar{position:relative;padding:14px 16px 14px 18px;overflow:hidden}
+.txcar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--txc,var(--line))}
+.txcar.c{--txc:var(--ok)}.txcar.a{--txc:var(--wait)}.txcar.s{--txc:var(--idea)}
+.txcar.mine{box-shadow:0 0 0 2px var(--me),var(--shadow)}
+.txtop{display:flex;align-items:flex-start;gap:12px}
+.txtime{flex:none;min-width:64px;font-size:24px;font-weight:800;line-height:1;color:var(--sea-ink);font-variant-numeric:tabular-nums}
+.txtime small{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.txmid{flex:1}
+.txmid b{display:block;font-size:15.5px;line-height:1.25}
+.txmid span{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-top:2px}
+.seats{display:flex;align-items:center;gap:5px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.seat{width:22px;height:22px;border-radius:7px;background:var(--sea);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800}
+.seat.free{background:none;border:2px dashed var(--line);color:var(--mute)}
+.seats em{font-style:normal;margin-left:6px}
+.seats em.free{color:var(--ok)}
+.txcar .people{margin-top:10px}
+.txcar .note2{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.4}
+.txwarn{display:flex;gap:8px;background:var(--wait-bg);color:var(--wait);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;margin-top:10px;line-height:1.35}
+.txlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin:8px 4px 0}
+.txlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 /* casa e voos */
 .board{padding:0;overflow:hidden}
 .board .bh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:linear-gradient(120deg,#b83f19,#d9692c);color:#fff}
@@ -282,13 +306,28 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 </section>
 
 <section class="tab" id="t-transfer">
-<h2 class="ttl">Transfer</h2>
+<h2 class="ttl">Transfer Amoré</h2>
 <div class="sec">Transfer oficial das festas</div>
 <div class="card" id="tfMain"></div>
 <div class="sec">Quem comprou</div>
 <div class="card" id="tfWho"></div>
 <div class="sec">Outros trajetos</div>
 <div class="card list" id="tfOther"></div>
+</section>
+
+<section class="tab" id="t-taxi">
+<h2 class="ttl">Táxi Recife ↔ Porto</h2>
+<div class="card"><div class="txinfo"><span class="big" aria-hidden="true">🚘</span><div><b>Carro executivo · 4 lugares</b><span class="muted">RP Receptivo · R$ 150 por carro, por trecho</span></div></div>
+<div class="kv"><div>Por carro<b>R$ 150</b></div><div>Com 4 pessoas<b>R$ 37,50</b></div><div>Trajeto<b>~1h30</b></div></div>
+<p class="muted" style="margin-top:12px">O Pé está combinando com o motorista. Veja em qual carro você está e avise no grupo se o seu horário não encaixa.</p></div>
+<div class="gbar" style="margin-top:6px"><select id="txWho" class="who" aria-label="Destacar meu carro"></select></div>
+<div class="txlegend"><span><i style="background:var(--ok)"></i>Combinado com o motorista</span><span><i style="background:var(--wait)"></i>Sugestão, falta combinar</span></div>
+<div class="sec">Ida · sáb 26/12 · aeroporto → casa</div>
+<div id="txIda"></div>
+<div class="sec">Volta · sáb 02/01 · casa → Recife</div>
+<p class="note" style="margin-top:0">Horário de saída estimado: <b>1h30 de estrada + chegar 2h antes do voo</b> (ou seja, sair 3h30 antes do voo). Quem voa à tarde sai no check-out, às 11h.</p>
+<div id="txVolta"></div>
+<p class="note" style="margin-top:4px">O check-out é às 11h. Quem voa antes do meio-dia e meia precisa sair mais cedo, senão perde o voo.</p>
 </section>
 
 <section class="tab" id="t-casa">
@@ -389,7 +428,7 @@ PRIV?null:{ico:"💸",t:"Parcela de dezembro venceu 21/12",mt:"Confira com o San
 {ico:"🚕",t:"Uber na saída das festas é rolo",mt:"Use o transfer",b:"Uber na saída das festas é complicado: o transfer das festas para do lado do condomínio."}
 ].filter(Boolean);
 
-const tabs=[["roteiro","Roteiro",'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'],["passeios","Passeios",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',1],["transfer","Transfer",'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17v3M16 17v3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>'],["casa","Airbnb",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>']];
+const tabs=[["roteiro","Roteiro",'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'],["passeios","Passeios",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',1],["transfer","Transfer Amoré",'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17v3M16 17v3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>'],["taxi","Táxi",'<path d="M3 16v-3l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3a1 1 0 0 1-1 1h-1M5 17H4a1 1 0 0 1-1-1M3 13h18M8 17h8"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/>'],["casa","Airbnb",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>']];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -532,7 +571,7 @@ $("gDays").addEventListener("click",e=>{const b=e.target.closest("[data-gd]");if
 $("gView").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;gs.view=b.dataset.v;renderGrid()});
 $("gout").addEventListener("click",e=>{if(e.target.closest("#pickAll"))return allCats();const hb=e.target.closest("[data-h]");if(hb){gs.half=+hb.dataset.h;return renderGrid()}const b=e.target.closest("[data-day]");if(!b)return;gs.day=b.dataset.day;gs.view="dia";renderGrid();try{window.scrollTo(0,0)}catch(x){}});
 $("gMore").addEventListener("click",()=>{const p=$("gPanel"),o=p.hidden;p.hidden=!o;$("gMore").setAttribute("aria-expanded",o)});
-$("gWho").addEventListener("change",e=>{gs.who=e.target.value;renderGrid();renderTfWho()});
+$("gWho").addEventListener("change",e=>{gs.who=e.target.value;renderGrid();renderTfWho();renderTaxi()});
 $("gOnly").addEventListener("click",()=>{gs.onlyC=!gs.onlyC;renderGrid()});
 $("gAll").addEventListener("click",allCats);
 $("gReset").addEventListener("click",()=>{const v=gs.view,d=gs.day,w=gs.who;gs=GDEF();gs.view=v;gs.day=d;gs.who=w;renderGrid()});
@@ -622,9 +661,47 @@ function loadMap(){if(mapDone)return;mapDone=true;
 function renderTfWho(){$("tfWho").innerHTML=`<p class="muted" style="margin:0">${TRANSFER_WHO.length} pessoas citadas no grupo com o transfer.</p><div class="people">${tags(TRANSFER_WHO)}</div><p class="muted">Não aparecem na lista: ${people.filter(p=>!TRANSFER_WHO.includes(p)).join(", ")}.</p>`}
 renderTfWho();
 $("tfOther").innerHTML=[
- ri({ico:"🛬",tt:"Aeroporto → casa",mt:"Uber na hora",sh:`<div class="k">Transporte</div><h3>Aeroporto → casa</h3><p>Não foi comprado transfer. A opção é pedir <b>Uber na hora</b>, na saída do aeroporto.</p><div class="row"><a class="btn pri" href="${route(AIR,HOUSE)}">Rota no Google Maps</a></div>`}),
+ ri({ico:"🚘",tt:"Aeroporto ↔ casa: táxi",mt:"Carros de ida e volta na aba Táxi",attr:'data-go="taxi"'}),
  ri({ico:"🚕",tt:"Entre praias",mt:"Uber de dia funciona",sh:`<div class="k">Transporte</div><h3>Entre praias</h3><p>Uber de dia funciona; na saída das festas é rolo. Porto ↔ Maracaípe de Uber custa ~R$ 50 (guia BORA).</p><div class="row"><a class="btn pri" href="${route(PORTO,FEST)}">Porto → Maracaípe no Maps</a></div>`})
 ].join('');
+
+/* táxi: carros por horário */
+const TX={
+ ida:[
+  {t:"15h15",d:"Sáb 26",who:["Chaud","Vitor"],st:"a",fl:"Chaud pousa 10h10 · Vitor pousa 14h55",note:"A Chaud espera o Vitor no aeroporto (o check-in é só às 15h)."},
+  {t:"22h10",d:"Sáb 26",who:["Geo","Isinha","Anne"],st:"a",fl:"Geo 20h00 · Isinha 21h45 · Anne 21h50",note:"Só se tiver um 3º carro ou outro motorista. Se não tiver, elas esperam e vão às 23h15 (aí precisa de van ou de mais um carro)."},
+  {t:"23h15",d:"Sáb 26",who:["Pé","Ismechi","Tik","Joice"],st:"a",fl:"Voo de Ribeirão pousa 22h45"},
+  {t:"23h15",d:"Sáb 26",who:["Decibeis","Biau","Manu"],st:"a",fl:"Voo de Ribeirão pousa 22h45"},
+  {t:"2h30",d:"Dom 27",who:["Kualho","Pedro"],st:"a",fl:"Voo de Campinas pousa 2h15",note:"Um dos carros das 23h15 volta para buscar. Valor de madrugada: a confirmar."}
+ ],
+ volta:[
+  {t:"1h10",d:"Sáb 02",who:["Chaud"],st:"a",fl:"Voo 4h40",to:"aeroporto",warn:"Sozinha no carro: R$ 150. Dá para combinar de dividir no grupo."},
+  {t:"5h10",d:"Sáb 02",who:["Decibeis"],st:"a",fl:"Voo 8h40",to:"aeroporto",warn:"Uma pessoa só no carro: R$ 150. Dá para combinar de dividir no grupo."},
+  {t:"5h25",d:"Sáb 02",who:["Tik","Joice"],st:"a",fl:"Voo 8h55",to:"aeroporto"},
+  {t:"9h05",d:"Sáb 02",who:["Geo","Anne","Kualho","Isinha"],st:"a",fl:"Voos 12h35, 13h05 e 13h15",to:"aeroporto",warn:"Saindo no check-out (11h) chega ~12h30: perde o voo. Precisa sair cedo."},
+  {t:"11h00",d:"Sáb 02",who:["Pé","Ismechi","Sandy","Vitor"],st:"c",fl:"Voo 22h30",to:"Recife",note:"Combinado com o motorista. Saída no check-out; o voo é só à noite."},
+  {t:"11h00",d:"Sáb 02",who:["Biau","Manu","Pedro"],st:"a",fl:"Voos 16h05 e 17h20",to:"Recife",note:"Sai junto no check-out (ele tem um segundo carro)."}
+ ]
+};
+const txArr=(c,ida)=>{const m=c.t.match(/(\d+)h(\d+)/),x=(+m[1]*60+(+m[2])+90)%1440,h=Math.floor(x/60)+"h"+String(x%60).padStart(2,"0");return ida?"🏠 chega na casa ~"+h:(c.to==="Recife"?"📍 chega em Recife ~"+h:"🛫 chega no aeroporto ~"+h)};
+const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+function txCar(c,ida){
+ const n=c.who.length,free=4-n,mine=isMine(c.who);
+ const seats=c.who.map(w=>`<span class="seat" title="${esc(w)}">${esc(w[0])}</span>`).join('')+'<span class="seat free" aria-hidden="true"></span>'.repeat(free);
+ return `<div class="card txcar ${c.st}${mine?' mine':''}">
+<div class="txtop"><div class="txtime"><small style="margin:0 0 4px">${ida?"sai do aeroporto":"sai do Airbnb"}</small>${c.t}<small>${c.d}</small></div><div class="txmid"><b>${ida?"Aeroporto → casa":"Casa → "+(c.to==="Recife"?"Recife":"aeroporto")}</b><span>✈️ ${esc(c.fl)}</span><span>${txArr(c,ida)}</span></div>${c.st==="c"?'<span class="badge b-c">✓ Combinado</span>':'<span class="badge b-a">Sugestão</span>'}</div>
+<div class="seats">${seats}<em class="${free?'free':''}">${n} de 4 · ${free?free+(free>1?" vagas":" vaga"):"lotado"} · ${brl(150/n)} cada</em></div>
+<div class="people">${tags(c.who)}</div>
+${c.warn?`<div class="txwarn"><span aria-hidden="true">⚠️</span><span>${esc(c.warn)}</span></div>`:''}${c.note?`<p class="note2">${esc(c.note)}</p>`:''}</div>`;
+}
+function renderTaxi(){
+ $("txIda").innerHTML=TX.ida.map(c=>txCar(c,true)).join('')+'<p class="note">O Sandy chega no dia 25, um dia antes do check-in: fora da conta.</p>';
+ $("txVolta").innerHTML=TX.volta.map(c=>txCar(c,false)).join('');
+ $("txWho").value=gs.who;$("txWho").classList.toggle("on",!!gs.who);
+}
+$("txWho").innerHTML=`<option value="">🚘 Destacar meu carro: escolha seu nome</option>`+people.slice().sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">🚘 Carros de ${esc(n)}</option>`).join('');
+$("txWho").addEventListener("change",e=>{gs.who=e.target.value;gsave();renderGrid();renderTfWho();renderTaxi()});
+renderTaxi();
 
 /* casa e voos */
 $("house").innerHTML=`${HOUSE_IMG?`<div class="cover"><img src="${HOUSE_IMG}" alt="A casa: piscina e varanda" width="1200" height="960"></div>`:`<div class="cover ph"><span aria-hidden="true">🏡</span><b>Foto da casa em breve</b><i>enquanto isso, veja no grupo do Airbnb</i></div>`}
