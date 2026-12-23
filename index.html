@@ -165,8 +165,9 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .lday .card.list{margin-bottom:4px}
 /* passeios */
 .alertbox{display:flex;gap:12px;align-items:flex-start;background:var(--me-bg);border:1.5px solid var(--me);border-radius:18px;padding:14px 16px;margin:6px 0 4px}
+.alertbox.ok{background:var(--ok-bg);border-color:var(--ok)}.alertbox.ok>div>b{color:var(--ok)}
 .alertbox .ico{font-size:22px;line-height:1.2}
-.alertbox b{display:block;color:var(--me);font-size:16px}
+.alertbox>div>b{display:block;color:var(--me);font-size:16px}
 .alertbox p{margin:2px 0 0;font-size:14px}
 .pcard{padding:0;overflow:hidden}
 .cover{position:relative;aspect-ratio:16/9;background:var(--cb,var(--line))}
@@ -255,7 +256,7 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 
 <section class="tab on" id="t-roteiro">
 <div class="rhead"><h2>Cronograma</h2><div class="seg" id="gView" role="group" aria-label="Formato"><button type="button" data-v="semana">Semana</button><button type="button" data-v="dia">Dia</button></div></div>
-<button type="button" class="cta" data-go="passeios"><span class="ico" aria-hidden="true">🧭</span><span><b>Falta decidir os passeios</b><span class="m">Comece pelo buggy ponta a ponta</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="cta" data-go="passeios"><span class="ico" aria-hidden="true">🧭</span><span><b>Domingo 27: piscinas + buggy</b><span class="m">Praia dos Carneiros ainda em votação</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <div class="gbar"><label class="sr" for="gWho" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ver a agenda de</label><select id="gWho" class="who"></select><button type="button" class="chip" id="gMore" aria-expanded="false" aria-controls="gPanel">Filtros<i class="fdot" id="gDot" hidden></i><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="card gpanel" id="gPanel" hidden>
 <div class="row" style="margin-top:0"><button type="button" class="chip" id="gOnly" aria-pressed="false">Só confirmados</button><button type="button" class="chip" id="gAll">Marcar tudo</button><button type="button" class="chip" id="gReset">Limpar</button></div>
@@ -270,10 +271,13 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 
 <section class="tab" id="t-passeios">
 <h2 class="ttl">Passeios</h2>
-<div class="alertbox"><span class="ico" aria-hidden="true">⚠️</span><div><b>Nenhum passeio fechado ainda</b><p>O buggy é o mais urgente: em 21/12 o BORA tinha só 1 buggy sobrando para o dia 27.</p></div></div>
-<div class="sec">Para decidir primeiro</div>
+<div class="alertbox ok"><span class="ico" aria-hidden="true">✅</span><div><b>Domingo 27/12 fechado</b><p>Piscinas naturais de manhã e buggy à tarde, terminando no pôr do sol. A Praia dos Carneiros está em votação.</p></div></div>
+<div class="sec">Domingo 27/12 · fechado</div>
+<div class="card list" id="sunday"></div>
 <div id="buggy"></div>
-<div class="sec">Outras ideias · fotos e links em breve</div>
+<div class="sec">Em votação</div>
+<div class="card list" id="carneiros"></div>
+<div class="sec">Outras ideias</div>
 <div class="card list" id="ideas"></div>
 </section>
 
@@ -289,6 +293,7 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 
 <section class="tab" id="t-casa">
 <h2 class="ttl">Airbnb</h2>
+<div id="houseAlert" style="margin-top:8px"></div>
 <div class="card pcard" id="house" style="margin-top:12px"></div>
 <div class="sec">Hóspedes e pagamento</div>
 <div class="card list" id="grp"></div>
@@ -305,13 +310,13 @@ document.getElementById("nojs").remove();
 {
 const PRIV=false;
 const people=["Sandy","Pé","Ismechi","Tik","Joice","Kualho","Chaud","Pedro","Vitor","Decibeis","Geo","Anne","Isinha","Biau","Manu"];
-const HOUSE="Condomínio Privê Tropicaliente, Ipojuca - PE";
+const HOUSE="Privê Tropicaliente, R. Gleba Costa do Sol, Ipojuca - PE";
 const FEST="Av. Beira Mar, Praia de Maracaípe, Ipojuca - PE";
 const AIR="Aeroporto Internacional do Recife, Recife - PE";
 const TBD='<span class="tbd">A confirmar</span>';
 const NIGHT=["Sandy","Kualho","Pedro","Vitor","Joice","Tik","Ismechi","Pé","Decibeis","Geo","Isinha","Anne","Chaud"];
 const BEACH=["Decibeis","Geo","Isinha","Anne","Chaud"];
-const BUGGY_WHO=["Kualho","Sandy","Tik","Joice","Pedro","Chaud","Geo","Pé"];
+const BUGGY_WHO=["Pé","Ismechi","Sandy","Tik","Joice","Vitor","Kualho","Pedro","Decibeis","Biau","Manu"];
 const TRANSFER_WHO=["Decibeis","Geo","Anne","Isinha","Ismechi","Pé","Kualho","Joice","Tik","Vitor","Sandy"];
 const L_AIRBNB="https://www.airbnb.com/l/qFVHVfr3", L_TRANSFER="https://bit.ly/Tranafer-Amore";
 /* foto da casa: cole aqui o endereço da imagem do anúncio quando tiver */
@@ -327,17 +332,20 @@ const DIAR="Diarista de 27/12 a 01/01: limpeza, café da manhã e comida. Entra 
 const BEACHNO="11h–21h, shows a partir das 17h. Não é open bar. Pode sair e voltar com o mesmo ingresso.";
 const it=[
 {d:"26",cat:"comida",ab:"Compras",ti:"Compras do 1º dia",t:TBD,pl:"Mercado",ad:"Mercadinho Santo Antônio, Av. Sertânia, Maracaípe, Ipojuca - PE",no:"Itens de limpeza, café da manhã e uma almojanta para antes e depois das festas. Bebida alcoólica não entra. Quem vai e onde: a confirmar.",org:"Sandy",st:"a",who:[]},
+{d:"26",s:10.17,e:10.17+FL,cat:"voo",ab:"Chaud chega",ti:"Chaud chega",t:"10h10",sub:"RAO → REC · Latam",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 20h00 do dia 25/12. O check-in da casa é só às 15h.",org:"Chaud",st:"c",who:["Chaud"]},
 {d:"26",s:14.92,e:14.92+FL,cat:"voo",ab:"Vitor chega",ti:"Vitor chega",t:"14h55",sub:"SJP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 12h00.",org:"Vitor",st:"c",who:["Vitor"]},
 {d:"26",s:18,e:27,cat:"beach",ab:"Felipe Amorim",ti:"Felipe Amorim, Syon Trio, Kelner",t:"18h–3h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:"Até 3h. Não é open bar. O guia do BORA traz 18h numa página e 20h em outra. Decibeis pretende vender este dia.",org:"Réveillon Amoré",st:"c",who:BEACH},
 {d:"26",s:20,e:20+FL,cat:"voo",ab:"Geo chega",ti:"Geo chega",t:"20h00",sub:"UDI → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 17h15.",org:"Geo",st:"c",who:["Geo"]},
 {d:"26",s:21.75,e:21.75+FL,cat:"voo",ab:"Isinha e Anne",ti:"Isinha e Anne chegam",t:"21h45 / 21h50",sub:"UBA e UDI → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Isinha sai 11h05 de UBA. Anne sai 14h55 de UDI, com conexão em BH.",org:"Isinha e Anne",st:"c",who:["Isinha","Anne"]},
-{d:"26",s:22.75,e:22.75+FL,cat:"voo",ab:"Ribeirão chega",ti:"Turma de Ribeirão chega",t:"22h45",sub:"RAO → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 19h50. Transporte até a casa: a confirmar.",org:"Pé",st:"a",who:["Ismechi","Pé","Decibeis","Joice","Tik"]},
-{d:"26",s:26.25,e:26.25+FL,cat:"voo",ab:"Kualho e Pedro",ti:"Kualho e Pedro chegam",t:"2h15 (madrugada do 27)",sub:"VCP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Saem 23h10 do dia 26.",org:"Kualho",st:"c",who:["Kualho","Pedro"]},
+{d:"26",s:22.75,e:22.75+FL,cat:"voo",ab:"Ribeirão chega",ti:"Turma de Ribeirão chega",t:"22h45",sub:"RAO → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 19h50. Biau e Manu vão neste voo também. Do aeroporto até a casa: Uber na hora.",org:"Pé",st:"c",who:["Ismechi","Pé","Decibeis","Joice","Tik","Biau","Manu"]},
+{d:"26",s:26.25,e:26.25+FL,cat:"voo",ab:"Kualho e Pedro",ti:"Kualho e Pedro chegam",t:"2h15 (madrugada do 27)",sub:"VCP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Saem 23h10 do dia 26. Devem chegar na casa por volta das 4h.",org:"Kualho",st:"c",who:["Kualho","Pedro"]},
 {d:"27",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
-{d:"27",s:9,e:13,cat:"passeio",ab:"Buggy BORA",ti:"Super Buggy BORA",t:"9h–13h",sub:"R$ 500 por buggy · em aberto",pl:"Saída a confirmar; termina com DJ no Coqueiral de Maracaípe",ad:"Coqueiral de Maracaípe, Ipojuca - PE",no:"Até 4 pessoas por buggy. Toparam: Kualho, Sandy, Tik, Joice, Pedro, Chaud, Geo e Pé. Em 21/12 restava 1 buggy; a Chaud sugeriu fechar por fora ou em outro dia. Ninguém pagou ainda.",org:"BORA",st:"o",who:BUGGY_WHO},
+{d:"27",s:10.5,e:13,cat:"passeio",ab:"Piscinas naturais",ti:"Piscinas naturais de Porto de Galinhas",t:"10h30",sub:"~R$ 70 por pessoa",pl:"Piscinas naturais de Porto de Galinhas",ad:"Piscinas naturais de Porto de Galinhas, Ipojuca - PE",no:"Maré baixa às 12h29 (0,37 m): chegar às 10h30 e aproveitar até perto do meio-dia e meia. Todo mundo deu nome na lista.",org:"Pé",st:"c",who:people},
+{d:"27",s:14.5,e:18,cat:"passeio",ab:"Buggy",ti:"Buggy até o pôr do sol em Maracaípe",t:"14h30",sub:"~R$ 120 por pessoa · 3 buggies",pl:"Ponto de saída a confirmar; termina no Pontal de Maracaípe",ad:"Pontal de Maracaípe, Ipojuca - PE",no:"11 pessoas em 3 buggies. Sinal de 30% (R$ 36,81 por pessoa) pago à Ismechi em 22/12. Chaud, Anne, Isinha e Geo vão só nas piscinas.",org:"Ismechi",st:"c",who:BUGGY_WHO},
 {d:"27",s:11,e:21,cat:"beach",ab:"Xand Avião",ti:"Xand Avião, Belo, Ariel B, Korossy",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
 {d:"27",s:22,e:30,cat:"noite",ab:"Ivete",ti:"Ivete Sangalo, Dennis, CIX",t:"22h–6h",sub:"Noturna Muvuka · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h.",org:"Réveillon Amoré",st:"c",who:NIGHT},
 {d:"28",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
+{d:"28",s:8.5,e:16,cat:"passeio",ab:"Carneiros?",ti:"Praia dos Carneiros (em votação)",t:"~8h30 às ~16h",sub:"Enquete: dia 28 com 10 votos",pl:"Praia dos Carneiros, Tamandaré",ad:"Praia dos Carneiros, Tamandaré - PE",no:"Na enquete do grupo, dia 28 (seg) teve 10 votos, dia 29 teve 2. Ainda sem agência fechada: veja os orçamentos na aba Passeios.",org:"Decibeis",st:"o",who:[]},
 {d:"28",s:11,e:21,cat:"beach",ab:"João Gomes",ti:"João Gomes, Léo Santana, Tília",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
 {d:"28",s:22,e:30,cat:"noite",ab:"Vintage Culture",ti:"Vintage Culture, Departamento, Doozie",t:"22h–6h",sub:"Noturna Memories · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h. Chaud e Decibeis vão vender este dia.",org:"Réveillon Amoré",st:"c",who:NIGHT.filter(n=>n!=="Chaud"&&n!=="Decibeis")},
 {d:"29",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
@@ -356,18 +364,20 @@ const it=[
 {d:"02",s:13.08,e:13.08+FL,cat:"voo",ab:"Kualho",ti:"Kualho volta",t:"13h05",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 16h20.",org:"Kualho",st:"c",who:["Kualho"]},
 {d:"02",s:13.25,e:13.25+FL,cat:"voo",ab:"Isinha",ti:"Isinha volta",t:"13h15",sub:"REC → UBA · Latam",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 19h00.",org:"Isinha",st:"c",who:["Isinha"]},
 {d:"02",s:17.33,e:17.33+FL,cat:"voo",ab:"Pedro",ti:"Pedro volta",t:"17h20",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 20h35.",org:"Pedro",st:"c",who:["Pedro"]},
-{d:"02",s:22.5,e:22.5+FL,cat:"voo",ab:"Pé, Ismechi, Vitor",ti:"Pé, Ismechi e Vitor voltam",t:"22h30",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 6h15 do dia 03/01. O dia depois do check-out ainda não tem plano.",org:"Pé",st:"c",who:["Pé","Ismechi","Vitor"]}
+{d:"02",s:22.5,e:22.5+FL,cat:"voo",ab:"Pé, Ismechi +2",ti:"Pé, Ismechi, Vitor e Sandy voltam",t:"22h30",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 6h15 do dia 03/01. O dia depois do check-out (11h) ainda não tem plano.",org:"Pé",st:"c",who:["Pé","Ismechi","Vitor","Sandy"]},
+{d:"02",s:4.67,e:4.67+FL,cat:"voo",ab:"Chaud",ti:"Chaud volta",t:"4h40",sub:"REC → RAO",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 10h40.",org:"Chaud",st:"c",who:["Chaud"]},
+{d:"02",s:16.08,e:16.08+FL,cat:"voo",ab:"Biau e Manu",ti:"Biau e Manu voltam",t:"16h05",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 19h10.",org:"Biau",st:"c",who:["Biau","Manu"]}
 ];
 
 const idas=[["25/12","13h15","16h25","CGH → REC · Latam",["Sandy"]],["26/12","11h05","21h45","UBA → REC · Azul",["Isinha"]],["26/12","12h00","14h55","SJP → REC · Azul",["Vitor"]],["26/12","14h55","21h50","UDI → REC · Azul (conexão BH)",["Anne"]],["26/12","17h15","20h00","UDI → REC · Azul",["Geo"]],["26/12","19h50","22h45","RAO → REC · Azul",["Ismechi","Pé","Decibeis","Joice","Tik"]],["26/12","23h10","2h15 (27/12)","VCP → REC · Azul",["Kualho","Pedro"]]];
 const voltas=[["02/01","8h40","14h45","REC → SJP · Azul",["Decibeis"]],["02/01","8h55","14h40","REC → RAO · Azul",["Tik","Joice"]],["02/01","12h35","15h50","REC → GRU · Azul",["Geo","Anne"]],["02/01","13h05","16h20","REC → VCP · Azul",["Kualho"]],["02/01","13h15","19h00","REC → UBA · Latam",["Isinha"]],["02/01","17h20","20h35","REC → VCP · Azul",["Pedro"]],["02/01","22h30","6h15 (03/01)","REC → RAO · Azul",["Ismechi","Pé","Vitor"]]];
 
 const ideas=[
-{t:"Piscinas naturais (Cupe / Porto de Galinhas)",b:"Ideia da Chaud: com maré baixa viram uma das melhores piscinas naturais; com maré alta o mar fica forte. Escolher o dia pela tábua de maré.",src:"Chaud",cat:"passeio",ad:"Piscinas naturais de Porto de Galinhas, Ipojuca - PE"},
+
 {t:"Conhecer outras praias e almoçar em Porto",b:"O Pé falou em \"ir para outras praias, fazer passeios de nordestino\"; a Chaud indicou que Porto tem muitos restaurantes bons. O guia do BORA lista Beijupirá, Barcaxeira, Farofa Fina, Domingos e Munganga.",src:"Pé e Chaud",cat:"comida",ad:"Porto de Galinhas, Ipojuca - PE"},
 {t:"Jangada no Pontal de Maracaípe",b:"Associação dos Jangadeiros do Pontal: (81) 99139-1571.",src:"guia BORA",cat:"passeio",ad:"Pontal de Maracaípe, Ipojuca - PE"},
 {t:"Surfe ou paramotor",b:"Ivan Silva Surf School (81) 98661-0065 · Sérgio Voador, paramotor (81) 99481-3949.",src:"guia BORA",cat:"passeio",ad:""},
-{t:"Praia dos Carneiros (dia inteiro)",b:"Não foi citada no grupo. Encaixaria no dia 28, já que a maioria pula a noturna eletrônica.",src:"sugestão do Claude",cat:"passeio",ad:"Praia dos Carneiros, Tamandaré - PE"},
+
 {t:"Recife Antigo e Olinda em 02/01",b:"Não foi citado no grupo. Opção para quem voa à noite, a caminho do aeroporto.",src:"sugestão do Claude",cat:"passeio",ad:"Recife Antigo, Recife - PE"}
 ];
 
@@ -479,7 +489,7 @@ function weekHTML(tk){
  const days=wide?DAYS:DAYS.slice(gs.half*4,gs.half*4+4);
  let i=0,n=0;
  let h=wide?'':`<div class="seg half" id="gHalf" role="group" aria-label="Dias"><button type="button" data-h="0" aria-pressed="${gs.half===0}">Sáb 26 a Ter 29</button><button type="button" data-h="1" aria-pressed="${gs.half===1}">Qua 30 a Sáb 02</button></div>`;
- if(gs.cats.includes("voo"))h+=`<div class="vnote c-voo"><span aria-hidden="true">✈️</span><div><b>Sandy chega antes: sex 25/12, 16h25</b>Voo CGH → REC (Latam), sai 13h15. O voo de volta do Sandy não aparece no grupo. Chaud, Biau e Manu não postaram voos.</div></div>`;
+ if(gs.cats.includes("voo"))h+=`<div class="vnote c-voo"><span aria-hidden="true">✈️</span><div><b>Sandy chega antes: sex 25/12, 16h25</b>Voo CGH → REC (Latam), sai 13h15. A Chaud também sai no dia 25 (20h, de Ribeirão) e pousa no dia 26 às 10h10.</div></div>`;
  h+=`<div class="wk" style="grid-template-columns:38px repeat(${days.length},minmax(0,1fr))"><div class="wh"></div>`+days.map(([k,w,dm])=>`<button type="button" class="wd${tk===k?' today':''}" data-day="${k}" aria-label="Ver ${w} ${dm}"><b>${w}</b>${dm.slice(0,2)}${tk===k?'<em>hoje</em>':''}</button>`).join('');
  TURNS.forEach(([nm,f],j)=>{
   h+=`<div class="wt${j===2?' nt':''}"><span aria-hidden="true">${TICON[j]}</span>${nm}</div>`;
@@ -539,31 +549,45 @@ const fig=k=>`<figure><img src="${IMG[k].src}" alt="${esc(IMG[k].cap)}" loading=
 const L_MD="https://guia.melhoresdestinos.com.br/passeio-de-buggy-porto-de-galinhas.html";
 const L_CIV="https://www.civitatis.com/br/porto-de-galinhas/tour-buggy-praias-porto-galinhas/";
 const L_GD="https://www.grupodicas.com/ingressos-para-os-melhores-passeios-de-porto-de-galinhas/";
-const buggySheet=()=>`<div class="k">🧭 Passeio · para decidir</div><h3>Buggy ponta a ponta</h3>
-<div class="row"><span class="badge b-a">Decidir</span><span class="muted">${BUGGY_WHO.length} toparam no grupo</span></div>
+const buggySheet=()=>`<div class="k">🧭 Passeio · domingo 27/12</div><h3>Buggy até o pôr do sol</h3>
+<div class="row"><span class="badge b-c">✓ Fechado</span><span class="muted">${BUGGY_WHO.length} pessoas · 3 buggies</span></div>
 <p style="margin-top:14px">O passeio mais tradicional de Porto de Galinhas: vai de norte a sul, da Gamboa (foz do Rio Ipojuca) até a foz do Rio Maracaípe, misturando estradinhas de areia, trilhas junto ao mangue e ruas da cidade. Não é passeio de dunas.</p>
 <div class="slab">Paradas mais comuns</div>
 <div class="facts">${fact("1","Praia de Muro Alto")}${fact("2","Pontal do Cupe")}${fact("3","Piscinas naturais <small>opcional, não incluso; depende da maré baixa</small>")}${fact("4","Coqueiral de Maracaípe <small>o ponto das fotos, com redes e balanços</small>")}${fact("5","Pontal de Maracaípe <small>pôr do sol, se sair por volta das 14h</small>")}</div>
-<div class="slab">Duas opções para o grupo</div>
-<div class="opt"><b>A) Super Buggy do BORA · 27/12, 9h–13h</b><span class="muted">R$ 500 por buggy (até 4), termina com DJ no Coqueiral. Em 21/12 restava 1 buggy; ninguém pagou ainda.</span></div>
-<div class="opt"><b>B) Bugueiro por fora, em outro dia</b><span class="muted">Referência de set/2025: R$ 400 (4h), R$ 450 (6h), R$ 600 (8h) por buggy de até 4 pessoas. Com 8 pessoas são 2 buggies: cerca de R$ 100 por pessoa no de 4h. Pix ou dinheiro sai um pouco mais barato.</span></div>
+<div class="slab">O que foi combinado</div>
+<div class="facts">${fact("🕑","Domingo 27/12, saída às 14h30 <small>depois das piscinas naturais da manhã</small>")}${fact("🌅","Termina no pôr do sol do Pontal de Maracaípe")}${fact("💰","~R$ 120 por pessoa <small>sinal de 30% (R$ 36,81) pago à Ismechi em 22/12</small>")}${fact("🚙","11 pessoas em 3 buggies")}${fact("📍","Ponto de saída: "+TBD)}</div>
+<p class="muted" style="margin-top:10px">À noite tem Ivete: o buggy acaba no fim da tarde, dá tempo de voltar e descansar.</p>
 <div class="slab">Dicas</div>
 <p style="margin:0">Peça para ver o selo de vistoria: o buggy precisa ser credenciado pela Prefeitura de Ipojuca. Para incluir piscinas naturais, veja a tábua de marés antes. Escurece por volta das 18h.</p>
-<div class="slab">Contatos do guia do BORA</div>
-<div class="links"><a href="tel:+5581981456544">Bugueiro das Estrelas<small>(81) 98145-6544</small></a><a href="tel:+5581985715032">ABVT<small>(81) 98571-5032</small></a><a href="tel:+5581997771786">APCI<small>(81) 99777-1786</small></a></div>
 <div class="slab">Links</div>
 <div class="links"><a href="${L_MD}">Relato completo com preços<small>Melhores Destinos</small></a><a href="${L_CIV}">Reservar online<small>Civitatis</small></a><a href="${L_GD}">Comparativo de preços<small>Grupo Dicas</small></a></div>
-<div class="slab">Quem topou</div><div class="people" style="margin-top:4px">${tags(BUGGY_WHO)}</div>
+<div class="slab">Quem vai</div><div class="people" style="margin-top:4px">${tags(BUGGY_WHO)}</div><p class="muted">Chaud, Anne, Isinha e Geo vão só nas piscinas.</p>
 <p class="muted" style="margin-top:16px">Fotos do Wikimedia Commons: ${Object.values(IMG).map(o=>`<a href="${o.pg}">${esc(o.cr)}</a>`).join(' · ')}.</p>`;
 $("buggy").innerHTML=`<div class="card pcard c-passeio">
-<div class="cover"><img src="${IMG.buggy.src}" alt="${esc(IMG.buggy.cap)}" width="960" height="541"><span class="badge b-a">Decidir</span><small>Foto: ${esc(IMG.buggy.cr)}</small></div>
-<div class="pbody"><h3>Buggy ponta a ponta</h3><p class="muted">Muro Alto até o Pontal de Maracaípe, de norte a sul</p>
-<div class="kv"><div>Duração<b>2h a 8h</b></div><div>Buggy de 4h<b>~R$ 400</b></div><div>Por pessoa<b>~R$ 100</b></div></div>
+<div class="cover"><img src="${IMG.buggy.src}" alt="${esc(IMG.buggy.cap)}" width="960" height="541"><span class="badge b-c">✓ Dom 27/12 · 14h30</span><small>Foto: ${esc(IMG.buggy.cr)}</small></div>
+<div class="pbody"><h3>Buggy até o pôr do sol</h3><p class="muted">Pelas praias de Porto de Galinhas, terminando no Pontal de Maracaípe</p>
+<div class="kv"><div>Saída<b>14h30</b></div><div>Por pessoa<b>~R$ 120</b></div><div>Grupo<b>11 · 3 buggies</b></div></div>
 <div class="route"><span>Muro Alto</span><i>→</i><span>Cupe</span><i>→</i><span>Coqueiral</span><i>→</i><span>Pontal</span></div>
 <div class="gal hs">${fig("muro")}${fig("cupe")}${fig("pontal")}</div>
-<div class="row two"><button type="button" class="btn pri" data-sheet="buggy">Ver detalhes e opções</button><a class="btn" href="${L_MD}">Guia</a></div>
+<div class="row two"><button type="button" class="btn pri" data-sheet="buggy">Ver detalhes</button><a class="btn" href="${L_MD}">Guia</a></div>
 </div></div>`;
 const ideaHTML=x=>`<div class="k"><span aria-hidden="true">${CI[x.cat]}</span> Ideia · sem dia definido</div><h3>${esc(x.t)}</h3><div class="row">${stBadge("s")}<span class="muted">de ${esc(x.src)}</span></div><p style="margin-top:14px">${esc(x.b)}</p>${x.ad?mapBtns(x.ad):''}`;
+$("sunday").innerHTML=ri({lead:"10h30",tt:"Piscinas naturais",mt:"~R$ 70 por pessoa · todo mundo",sh:`<div class="k">🧭 Passeio · domingo 27/12</div><h3>Piscinas naturais de Porto de Galinhas</h3>
+<div class="row"><span class="badge b-c">✓ Fechado</span><span class="muted">${people.length} pessoas</span></div>
+<div class="facts">${fact("🕥","Chegar às 10h30 <small>e aproveitar até perto do meio-dia e meia</small>")}${fact("🌊","Maré baixa às 12h29, 0,37 m <small>tábua de Suape, trazida pela Chaud</small>")}${fact("💰","~R$ 70 por pessoa")}${fact("🧭","À tarde, às 14h30, sai o buggy")}</div>
+<p class="muted" style="margin-top:12px">Confirme com os jangadeiros no dia o horário de saída: o passeio segue a descida da maré.</p>
+${mapBtns("Piscinas naturais de Porto de Galinhas, Ipojuca - PE")}`});
+const CARN_ADDR="Praia dos Carneiros, Tamandaré - PE";
+$("carneiros").innerHTML=ri({ico:"🏝️",cat:"passeio",tt:"Praia dos Carneiros",mt:"Enquete: dia 28 com 10 votos",sh:`<div class="k">🧭 Passeio · em votação</div><h3>Praia dos Carneiros</h3>
+<div class="row"><span class="badge b-a">Em votação</span><span class="muted">organizando: Decibeis</span></div>
+<div class="facts">${fact("🗳️","Enquete do grupo <small>dia 28 (seg): 10 votos · dia 29 (ter): 2 · não vai: 1</small>")}${fact("🕗","Sai da casa ~8h–8h30 e volta ~15h30–16h <small>cerca de 1h30 de Porto de Galinhas</small>")}</div>
+<div class="slab">Orçamentos que apareceram no grupo (por pessoa)</div>
+<div class="opt"><b>R$ 150 · Prenatour (Guadalupe)</b><span class="muted">Catamarã, transporte ida e volta, guia.</span></div>
+<div class="opt"><b>R$ 190 · Luck Receptivo</b><span class="muted">Traslado, guia e day use no Bora Bora. Catamarã à parte (~R$ 75) ou lancha (~R$ 85). Retorno ~16h.</span></div>
+<div class="opt"><b>R$ 220 · TM Exclusive (Bora Bora)</b><span class="muted">Catamarã, transporte ida e volta, guia.</span></div>
+<div class="opt"><b>R$ 250 + R$ 50 · contato indicado pelo dono do Airbnb</b><span class="muted">Transporte e catamarã; day use à parte (R$ 50). Saída 8h30, retorno 15h30.</span></div>
+<p class="muted" style="margin-top:12px">Na Luck, o restaurante não deixa entrar com comida, bebida nem cooler. À noite do dia 28 é a festa eletrônica (Vintage Culture), que boa parte do grupo vai pular.</p>
+${mapBtns(CARN_ADDR)}`});
 $("ideas").innerHTML=ideas.map(x=>ri({ico:CI[x.cat],cat:x.cat,tt:esc(x.t),mt:"de "+esc(x.src),sh:ideaHTML(x)})).join('');
 
 /* transfer: mapa esquemático (sempre aparece) + mapa do Google (quando houver internet) */
@@ -603,18 +627,27 @@ $("tfOther").innerHTML=[
 
 /* casa e voos */
 $("house").innerHTML=`${HOUSE_IMG?`<div class="cover"><img src="${HOUSE_IMG}" alt="A casa: piscina e varanda" width="1200" height="960"></div>`:`<div class="cover ph"><span aria-hidden="true">🏡</span><b>Foto da casa em breve</b><i>enquanto isso, veja no grupo do Airbnb</i></div>`}
-<div class="pbody"><h3>Condomínio Privê Tropicaliente</h3><div class="muted">Ipojuca · ~19 min das festas · 4 quartos, 3 banheiros</div>
-<div class="kv" style="grid-template-columns:1fr 1fr"><div>Check-in<b>Sáb 26/12</b><span class="tbd">hora a confirmar</span></div><div>Check-out<b>Sáb 02/01</b><span class="tbd">hora a confirmar</span></div></div>
+<div class="pbody"><h3>Privê Tropicaliente · Casa 05</h3><div class="muted">R. Gleba Costa do Sol · Ipojuca · ~19 min das festas</div>
+<div class="kv" style="grid-template-columns:1fr 1fr"><div>Check-in<b>Sáb 26/12, 15h</b>chegadas até 23h</div><div>Check-out<b>Sáb 02/01, 11h</b>a partir das 8h</div></div>
 ${mapBtns(HOUSE)}
-<div class="inner" style="margin:14px -18px -18px;border-top:1px solid var(--line)">${ri({ico:"📋",tt:"Detalhes da casa",mt:"Portaria, diarista, voltagem, roupa de cama",sh:`<div class="k">Casa (Airbnb) · 14 hóspedes</div><h3>Condomínio Privê Tropicaliente</h3>
-<dl><dt>Endereço</dt><dd>Ipojuca - PE · rua e número: ${TBD}</dd><dt>Check-in</dt><dd>26/12 · horário ${TBD}</dd><dt>Check-out</dt><dd>02/01 · horário ${TBD}</dd>
-<dt>Estrutura</dt><dd>4 quartos com ar e cama para todos (alguns beliches), 3 banheiros, energia inclusa</dd>
-<dt>Portaria</dt><dd>Cadastro com nome e CPF de todos, feito pelo Pé</dd>
-<dt>Diarista</dt><dd>27/12 a 01/01: limpeza, café e comida</dd>
-<dt>Voltagem</dt><dd>220 V segundo pesquisa da Anne · ${TBD}</dd>
-<dt>Roupa de cama</dt><dd>${TBD}</dd>
-<dt>Distância</dt><dd>~19 min das festas em Maracaípe</dd></dl>
-<div class="row"><a class="btn pri" href="${L_AIRBNB}">Grupo no Airbnb</a></div>`})}</div></div>`;
+<div class="inner" style="margin:14px -18px -18px;border-top:1px solid var(--line)">
+${ri({ico:"🔑",tt:"Como entrar na casa",mt:"Portaria 24h + cofre de chaves",sh:`<div class="k">Guia do hóspede (Tagse Reservas)</div><h3>Check-in · 26/12 a partir das 15h</h3>
+<div class="facts">${fact("1","Apresente na portaria um <b>documento original com foto</b>. A portaria é 24h.")}${fact("2","Depois de autorizado, siga até o <b>final da rua, à esquerda</b>: casa 05.")}${fact("3","O <b>cofre de chaves</b> fica atrás da pilastra perto da porta de entrada. A senha é liberada no dia do check-in, com quem fez a reserva.")}${fact("4","Ao entrar, teste os equipamentos e avise a administradora se algo não funcionar.")}</div>
+<p class="muted" style="margin-top:12px">Chegando depois das 22h, respeite o horário de silêncio do condomínio.</p>`})}
+${ri({ico:"🚪",tt:"Check-out · 02/01 até 11h",mt:"Lixo, ar, luzes e chaves no cofre",sh:`<div class="k">Guia do hóspede (Tagse Reservas)</div><h3>Check-out · 02/01 até 11h</h3>
+<div class="facts">${fact("🗑️","Recolher o lixo (pode ir na lixeira grande dentro da casa).")}${fact("🍽️","Evitar deixar louça suja.")}${fact("❄️","Desligar os ar-condicionados e deixar os controles à vista.")}${fact("💡","Apagar as luzes.")}${fact("🔑","Chaves dentro do cofre, embaralhando os números.")}</div>
+<p class="muted" style="margin-top:12px">Check-out tardio só sob consulta, com taxa de meia diária. Quem voa à noite precisa de um plano para o dia 02.</p>`})}
+${ri({ico:"🛏️",tt:"Quartos e estrutura",mt:"3 suítes + 2 quartos, piscina privada",sh:`<div class="k">Guia do hóspede (Tagse Reservas) · até 14 hóspedes</div><h3>Quartos e estrutura</h3>
+<div class="facts">${fact("🛏️","Suíte 1 <small>1 casal + 1 solteiro</small>")}${fact("🛏️","Suíte 2 <small>1 casal + 1 solteiro</small>")}${fact("🛏️","Suíte 3 <small>1 casal + 1 solteiro + 1 beliche</small>")}${fact("🛏️","Quarto <small>1 casal + 1 beliche</small>")}${fact("🛏️","Quarto <small>1 casal + 1 beliche</small>")}</div>
+<div class="slab">A casa tem</div><p style="margin:0">Piscina privada, churrasqueira privada, terraço, cozinha completa (fogão, forno, micro-ondas, 2 geladeiras, louças), ar-condicionado, TV, Wi-Fi, varal e 200 m². Não fornece berço.</p>
+<div class="slab">Estacionamento</div><p style="margin:0">2 vagas em frente à casa e vagas extras perto do campo de futebol.</p>
+<div class="slab">No condomínio</div><p style="margin:0">Piscina compartilhada, churrasqueira, campo de futebol, vôlei e parquinho.</p>
+<div class="row"><a class="btn pri" href="${L_AIRBNB}">Grupo no Airbnb</a></div>`})}
+${ri({ico:"📜",tt:"Regras da casa e do condomínio",mt:"Silêncio 22h–8h, sem som alto",sh:`<div class="k">Guia do hóspede (Tagse Reservas)</div><h3>Regras</h3>
+<div class="facts">${fact("🤫","Silêncio das 22h às 8h. Proibido som alto.")}${fact("🏊","Piscina do condomínio das 9h às 18h.")}${fact("🍖","Área gourmet das 9h às 22h. Churrasqueira do condomínio: agendar na portaria.")}${fact("🚷","Visitantes só com autorização prévia. Eventos não são permitidos.")}${fact("🚭","Proibido fumar dentro da casa.")}</div>`})}
+</div></div>`;
+$("houseAlert").innerHTML=`<div class="alertbox ok" style="margin-top:0"><span class="ico" aria-hidden="true">🛏️</span><div><b>Roupa de cama e toalhas inclusas</b><p>A administradora confirmou: as camas ficam arrumadas, com travesseiros, lençóis e toalhas. <b>Manta a casa só tem 3</b>: se você sente frio no ar, leve a sua.</p></div></div>
+<div class="alertbox" style="margin-top:10px"><span class="ico" aria-hidden="true">🌙</span><div><b>Chegadas pelo guia: das 15h às 23h</b><p>A Chaud pousa às 10h10, antes do check-in. A turma de Ribeirão (pouso 22h45) e Kualho e Pedro (na casa ~4h) chegam depois das 23h. A portaria é 24h, mas vale confirmar com a administradora.</p></div></div>`;
 
 $("grp").innerHTML=acc("Pagamento da casa",null,`<div class="card list" style="margin:0;box-shadow:none">${alerts.filter(o=>o.ico==="💸").map(o=>ri({ico:o.ico,tt:esc(o.t),mt:esc(o.mt),sh:`<span class="badge b-a">Aviso</span><h3>${esc(o.t)}</h3><p>${o.b}</p>`})).join('')}</div>`)
  +acc(`Quem se hospeda`,people.length+" pessoas",`<div class="people" style="margin-top:0">${people.map(n=>`<span class="p">${esc(n)}</span>`).join('')}</div><p class="muted">A casa é para 14; a Isinha entrou como 15ª.</p>`);
