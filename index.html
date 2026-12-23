@@ -205,7 +205,7 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .txcar{position:relative;padding:14px 16px 14px 18px;overflow:hidden}
 .txcar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--txc,var(--line))}
 .txcar.c{--txc:var(--ok)}.txcar.n{--txc:#2f8fb3}.b-n{background:#e3f1f5;color:#1d6f8f}.txcar.a{--txc:var(--wait)}.txcar.s{--txc:var(--idea)}
-.txcar.mine{box-shadow:0 0 0 2px var(--me),var(--shadow)}
+.txcar.mine{box-shadow:0 0 0 4px var(--me),0 8px 22px rgba(194,24,91,.25);background:var(--me-bg)}.txcar.mine::before{width:8px;background:var(--me)}.txcar.dim{opacity:.4;filter:grayscale(.6)}.mylab{display:inline-flex;align-items:center;gap:4px;background:var(--me);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin:0 0 10px}.txcar .people .p.me{background:var(--me);color:#fff;border-color:var(--me);font-weight:800}.txwho.on{border:2.5px solid var(--me)!important;background:var(--me-bg)!important;color:var(--me)!important;font-weight:800}
 .txtop{display:flex;align-items:flex-start;gap:12px}
 .txtime{flex:none;min-width:64px;font-size:24px;font-weight:800;line-height:1;color:var(--sea-ink);font-variant-numeric:tabular-nums}
 .txtime small{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
@@ -221,6 +221,7 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .txcar .note2{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.4}
 .txwarn{display:flex;gap:8px;background:var(--wait-bg);color:var(--wait);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;margin-top:10px;line-height:1.35}
 .txcot{display:flex;gap:8px;align-items:flex-start;margin-top:12px;background:var(--wait-bg);color:var(--wait);border:1.5px solid currentColor;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}.txcot b{font-size:15px}
+.txme{margin-top:10px;background:var(--me);color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:14px}.txme>b{font-size:16px}
 .txlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin:8px 4px 0}
 .txlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 /* casa e voos */
@@ -320,9 +321,10 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 <h2 class="ttl">Táxi Recife ↔ Porto</h2>
 <div class="card"><div class="txinfo"><span class="big" aria-hidden="true">🚘</span><div><b>Carro executivo · 4 lugares</b><span class="muted">RP Receptivo · R$ 150 por carro, por trecho</span></div></div>
 <div class="kv"><div>Por carro<b>~R$ 150</b></div><div>Por pessoa<b>A definir</b></div><div>Trajeto<b>~1h30</b></div></div>
-<div class="txcot"><span aria-hidden="true">⚠️</span><span><b>Cotação do Pé, pode variar.</b> O valor final ainda vai ser confirmado com o motorista.</span></div>
+<div class="txcot"><span aria-hidden="true">⚠️</span><span><b>Cotação do Pé, pode variar.</b></span></div>
 </div>
-<div class="gbar" style="margin-top:6px"><select id="txWho" class="who" aria-label="Destacar meu carro"></select></div>
+<div class="gbar" style="margin-top:6px"><select id="txWho" class="who txwho" aria-label="Destacar meu carro"></select></div>
+<div id="txMine"></div>
 <div class="txlegend"><span><i style="background:var(--ok)"></i>Combinado com o motorista</span><span><i style="background:#2f8fb3"></i>Em conversa com o motorista</span><span><i style="background:var(--wait)"></i>Sugestão, falta combinar</span></div>
 <div class="sec">Ida · sáb 26/12 · aeroporto → casa</div>
 <div id="txIda"></div>
@@ -687,9 +689,9 @@ const TX={
 const txArr=(c,ida)=>{const m=c.t.match(/(\d+)h(\d+)/),x=(+m[1]*60+(+m[2])+90)%1440,h=Math.floor(x/60)+"h"+String(x%60).padStart(2,"0");return ida?"🏠 chega na casa ~"+h:(c.to==="Recife"?"📍 chega em Recife ~"+h:"🛫 chega no aeroporto ~"+h)};
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 function txCar(c,ida){
- const n=c.who.length,free=4-n,mine=isMine(c.who);
+ const n=c.who.length,free=4-n,mine=!!gs.who&&c.who.indexOf(gs.who)>-1,dim=!!gs.who&&!mine;
  const seats=c.who.map(w=>`<span class="seat" title="${esc(w)}">${esc(w[0])}</span>`).join('')+'<span class="seat free" aria-hidden="true"></span>'.repeat(free);
- return `<div class="card txcar ${c.st}${mine?' mine':''}">
+ return `<div class="card txcar ${c.st}${mine?' mine':''}${dim?' dim':''}">${mine?'<span class="mylab">🚘 Carro de '+esc(gs.who)+'</span>':''}
 <div class="txtop"><div class="txtime"><small style="margin:0 0 4px">${ida?"sai do aeroporto":"sai do Airbnb"}</small>${c.t}<small>${c.d}</small></div><div class="txmid"><b>${ida?"Aeroporto → casa":"Casa → "+(c.to==="Recife"?"Recife":"aeroporto")}</b><span>✈️ ${esc(c.fl)}</span><span>${txArr(c,ida)}</span></div>${c.st==="c"?'<span class="badge b-c">✓ Combinado</span>':c.st==="n"?'<span class="badge b-n">💬 Em conversa</span>':'<span class="badge b-a">Sugestão</span>'}</div>
 <div class="seats">${seats}<em class="${free?'free':''}">${n} de 4 · ${free?free+(free>1?" vagas":" vaga"):"lotado"}</em></div>
 <div class="people">${tags(c.who)}</div>
@@ -698,6 +700,8 @@ ${c.warn?`<div class="txwarn"><span aria-hidden="true">⚠️</span><span>${esc(
 function renderTaxi(){
  $("txIda").innerHTML=TX.ida.map(c=>txCar(c,true)).join('');
  $("txVolta").innerHTML=TX.volta.map(c=>txCar(c,false)).join('');
+ const f=l=>l.filter(c=>c.who.indexOf(gs.who)>-1)[0],a=gs.who&&f(TX.ida),b=gs.who&&f(TX.volta);
+ $("txMine").innerHTML=gs.who?`<div class="txme"><b>🚘 ${esc(gs.who)}</b><span>Ida: ${a?"sai do aeroporto "+a.d.toLowerCase()+" às <b>"+a.t+"</b>":"sem carro na lista"}</span><span>Volta: ${b?"sai do Airbnb "+b.d.toLowerCase()+" às <b>"+b.t+"</b>":"sem carro na lista"}</span></div>`:"";
  $("txWho").value=gs.who;$("txWho").classList.toggle("on",!!gs.who);
 }
 $("txWho").innerHTML=`<option value="">🚘 Destacar meu carro: escolha seu nome</option>`+people.slice().sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">🚘 Carros de ${esc(n)}</option>`).join('');
