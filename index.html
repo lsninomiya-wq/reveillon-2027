@@ -341,7 +341,7 @@ const it=[
 {d:"26",s:26.25,e:26.25+FL,cat:"voo",ab:"Kualho e Pedro",ti:"Kualho e Pedro chegam",t:"2h15 (madrugada do 27)",sub:"VCP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Saem 23h10 do dia 26. Devem chegar na casa por volta das 4h.",org:"Kualho",st:"c",who:["Kualho","Pedro"]},
 {d:"27",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
 {d:"27",s:10.5,e:13,cat:"passeio",ab:"Piscinas naturais",ti:"Piscinas naturais de Porto de Galinhas",t:"10h30",sub:"~R$ 70 por pessoa",pl:"Piscinas naturais de Porto de Galinhas",ad:"Piscinas naturais de Porto de Galinhas, Ipojuca - PE",no:"Maré baixa às 12h29 (0,37 m): chegar às 10h30 e aproveitar até perto do meio-dia e meia. Todo mundo deu nome na lista.",org:"Pé",st:"c",who:people},
-{d:"27",s:14.5,e:18,cat:"passeio",ab:"Buggy",ti:"Buggy até o pôr do sol em Maracaípe",t:"14h30",sub:"~R$ 120 por pessoa · 3 buggies",pl:"Ponto de saída a confirmar; termina no Pontal de Maracaípe",ad:"Pontal de Maracaípe, Ipojuca - PE",no:"11 pessoas em 3 buggies. Sinal de 30% (R$ 36,81 por pessoa) pago à Ismechi em 22/12. Chaud, Anne, Isinha e Geo vão só nas piscinas.",org:"Ismechi",st:"c",who:BUGGY_WHO},
+{d:"27",s:14.5,e:18.5,cat:"passeio",ab:"Buggy",ti:"Buggy ponta a ponta, 4 horas (Edii Turismo)",t:"14h30, 4 horas",sub:"R$ 450 por buggy (~R$ 120 por pessoa) · 3 buggies",pl:"Ponto de saída a confirmar",ad:"Pontal de Maracaípe, Ipojuca - PE",no:"Opção 2 da Edii Turismo: 4 horas pelas praias de Muro Alto, Cupê, Maracaípe e Pontal de Maracaípe, com paradas para banho e fotos. Fotos editadas de cortesia. A ideia do grupo é terminar no pôr do sol. 11 pessoas em 3 buggies; sinal de 30% (R$ 36,81 por pessoa) pago à Ismechi em 22/12. Chaud, Anne, Isinha e Geo vão só nas piscinas.",org:"Ismechi",st:"c",who:BUGGY_WHO},
 {d:"27",s:11,e:21,cat:"beach",ab:"Xand Avião",ti:"Xand Avião, Belo, Ariel B, Korossy",t:"11h–21h",sub:"Moréa Beach Club",pl:"Moréa Beach Club",ad:FEST,no:BEACHNO,org:"Réveillon Amoré",st:"c",who:BEACH},
 {d:"27",s:22,e:30,cat:"noite",ab:"Ivete",ti:"Ivete Sangalo, Dennis, CIX",t:"22h–6h",sub:"Noturna Muvuka · open bar",pl:"Arena Amoré",ad:FEST,no:"Open bar, até 6h.",org:"Réveillon Amoré",st:"c",who:NIGHT},
 {d:"28",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
@@ -546,30 +546,31 @@ const IMG={
  pontal:{src:W+"2/20/BRUNO_LIMA_PONTAL_DE_MARACAIPE_IPOJUCA_PE_%2826036000327%29.jpg/960px-BRUNO_LIMA_PONTAL_DE_MARACAIPE_IPOJUCA_PE_%2826036000327%29.jpg",cap:"Pontal de Maracaípe",cr:"Bruno Lima / MTur, domínio público",pg:"https://commons.wikimedia.org/wiki/File:BRUNO_LIMA_PONTAL_DE_MARACAIPE_IPOJUCA_PE_(26036000327).jpg"}
 };
 const fig=k=>`<figure><img src="${IMG[k].src}" alt="${esc(IMG[k].cap)}" loading="lazy" width="960" height="720"><figcaption>${esc(IMG[k].cap)}<small>Foto: ${esc(IMG[k].cr)}</small></figcaption></figure>`;
+const L_EDII="https://www.instagram.com/ediiturismooficial/";
 const L_MD="https://guia.melhoresdestinos.com.br/passeio-de-buggy-porto-de-galinhas.html";
 const L_CIV="https://www.civitatis.com/br/porto-de-galinhas/tour-buggy-praias-porto-galinhas/";
 const L_GD="https://www.grupodicas.com/ingressos-para-os-melhores-passeios-de-porto-de-galinhas/";
-const buggySheet=()=>`<div class="k">🧭 Passeio · domingo 27/12</div><h3>Buggy até o pôr do sol</h3>
+const buggySheet=()=>`<div class="k">🧭 Passeio · domingo 27/12 · Edii Turismo</div><h3>Buggy ponta a ponta · 4 horas</h3>
 <div class="row"><span class="badge b-c">✓ Fechado</span><span class="muted">${BUGGY_WHO.length} pessoas · 3 buggies</span></div>
-<p style="margin-top:14px">O passeio mais tradicional de Porto de Galinhas: vai de norte a sul, da Gamboa (foz do Rio Ipojuca) até a foz do Rio Maracaípe, misturando estradinhas de areia, trilhas junto ao mangue e ruas da cidade. Não é passeio de dunas.</p>
-<div class="slab">Paradas mais comuns</div>
-<div class="facts">${fact("1","Praia de Muro Alto")}${fact("2","Pontal do Cupe")}${fact("3","Piscinas naturais <small>opcional, não incluso; depende da maré baixa</small>")}${fact("4","Coqueiral de Maracaípe <small>o ponto das fotos, com redes e balanços</small>")}${fact("5","Pontal de Maracaípe <small>pôr do sol, se sair por volta das 14h</small>")}</div>
+<p style="margin-top:14px">Fechamos a <b>opção 2 da Edii Turismo</b>: 4 horas de passeio pelas praias da região, com paradas para banho e fotos. Bugueiros credenciados e com seguro de passageiros.</p>
+<div class="slab">Paradas</div>
+<div class="facts">${fact("1","Praia de Muro Alto")}${fact("2","Praia do Cupê")}${fact("3","Praia de Maracaípe")}${fact("4","Pontal de Maracaípe <small>a ideia é chegar no pôr do sol</small>")}</div>
 <div class="slab">O que foi combinado</div>
-<div class="facts">${fact("🕑","Domingo 27/12, saída às 14h30 <small>depois das piscinas naturais da manhã</small>")}${fact("🌅","Termina no pôr do sol do Pontal de Maracaípe")}${fact("💰","~R$ 120 por pessoa <small>sinal de 30% (R$ 36,81) pago à Ismechi em 22/12</small>")}${fact("🚙","11 pessoas em 3 buggies")}${fact("📍","Ponto de saída: "+TBD)}</div>
-<p class="muted" style="margin-top:10px">À noite tem Ivete: o buggy acaba no fim da tarde, dá tempo de voltar e descansar.</p>
+<div class="facts">${fact("🕑","Domingo 27/12, saída às 14h30, 4 horas <small>depois das piscinas naturais da manhã</small>")}${fact("💰","R$ 450 por buggy, ~R$ 120 por pessoa <small>sinal de 30% (R$ 36,81 por pessoa) pago à Ismechi em 22/12</small>")}${fact("📸","Fotos ilimitadas de cortesia, editadas em alta resolução")}${fact("🚙","11 pessoas em 3 buggies")}${fact("📍","Ponto de saída: "+TBD)}</div>
+<p class="muted" style="margin-top:10px">Com 4 horas, o buggy termina por volta das 18h30. A Ivete começa às 22h: dá tempo de voltar, comer e se arrumar.</p>
 <div class="slab">Dicas</div>
-<p style="margin:0">Peça para ver o selo de vistoria: o buggy precisa ser credenciado pela Prefeitura de Ipojuca. Para incluir piscinas naturais, veja a tábua de marés antes. Escurece por volta das 18h.</p>
+<p style="margin:0">Leve roupa de banho, protetor e algo para os celulares: as paradas são para banho. Escurece por volta das 18h. Valores da agência sujeitos a alteração.</p>
 <div class="slab">Links</div>
-<div class="links"><a href="${L_MD}">Relato completo com preços<small>Melhores Destinos</small></a><a href="${L_CIV}">Reservar online<small>Civitatis</small></a><a href="${L_GD}">Comparativo de preços<small>Grupo Dicas</small></a></div>
+<div class="links"><a href="${L_EDII}">Edii Turismo no Instagram<small>agência do buggy, indicada pelo dono do Airbnb</small></a><a href="${L_MD}">Como é o passeio de buggy<small>Melhores Destinos</small></a></div>
 <div class="slab">Quem vai</div><div class="people" style="margin-top:4px">${tags(BUGGY_WHO)}</div><p class="muted">Chaud, Anne, Isinha e Geo vão só nas piscinas.</p>
 <p class="muted" style="margin-top:16px">Fotos do Wikimedia Commons: ${Object.values(IMG).map(o=>`<a href="${o.pg}">${esc(o.cr)}</a>`).join(' · ')}.</p>`;
 $("buggy").innerHTML=`<div class="card pcard c-passeio">
 <div class="cover"><img src="${IMG.buggy.src}" alt="${esc(IMG.buggy.cap)}" width="960" height="541"><span class="badge b-c">✓ Dom 27/12 · 14h30</span><small>Foto: ${esc(IMG.buggy.cr)}</small></div>
-<div class="pbody"><h3>Buggy até o pôr do sol</h3><p class="muted">Pelas praias de Porto de Galinhas, terminando no Pontal de Maracaípe</p>
-<div class="kv"><div>Saída<b>14h30</b></div><div>Por pessoa<b>~R$ 120</b></div><div>Grupo<b>11 · 3 buggies</b></div></div>
-<div class="route"><span>Muro Alto</span><i>→</i><span>Cupe</span><i>→</i><span>Coqueiral</span><i>→</i><span>Pontal</span></div>
+<div class="pbody"><h3>Buggy ponta a ponta · 4 horas</h3><p class="muted">Opção 2 da Edii Turismo · 11 pessoas em 3 buggies</p>
+<div class="kv"><div>Saída<b>14h30</b></div><div>Por buggy<b>R$ 450</b></div><div>Por pessoa<b>~R$ 120</b></div></div>
+<div class="route"><span>Muro Alto</span><i>→</i><span>Cupê</span><i>→</i><span>Maracaípe</span><i>→</i><span>Pontal</span></div>
 <div class="gal hs">${fig("muro")}${fig("cupe")}${fig("pontal")}</div>
-<div class="row two"><button type="button" class="btn pri" data-sheet="buggy">Ver detalhes</button><a class="btn" href="${L_MD}">Guia</a></div>
+<div class="row two"><button type="button" class="btn pri" data-sheet="buggy">Ver detalhes</button><a class="btn" href="${L_EDII}">Agência</a></div>
 </div></div>`;
 const ideaHTML=x=>`<div class="k"><span aria-hidden="true">${CI[x.cat]}</span> Ideia · sem dia definido</div><h3>${esc(x.t)}</h3><div class="row">${stBadge("s")}<span class="muted">de ${esc(x.src)}</span></div><p style="margin-top:14px">${esc(x.b)}</p>${x.ad?mapBtns(x.ad):''}`;
 $("sunday").innerHTML=ri({lead:"10h30",tt:"Piscinas naturais",mt:"~R$ 70 por pessoa · todo mundo",sh:`<div class="k">🧭 Passeio · domingo 27/12</div><h3>Piscinas naturais de Porto de Galinhas</h3>
@@ -585,7 +586,7 @@ $("carneiros").innerHTML=ri({ico:"🏝️",cat:"passeio",tt:"Praia dos Carneiros
 <div class="opt"><b>R$ 150 · Prenatour (Guadalupe)</b><span class="muted">Catamarã, transporte ida e volta, guia.</span></div>
 <div class="opt"><b>R$ 190 · Luck Receptivo</b><span class="muted">Traslado, guia e day use no Bora Bora. Catamarã à parte (~R$ 75) ou lancha (~R$ 85). Retorno ~16h.</span></div>
 <div class="opt"><b>R$ 220 · TM Exclusive (Bora Bora)</b><span class="muted">Catamarã, transporte ida e volta, guia.</span></div>
-<div class="opt"><b>R$ 250 + R$ 50 · contato indicado pelo dono do Airbnb</b><span class="muted">Transporte e catamarã; day use à parte (R$ 50). Saída 8h30, retorno 15h30.</span></div>
+<div class="opt"><b>R$ 250 + R$ 50 · Edii Turismo (a mesma do buggy)</b><span class="muted">Transporte e catamarã; day use à parte (R$ 50). Saída 8h30, retorno 15h30.</span></div>
 <p class="muted" style="margin-top:12px">Na Luck, o restaurante não deixa entrar com comida, bebida nem cooler. À noite do dia 28 é a festa eletrônica (Vintage Culture), que boa parte do grupo vai pular.</p>
 ${mapBtns(CARN_ADDR)}`});
 $("ideas").innerHTML=ideas.map(x=>ri({ico:CI[x.cat],cat:x.cat,tt:esc(x.t),mt:"de "+esc(x.src),sh:ideaHTML(x)})).join('');
