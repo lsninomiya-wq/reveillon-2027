@@ -668,7 +668,7 @@ $("tfOther").innerHTML=[
 /* táxi: carros por horário */
 const TX={
  ida:[
-  {t:"15h15",d:"Sáb 26",who:["Chaud","Vitor"],st:"a",fl:"Chaud pousa 10h10 · Vitor pousa 14h55",note:"A Chaud espera o Vitor no aeroporto (o check-in é só às 15h)."},
+  {t:"15h15",d:"Sáb 26",who:["Chaud","Vitor","Sandy"],st:"a",fl:"Chaud pousa 10h10 · Vitor pousa 14h55 · Sandy já está em Recife desde o dia 25",note:"A Chaud espera o Vitor no aeroporto (o check-in é só às 15h). O Sandy encontra os dois para irem juntos."},
   {t:"22h10",d:"Sáb 26",who:["Geo","Isinha","Anne"],st:"a",fl:"Geo 20h00 · Isinha 21h45 · Anne 21h50",note:"Só se tiver um 3º carro ou outro motorista. Se não tiver, elas esperam e vão às 23h15 (aí precisa de van ou de mais um carro)."},
   {t:"23h15",d:"Sáb 26",who:["Pé","Ismechi","Tik","Joice"],st:"n",fl:"Voo de Ribeirão pousa 22h45",note:"O Pé já está conversando com o motorista sobre este carro."},
   {t:"23h15",d:"Sáb 26",who:["Decibeis","Biau","Manu"],st:"n",fl:"Voo de Ribeirão pousa 22h45",note:"O Pé já está conversando com o motorista sobre este carro."},
@@ -695,7 +695,7 @@ function txCar(c,ida){
 ${c.warn?`<div class="txwarn"><span aria-hidden="true">⚠️</span><span>${esc(c.warn)}</span></div>`:''}${c.note?`<p class="note2">${esc(c.note)}</p>`:''}</div>`;
 }
 function renderTaxi(){
- $("txIda").innerHTML=TX.ida.map(c=>txCar(c,true)).join('')+'<p class="note">O Sandy chega no dia 25, um dia antes do check-in: fora da conta.</p>';
+ $("txIda").innerHTML=TX.ida.map(c=>txCar(c,true)).join('');
  $("txVolta").innerHTML=TX.volta.map(c=>txCar(c,false)).join('');
  $("txWho").value=gs.who;$("txWho").classList.toggle("on",!!gs.who);
 }
