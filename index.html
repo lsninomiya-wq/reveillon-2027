@@ -318,8 +318,8 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 <section class="tab" id="t-taxi">
 <h2 class="ttl">Táxi Recife ↔ Porto</h2>
 <div class="card"><div class="txinfo"><span class="big" aria-hidden="true">🚘</span><div><b>Carro executivo · 4 lugares</b><span class="muted">RP Receptivo · R$ 150 por carro, por trecho</span></div></div>
-<div class="kv"><div>Por carro<b>R$ 150</b></div><div>Com 4 pessoas<b>R$ 37,50</b></div><div>Trajeto<b>~1h30</b></div></div>
-<p class="muted" style="margin-top:12px">O Pé está combinando com o motorista. Veja em qual carro você está e avise no grupo se o seu horário não encaixa.</p></div>
+<div class="kv"><div>Por carro<b>R$ 150</b></div><div>Por pessoa<b>A definir</b></div><div>Trajeto<b>~1h30</b></div></div>
+<p class="muted" style="margin-top:12px">O valor por pessoa ainda vai ser definido: a ideia é somar todos os carros e dividir por igual. O Pé está combinando com o motorista. Veja em qual carro você está e avise no grupo se o seu horário não encaixa.</p></div>
 <div class="gbar" style="margin-top:6px"><select id="txWho" class="who" aria-label="Destacar meu carro"></select></div>
 <div class="txlegend"><span><i style="background:var(--ok)"></i>Combinado com o motorista</span><span><i style="background:var(--wait)"></i>Sugestão, falta combinar</span></div>
 <div class="sec">Ida · sáb 26/12 · aeroporto → casa</div>
@@ -675,8 +675,8 @@ const TX={
   {t:"2h30",d:"Dom 27",who:["Kualho","Pedro"],st:"a",fl:"Voo de Campinas pousa 2h15",note:"Um dos carros das 23h15 volta para buscar. Valor de madrugada: a confirmar."}
  ],
  volta:[
-  {t:"1h10",d:"Sáb 02",who:["Chaud"],st:"a",fl:"Voo 4h40",to:"aeroporto",warn:"Sozinha no carro: R$ 150. Dá para combinar de dividir no grupo."},
-  {t:"5h10",d:"Sáb 02",who:["Decibeis"],st:"a",fl:"Voo 8h40",to:"aeroporto",warn:"Uma pessoa só no carro: R$ 150. Dá para combinar de dividir no grupo."},
+  {t:"1h10",d:"Sáb 02",who:["Chaud"],st:"a",fl:"Voo 4h40",to:"aeroporto"},
+  {t:"5h10",d:"Sáb 02",who:["Decibeis"],st:"a",fl:"Voo 8h40",to:"aeroporto"},
   {t:"5h25",d:"Sáb 02",who:["Tik","Joice"],st:"a",fl:"Voo 8h55",to:"aeroporto"},
   {t:"9h05",d:"Sáb 02",who:["Geo","Anne","Kualho","Isinha"],st:"a",fl:"Voos 12h35, 13h05 e 13h15",to:"aeroporto",warn:"Saindo no check-out (11h) chega ~12h30: perde o voo. Precisa sair cedo."},
   {t:"11h00",d:"Sáb 02",who:["Pé","Ismechi","Sandy","Vitor"],st:"c",fl:"Voo 22h30",to:"Recife",note:"Combinado com o motorista. Saída no check-out; o voo é só à noite."},
@@ -690,7 +690,7 @@ function txCar(c,ida){
  const seats=c.who.map(w=>`<span class="seat" title="${esc(w)}">${esc(w[0])}</span>`).join('')+'<span class="seat free" aria-hidden="true"></span>'.repeat(free);
  return `<div class="card txcar ${c.st}${mine?' mine':''}">
 <div class="txtop"><div class="txtime"><small style="margin:0 0 4px">${ida?"sai do aeroporto":"sai do Airbnb"}</small>${c.t}<small>${c.d}</small></div><div class="txmid"><b>${ida?"Aeroporto → casa":"Casa → "+(c.to==="Recife"?"Recife":"aeroporto")}</b><span>✈️ ${esc(c.fl)}</span><span>${txArr(c,ida)}</span></div>${c.st==="c"?'<span class="badge b-c">✓ Combinado</span>':'<span class="badge b-a">Sugestão</span>'}</div>
-<div class="seats">${seats}<em class="${free?'free':''}">${n} de 4 · ${free?free+(free>1?" vagas":" vaga"):"lotado"} · ${brl(150/n)} cada</em></div>
+<div class="seats">${seats}<em class="${free?'free':''}">${n} de 4 · ${free?free+(free>1?" vagas":" vaga"):"lotado"}</em></div>
 <div class="people">${tags(c.who)}</div>
 ${c.warn?`<div class="txwarn"><span aria-hidden="true">⚠️</span><span>${esc(c.warn)}</span></div>`:''}${c.note?`<p class="note2">${esc(c.note)}</p>`:''}</div>`;
 }
