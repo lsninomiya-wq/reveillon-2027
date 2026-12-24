@@ -222,6 +222,19 @@ nav.bar button[aria-current=page]{color:var(--sea-ink)}
 .txwarn{display:flex;gap:8px;background:var(--wait-bg);color:var(--wait);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;margin-top:10px;line-height:1.35}
 .txcot{display:flex;gap:8px;align-items:flex-start;margin-top:12px;background:var(--wait-bg);color:var(--wait);border:1.5px solid currentColor;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}.txcot b{font-size:15px}
 .txme{margin-top:10px;background:var(--me);color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:14px}.txme>b{font-size:16px}
+.shopbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.shopbar .seg{flex:1}
+.shopprog{font-size:13px;font-weight:700;color:var(--mute)}
+.shopgrp{margin-top:14px}
+.shopgrp h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.shopgrp h4 small{font-size:12px;color:var(--mute);font-weight:700}
+.shopit{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.shopit input{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+.shopit span{flex:1;font-size:15px;line-height:1.3}
+.shopit em{font-style:normal;font-size:16px;letter-spacing:2px;color:var(--mute);white-space:nowrap}
+.shopit.ok span{text-decoration:line-through;color:var(--mute)}
+.linkbtn{appearance:none;border:0;background:none;color:var(--sea-ink);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:8px 4px}
+.shopnote{font-size:13px;color:var(--mute);margin:8px 0 0;line-height:1.4}
 .txlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin:8px 4px 0}
 .txlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 /* casa e voos */
@@ -338,6 +351,8 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 <h2 class="ttl">Airbnb</h2>
 <div id="houseAlert" style="margin-top:8px"></div>
 <div class="card pcard" id="house" style="margin-top:12px"></div>
+<div class="sec">🛒 Lista do mercado</div>
+<div class="card" id="shop"></div>
 <div class="sec">Hóspedes e pagamento</div>
 <div class="card list" id="grp"></div>
 </section>
@@ -374,6 +389,19 @@ const FL=1;
 const DIAR="Diarista de 27/12 a 01/01: limpeza, café da manhã e comida. Entra no rateio de comida (R$ 600 por pessoa, estimativa).";
 const BEACHNO="11h–21h, shows a partir das 17h. Não é open bar. Pode sair e voltar com o mesmo ingresso.";
 const it=[
+{d:"27",s:15.5,e:16.5,cat:"comida",ab:"Strogonoff de carne",lab:"almoço e janta",ti:"Almoço e janta: Strogonoff de carne",t:"almoço e janta, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cardápio da casa combinado pelo grupo.",org:"Grupo",st:"c",who:people},
+{d:"28",s:15.5,e:16.5,cat:"comida",ab:"Galinhada",lab:"almoço e janta",ti:"Almoço e janta: Galinhada",t:"almoço e janta, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cardápio da casa combinado pelo grupo.",org:"Grupo",st:"c",who:people},
+{d:"29",s:15.5,e:16.5,cat:"comida",ab:"Almôndega ao molho",lab:"almoço e janta",ti:"Almoço e janta: Almôndega ao molho",t:"almoço e janta, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cardápio da casa combinado pelo grupo.",org:"Grupo",st:"c",who:people},
+{d:"30",s:15.5,e:16.5,cat:"comida",ab:"Churrasco",lab:"almoço e janta",ti:"Almoço e janta: Churrasco",t:"almoço e janta, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cardápio da casa combinado pelo grupo.",org:"Grupo",st:"c",who:people},
+{d:"31",s:15.5,e:16.5,cat:"comida",ab:"Macarronada",lab:"almoço e janta",ti:"Almoço e janta: Macarronada",t:"almoço e janta, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cardápio da casa combinado pelo grupo.",org:"Grupo",st:"c",who:people},
+{d:"01",s:15.5,e:16.5,cat:"comida",ab:"Arroz carreteiro",lab:"almoço e janta",ti:"Almoço e janta: Arroz carreteiro",t:"almoço e janta, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cardápio da casa combinado pelo grupo.",org:"Grupo",st:"c",who:people},
+{d:"27",s:9,e:10,cat:"comida",ab:"Café da manhã",lab:"manhã",ti:"Café da manhã na casa",t:"manhã, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cuscuz, tapioca com queijo coalho, macaxeira, batata-doce, charque, salsicha ao molho, frios, pães, ovos, frutas e bolo. Horário: a combinar. A lista completa está na aba Airbnb, em Lista do mercado.",org:"Grupo",st:"c",who:people},
+{d:"28",s:9,e:10,cat:"comida",ab:"Café da manhã",lab:"manhã",ti:"Café da manhã na casa",t:"manhã, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cuscuz, tapioca com queijo coalho, macaxeira, batata-doce, charque, salsicha ao molho, frios, pães, ovos, frutas e bolo. Horário: a combinar. A lista completa está na aba Airbnb, em Lista do mercado.",org:"Grupo",st:"c",who:people},
+{d:"29",s:9,e:10,cat:"comida",ab:"Café da manhã",lab:"manhã",ti:"Café da manhã na casa",t:"manhã, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cuscuz, tapioca com queijo coalho, macaxeira, batata-doce, charque, salsicha ao molho, frios, pães, ovos, frutas e bolo. Horário: a combinar. A lista completa está na aba Airbnb, em Lista do mercado.",org:"Grupo",st:"c",who:people},
+{d:"30",s:9,e:10,cat:"comida",ab:"Café da manhã",lab:"manhã",ti:"Café da manhã na casa",t:"manhã, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cuscuz, tapioca com queijo coalho, macaxeira, batata-doce, charque, salsicha ao molho, frios, pães, ovos, frutas e bolo. Horário: a combinar. A lista completa está na aba Airbnb, em Lista do mercado.",org:"Grupo",st:"c",who:people},
+{d:"31",s:9,e:10,cat:"comida",ab:"Café da manhã",lab:"manhã",ti:"Café da manhã na casa",t:"manhã, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cuscuz, tapioca com queijo coalho, macaxeira, batata-doce, charque, salsicha ao molho, frios, pães, ovos, frutas e bolo. Horário: a combinar. A lista completa está na aba Airbnb, em Lista do mercado.",org:"Grupo",st:"c",who:people},
+{d:"01",s:9,e:10,cat:"comida",ab:"Café da manhã",lab:"manhã",ti:"Café da manhã na casa",t:"manhã, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cuscuz, tapioca com queijo coalho, macaxeira, batata-doce, charque, salsicha ao molho, frios, pães, ovos, frutas e bolo. Horário: a combinar. A lista completa está na aba Airbnb, em Lista do mercado.",org:"Grupo",st:"c",who:people},
+{d:"02",s:9,e:10,cat:"comida",ab:"Café da manhã",lab:"manhã",ti:"Café da manhã na casa",t:"manhã, horário a combinar",pl:"Na casa",ad:HOUSE,no:"Cuscuz, tapioca com queijo coalho, macaxeira, batata-doce, charque, salsicha ao molho, frios, pães, ovos, frutas e bolo. Horário: a combinar. A lista completa está na aba Airbnb, em Lista do mercado.",org:"Grupo",st:"c",who:people},
 {d:"26",cat:"comida",ab:"Compras",ti:"Compras do 1º dia",t:TBD,pl:"Mercado",ad:"Mercadinho Santo Antônio, Av. Sertânia, Maracaípe, Ipojuca - PE",no:"Itens de limpeza, café da manhã e uma almojanta para antes e depois das festas. Bebida alcoólica não entra. Quem vai e onde: a confirmar.",org:"Sandy",st:"a",who:[]},
 {d:"26",s:10.17,e:10.17+FL,cat:"voo",ab:"Chaud chega",ti:"Chaud chega",t:"10h10",sub:"RAO → REC · Latam",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 20h00 do dia 25/12. O check-in da casa é só às 15h.",org:"Chaud",st:"c",who:["Chaud"]},
 {d:"26",s:14.92,e:14.92+FL,cat:"voo",ab:"Vitor chega",ti:"Vitor chega",t:"14h55",sub:"SJP → REC · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Sai 12h00.",org:"Vitor",st:"c",who:["Vitor"]},
@@ -400,13 +428,12 @@ const it=[
 {d:"31",cat:"comida",daily:1,ab:"Diarista",ti:"Diarista: café e comida",t:"Dia todo",pl:"Casa",ad:HOUSE,no:DIAR,org:"Sandy",st:"c",who:people},
 {d:"31",s:20,e:30,cat:"noite",ab:"Virada",ti:"Virada: Nattan, Jammil, Rafa Mesquita, Kelner",t:"20h–10h",sub:"Virada Amoré · open bar e open food",pl:"Arena Amoré",ad:FEST,no:"Até 10h do dia 1º, open bar e open food, com After Amoré. Empatou como a mais votada na enquete do grupo (11 votos).",org:"Réveillon Amoré",st:"c",who:NIGHT},
 {d:"01",cat:"comida",daily:1,ab:"Diarista",ti:"Último dia da diarista",t:"Dia todo",pl:"Casa",ad:HOUSE,no:"A mensagem diz \"27/12 ao 01/12\": tudo indica que é 01/01.",org:"Sandy",st:"a",who:people},
-{d:"01",s:6,e:10,cat:"noite",ab:"After Amoré",ti:"After Amoré (continuação da virada)",t:"até 10h",sub:"Espaço do beach club",pl:"Moréa Beach Club",ad:FEST,no:"Ao amanhecer a virada passa para o espaço do beach club e vai até 10h.",org:"Réveillon Amoré",st:"c",who:NIGHT},
 {d:"02",s:8.67,e:8.67+FL,cat:"voo",ab:"Decibeis",ti:"Decibeis volta",t:"8h40",sub:"REC → SJP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 14h45.",org:"Decibeis",st:"c",who:["Decibeis"]},
-{d:"02",s:8.92,e:8.92+FL,cat:"voo",ab:"Tik e Joice",ti:"Tik e Joice voltam",t:"8h55",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 14h40.",org:"Tik",st:"c",who:["Tik","Joice"]},
+{d:"02",s:8.92,e:8.92+FL,cat:"voo",ab:"Tik e Joice",ti:"Tik e Joice voltam",t:"8h55",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 14h40. A Azul mudou o voo da Joice para a madrugada do dia 02/01; ela ainda está vendo o que fazer.",org:"Tik",st:"c",who:["Tik","Joice"]},
 {d:"02",s:12.58,e:12.58+FL,cat:"voo",ab:"Geo e Anne",ti:"Geo e Anne voltam",t:"12h35",sub:"REC → GRU · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 15h50.",org:"Geo",st:"c",who:["Geo","Anne"]},
 {d:"02",s:13.08,e:13.08+FL,cat:"voo",ab:"Kualho",ti:"Kualho volta",t:"13h05",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 16h20.",org:"Kualho",st:"c",who:["Kualho"]},
 {d:"02",s:13.25,e:13.25+FL,cat:"voo",ab:"Isinha",ti:"Isinha volta",t:"13h15",sub:"REC → UBA · Latam",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 19h00.",org:"Isinha",st:"c",who:["Isinha"]},
-{d:"02",s:17.33,e:17.33+FL,cat:"voo",ab:"Pedro",ti:"Pedro volta",t:"17h20",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 20h35.",org:"Pedro",st:"c",who:["Pedro"]},
+{d:"02",s:13.08,e:13.08+FL,cat:"voo",ab:"Pedro",ti:"Pedro volta",t:"13h05",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"A Azul mudou o voo dele (era 17h20) para o mesmo horário do Kualho.",org:"Pedro",st:"c",who:["Pedro"]},
 {d:"02",s:22.5,e:22.5+FL,cat:"voo",ab:"Pé, Ismechi +2",ti:"Pé, Ismechi, Vitor e Sandy voltam",t:"22h30",sub:"REC → RAO · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 6h15 do dia 03/01. O dia depois do check-out (11h) ainda não tem plano.",org:"Pé",st:"c",who:["Pé","Ismechi","Vitor","Sandy"]},
 {d:"02",s:4.67,e:4.67+FL,cat:"voo",ab:"Chaud",ti:"Chaud volta",t:"4h40",sub:"REC → RAO",pl:"Aeroporto de Recife",ad:AIR,no:"Chega 10h40.",org:"Chaud",st:"c",who:["Chaud"]},
 {d:"02",s:16.08,e:16.08+FL,cat:"voo",ab:"Biau e Manu",ti:"Biau e Manu voltam",t:"16h05",sub:"REC → VCP · Azul",pl:"Aeroporto de Recife",ad:AIR,no:"Chegam 19h10.",org:"Biau",st:"c",who:["Biau","Manu"]}
@@ -537,7 +564,7 @@ function weekHTML(tk){
  TURNS.forEach(([nm,f],j)=>{
   h+=`<div class="wt${j===2?' nt':''}"><span aria-hidden="true">${TICON[j]}</span>${nm}</div>`;
   h+=days.map(([k])=>{const items=it.filter(x=>x.d===k&&!x.daily&&vis(x)&&f(x)).sort(byStart);n+=items.length;
-   return `<div class="wc${j===2?' nt':''}${tk===k?' today':''}">${items.map(x=>`<button type="button" class="ch ${cls(x)}" data-g="${x.id}" style="--i:${i++}">${x.s!=null?`<i>${fmtH(x.s)}</i>`:'<i>sem hora</i>'}${esc(x.ab||x.ti)}</button>`).join('')}</div>`}).join('');
+   return `<div class="wc${j===2?' nt':''}${tk===k?' today':''}">${items.map(x=>`<button type="button" class="ch ${cls(x)}" data-g="${x.id}" style="--i:${i++}">${x.lab?`<i>${x.lab}</i>`:x.s!=null?`<i>${fmtH(x.s)}</i>`:'<i>sem hora</i>'}${esc(x.ab||x.ti)}</button>`).join('')}</div>`}).join('');
  });
  const diar=gs.cats.includes("comida")?'<p class="note" style="margin:10px 4px 0">🍽️ Diarista todo dia de 27/12 a 01/01 (café e comida): veja na visão Dia.</p>':'';
  return {h:h+'</div>'+diar,n};
@@ -548,7 +575,7 @@ function dayHTML(k,tk){
  let i=0;
  const items=it.filter(x=>x.d===k&&vis(x)).sort(byStart);
  const meta=x=>`<i class="dot c-${x.cat}"></i> ${catName(x.cat)}${x.st!=="c"?tagS(ST[x.st][0]):''}`;
- const row=x=>ri({lead:x.s!=null?fmtH(x.s):null,ico:x.s==null?CI[x.cat]:null,cat:x.cat,tt:esc(x.ti),mt:meta(x),mine:isMine(x.who),attr:`data-g="${x.id}" style="--i:${i++}"`});
+ const row=x=>ri({lead:x.lab?null:x.s!=null?fmtH(x.s):null,ico:(x.lab||x.s==null)?CI[x.cat]:null,cat:x.cat,tt:esc(x.ti),mt:meta(x),mine:isMine(x.who),attr:`data-g="${x.id}" style="--i:${i++}"`});
  const g=[["Dia todo",items.filter(x=>x.s==null)],["Manhã",items.filter(x=>x.s!=null&&x.s<12)],["Tarde",items.filter(x=>x.s!=null&&x.s>=12&&x.s<18)],["Noite e madrugada",items.filter(x=>x.s!=null&&x.s>=18)]].filter(x=>x[1].length);
  const d=DAYS.find(x=>x[0]===k);
  return {h:`<div class="lday"><div class="ldh"><b>${d[1]}</b> ${d[2]}${tk===k?' <em>hoje</em>':''}</div>${g.map(([n,l])=>`<div class="lturn">${n}</div><div class="card list">${l.map(row).join('')}</div>`).join('')||'<div class="empty">Nada com esses filtros neste dia.</div>'}</div>`,n:items.length};
@@ -673,20 +700,20 @@ $("tfOther").innerHTML=[
 const TX={
  ida:[
   {t:"15h15",d:"Sáb 26",who:["Chaud","Vitor","Sandy"],st:"a",fl:"Chaud pousa 10h10 · Vitor pousa 14h55 · Sandy já está em Recife desde o dia 25",note:"A Chaud espera o Vitor no aeroporto (o check-in é só às 15h). O Sandy encontra os dois para irem juntos."},
-  {t:"22h10",d:"Sáb 26",who:["Geo","Isinha","Anne"],st:"a",fl:"Geo 20h00 · Isinha 21h45 · Anne 21h50",note:"Só se tiver um 3º carro ou outro motorista. Se não tiver, elas esperam e vão às 23h15 (aí precisa de van ou de mais um carro)."},
-  {t:"23h15",d:"Sáb 26",who:["Pé","Ismechi","Tik","Joice"],st:"n",fl:"Voo de Ribeirão pousa 22h45",note:"O Pé já está conversando com o motorista sobre este carro."},
-  {t:"23h15",d:"Sáb 26",who:["Decibeis","Biau","Manu"],st:"n",fl:"Voo de Ribeirão pousa 22h45",note:"O Pé já está conversando com o motorista sobre este carro."},
-  {t:"2h30",d:"Dom 27",who:["Kualho","Pedro"],st:"a",fl:"Voo de Campinas pousa 2h15",note:"Um dos carros das 23h15 volta para buscar. Valor de madrugada: a confirmar."}
+  {t:"22h10",d:"Sáb 26",who:["Geo","Isinha","Anne"],st:"n",fl:"Geo 20h00 · Isinha 21h45 · Anne 21h50",note:"Pediram para o Pé reservar com o motorista."},
+  {t:"23h15",d:"Sáb 26",who:["Pé","Ismechi","Tik","Joice"],st:"c",fl:"Voo de Ribeirão pousa 22h45",note:"Confirmado pelo Pé com o motorista."},
+  {t:"23h15",d:"Sáb 26",who:["Decibeis","Biau","Manu"],st:"c",fl:"Voo de Ribeirão pousa 22h45",note:"Confirmado pelo Pé com o motorista."},
+  {t:"2h30",d:"Dom 27",who:["Kualho","Pedro"],st:"n",fl:"Voo de Campinas pousa 2h15",note:"Pediram para o Pé reservar com o motorista."}
  ],
  volta:[
   {t:"1h10",d:"Sáb 02",who:["Chaud"],st:"a",fl:"Voo 4h40",to:"aeroporto"},
-  {t:"5h10",d:"Sáb 02",who:["Decibeis","Tik","Joice"],st:"a",fl:"Voos 8h40 (Decibeis) e 8h55 (Tik e Joice)",to:"aeroporto"},
-  {t:"9h05",d:"Sáb 02",who:["Geo","Anne","Kualho","Isinha"],st:"a",fl:"Voos 12h35, 13h05 e 13h15",to:"aeroporto",warn:"Saindo no check-out (11h) chega ~12h30: perde o voo. Precisa sair cedo."},
-  {t:"11h00",d:"Sáb 02",who:["Pé","Ismechi","Sandy","Vitor"],st:"c",fl:"Voo 22h30",to:"Recife",note:"Combinado com o motorista. Saída no check-out; o voo é só à noite."},
-  {t:"11h00",d:"Sáb 02",who:["Biau","Manu","Pedro"],st:"a",fl:"Voos 16h05 e 17h20",to:"Recife",note:"Sai junto no check-out (ele tem um segundo carro)."}
+  {t:"5h10",d:"Sáb 02",who:["Decibeis","Tik","Joice"],st:"a",fl:"Voos 8h40 (Decibeis) e 8h55 (Tik e Joice)",to:"aeroporto",warn:"O voo da Joice mudou para a madrugada do dia 02. Este carro pode mudar de horário."},
+  {t:"9h05",d:"Sáb 02",who:["Geo","Anne","Isinha"],st:"a",fl:"Voos 12h35 (Geo e Anne) e 13h15 (Isinha)",to:"aeroporto"},
+  {t:"9h35",d:"Sáb 02",who:["Kualho","Pedro"],st:"a",fl:"Voo 13h05",to:"aeroporto",warn:"Saindo às 11h, chegam ~12h30, em cima da hora do voo. Melhor sair 9h35."},
+  {t:"11h00",d:"Sáb 02",who:["Pé","Ismechi","Sandy","Vitor"],st:"c",fl:"Voo 22h30",to:"Recife",note:"Confirmado pelo Pé com o motorista. Saída no check-out; o voo é só à noite."},
+  {t:"11h00",d:"Sáb 02",who:["Biau","Manu"],st:"a",fl:"Voo 16h05",to:"Recife",note:"Sai junto no check-out."}
  ]
-};
-const txArr=(c,ida)=>{const m=c.t.match(/(\d+)h(\d+)/),x=(+m[1]*60+(+m[2])+90)%1440,h=Math.floor(x/60)+"h"+String(x%60).padStart(2,"0");return ida?"🏠 chega na casa ~"+h:(c.to==="Recife"?"📍 chega em Recife ~"+h:"🛫 chega no aeroporto ~"+h)};
+};const txArr=(c,ida)=>{const m=c.t.match(/(\d+)h(\d+)/),x=(+m[1]*60+(+m[2])+90)%1440,h=Math.floor(x/60)+"h"+String(x%60).padStart(2,"0");return ida?"🏠 chega na casa ~"+h:(c.to==="Recife"?"📍 chega em Recife ~"+h:"🛫 chega no aeroporto ~"+h)};
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 function txCar(c,ida){
  const n=c.who.length,free=4-n,mine=!!gs.who&&c.who.indexOf(gs.who)>-1,dim=!!gs.who&&!mine;
@@ -707,6 +734,34 @@ function renderTaxi(){
 $("txWho").innerHTML=`<option value="">🚘 Destacar meu carro: escolha seu nome</option>`+people.slice().sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">🚘 Carros de ${esc(n)}</option>`).join('');
 $("txWho").addEventListener("change",e=>{gs.who=e.target.value;gsave();renderGrid();renderTfWho();renderTaxi()});
 renderTaxi();
+
+/* lista do mercado */
+const MEALS={cafe:"☕ Café da manhã",prato:"🍲 Almoço e janta",churras:"🔥 Churrasco (30/12)",casa:"🏠 Casa"};
+const SHOP=[
+ ["🥬 Hortifrúti",[["Banana","cafe"],["Mamão","cafe"],["Melão ou melancia","cafe"],["Laranja (frutas e suco)","cafe"],["Macaxeira","cafe"],["Batata-doce","cafe"],["Cebola","cafe prato churras"],["Alho","prato"],["Tomate","cafe prato churras"],["Pimentão","prato churras"],["Cheiro-verde","cafe prato"],["Batata (strogonoff)","prato"]]],
+ ["🥖 Padaria",[["Pão francês (comprar fresco)","cafe"],["Pão de forma","cafe"],["Pão de alho","churras"]]],
+ ["🧀 Frios e laticínios",[["Queijo coalho","cafe churras"],["Muçarela","cafe"],["Presunto","cafe"],["Manteiga","cafe"],["Requeijão","cafe"],["Leite","cafe"],["Iogurte","cafe"],["Creme de leite","prato"],["Queijo ralado","prato"],["Ovos","cafe prato"]]],
+ ["🥩 Açougue",[["Carne para strogonoff (patinho ou alcatra)","prato"],["Frango (galinhada)","prato"],["Carne moída (almôndega)","prato"],["Charque / carne-seca","cafe prato"],["Linguiça calabresa","prato"],["Salsicha","cafe"],["Carnes do churrasco","churras"],["Linguiça para churrasco","churras"]]],
+ ["❄️ Congelados",[["Pão de queijo","cafe"]]],
+ ["🍚 Mercearia",[["Flocão de milho (cuscuz)","cafe"],["Goma de tapioca","cafe"],["Massa de bolo","cafe"],["Café","cafe"],["Filtro de papel","cafe"],["Açúcar e adoçante","cafe"],["Nescau","cafe"],["Nutella","cafe"],["Geleia ou mel","cafe"],["Granola ou aveia","cafe"],["Arroz","prato"],["Macarrão","prato"],["Molho de tomate","prato"],["Champignon","prato"],["Ketchup e mostarda","prato"],["Batata palha","prato"],["Farinha de rosca","prato"],["Açafrão / cúrcuma","prato"],["Milho e ervilha","prato"],["Farofa pronta","churras"],["Sal grosso","churras"],["Sal, óleo e azeite","casa"],["Temperos básicos","casa"]]],
+ ["🥤 Bebidas",[["Suco","cafe"],["Água mineral (galões)","casa"],["Refrigerante","churras"],["Gelo","churras casa"]]],
+ ["🧽 Limpeza",[["Detergente","casa"],["Esponja","casa"],["Sabão em pó ou líquido","casa"],["Sacos de lixo","casa"],["Pano de prato","casa"]]],
+ ["🧻 Higiene e descartáveis",[["Papel higiênico (bastante)","casa"],["Papel toalha","casa"],["Guardanapo","casa"],["Copos descartáveis","casa churras"],["Papel-alumínio e filme plástico","casa"],["Carvão","churras"]]]
+];
+let shopView=localStorage.getItem("rev27shopv")||"setor";let shopOk={};try{shopOk=JSON.parse(localStorage.getItem("rev27shop")||"{}")}catch(e){}
+function shopItem(n,m){const ok=!!shopOk[n];return `<label class="shopit${ok?' ok':''}"><input type="checkbox" data-shop="${esc(n)}"${ok?' checked':''}><span>${esc(n)}</span>${shopView==="setor"?`<em>${m.split(" ").map(k=>MEALS[k].split(" ")[0]).join(" ")}</em>`:''}</label>`}
+function renderShop(){
+ const all=[];SHOP.forEach(s=>s[1].forEach(x=>all.push([x[0],x[1],s[0]])));
+ const done=all.filter(x=>shopOk[x[0]]).length;let body="";
+ if(shopView==="setor"){body=SHOP.map(s=>`<div class="shopgrp"><h4>${s[0]}<small>${s[1].filter(x=>shopOk[x[0]]).length}/${s[1].length}</small></h4>${s[1].map(x=>shopItem(x[0],x[1])).join('')}</div>`).join('')}
+ else{body=Object.keys(MEALS).map(k=>{const l=all.filter(x=>x[1].split(" ").indexOf(k)>-1);return `<div class="shopgrp"><h4>${MEALS[k]}<small>${l.filter(x=>shopOk[x[0]]).length}/${l.length}</small></h4>${l.map(x=>shopItem(x[0],x[1])).join('')}</div>`}).join('')}
+ $("shop").innerHTML=`<div class="shopbar"><div class="seg" role="group" aria-label="Organizar lista"><button type="button" data-sv="setor" aria-pressed="${shopView==="setor"}">Por setor</button><button type="button" data-sv="refeicao" aria-pressed="${shopView==="refeicao"}">Por refeição</button></div></div>
+<div class="shopprog">${done} de ${all.length} itens marcados${done?' · <button type="button" class="linkbtn" data-shopclear>limpar</button>':''}</div>${body}
+<p class="shopnote">Marque o que já pegou. A marcação fica salva só no seu celular. ${shopView==="setor"?'Os ícones mostram para que é cada item: ☕ café da manhã, 🍲 almoço e janta, 🔥 churrasco, 🏠 casa.':''} Quantidades: combinar no grupo.</p>`;
+}
+$("shop").addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if(b){shopView=b.getAttribute("data-sv");localStorage.setItem("rev27shopv",shopView);renderShop();return}if(e.target.closest("[data-shopclear]")){shopOk={};localStorage.setItem("rev27shop","{}");renderShop()}});
+$("shop").addEventListener("change",e=>{const c=e.target.closest("[data-shop]");if(!c)return;const n=c.getAttribute("data-shop");if(c.checked)shopOk[n]=1;else delete shopOk[n];localStorage.setItem("rev27shop",JSON.stringify(shopOk));renderShop()});
+renderShop();
 
 /* casa e voos */
 $("house").innerHTML=`${HOUSE_IMG?`<div class="cover"><img src="${HOUSE_IMG}" alt="A casa: piscina e varanda" width="1200" height="960"></div>`:`<div class="cover ph"><span aria-hidden="true">🏡</span><b>Foto da casa em breve</b><i>enquanto isso, veja no grupo do Airbnb</i></div>`}
